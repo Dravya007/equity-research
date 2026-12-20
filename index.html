@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jio Platforms Limited — Interactive Equity Research &amp; Business Architecture Report (Q2 &amp; H1 FY27)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono for tabular financial precision -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#07111f',
+              900: '#0b192c',
+              800: '#132742',
+              700: '#1e3a5f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f4f6f9;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Animated Cash-Flow SVG paths */
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -28;
+      }
+    }
+
+    .flow-line {
+      stroke-dasharray: 6 8;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .flow-active .flow-line {
+      opacity: 1;
+      animation: flowDash 1.1s linear infinite;
+    }
+
+    /* Node hover/active states */
+    .org-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .org-node:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Smooth range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0b192c;
+      border: 3px solid #10b981;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 25, 44, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Print optimization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-900">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur border-b border-slate-800 text-white no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center font-bold text-navy-950 text-sm shrink-0">
+          JPL
+        </div>
+        <div class="truncate">
+          <span class="font-semibold text-sm tracking-tight">Jio Platforms Ltd.</span>
+          <span class="hidden sm:inline text-xs text-slate-400 ml-2 font-mono">NSE: JPL | BSE: 545004</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300">
+        <a href="#thesis" class="hover:text-emerald-400 transition">Thesis</a>
+        <a href="#architecture" class="hover:text-emerald-400 transition">Business Model</a>
+        <a href="#structure" class="hover:text-emerald-400 transition">InvIT Loop</a>
+        <a href="#spectrum" class="hover:text-emerald-400 transition">Spectrum</a>
+        <a href="#financials" class="hover:text-emerald-400 transition">Financials</a>
+        <a href="#sandbox" class="hover:text-emerald-400 transition">Sandbox</a>
+        <a href="#catalysts" class="hover:text-emerald-400 transition">Catalysts &amp; Risks</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+          RATING: BUY
+        </span>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-100 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- 1. HERO / EXECUTIVE DASHBOARD -->
+    <section id="thesis" class="bg-navy-900 text-white rounded-3xl shadow-xl overflow-hidden border border-slate-800">
+      <div class="p-6 sm:p-8 lg:p-10">
+        <!-- Top Badges -->
+        <div class="flex flex-wrap items-center gap-2 mb-5">
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-slate-800 text-slate-200 border border-slate-700">
+            Equity Research &amp; Business Architecture | India Telecom &amp; Digital
+          </span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30">
+            NSE: JPL | BSE: 545004
+          </span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-slate-800/80 text-slate-300 border border-slate-700">
+            Q2 &amp; H1 FY27 | December 2026
+          </span>
+        </div>
+
+        <!-- Title + Rating Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 space-y-4">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Jio Platforms Limited
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+              <strong class="text-white">Investment Thesis — BUY:</strong> Following its landmark <span class="text-emerald-400 font-semibold">October 2026 IPO</span> (raising ₹30,188 Cr; 24.5x oversubscribed on ₹7.4 lakh Cr demand), JPL is now <strong class="text-white">net-cash positive</strong> (pre-IPO net debt was ₹8,822 Cr, or 0.10x). FY26 closed with ₹1,46,885 Cr revenue, ₹76,255 Cr EBITDA, and ₹30,049 Cr PAT. In Q2 FY27, EBITDA less Cash Capex surged <span class="font-mono text-emerald-400 font-semibold">+52.5% YoY</span> to ₹15,449 Cr, with ~78% of incremental revenue flowing directly to EBITDA. With the <strong class="text-white">Dec 2, 2026 50:50 Accenture-Jio JV</strong> ($240M initial capital each), JPL is executing a clear transition from domestic telecom utility to global AI-native tech platform.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 bg-gradient-to-br from-emerald-500/20 to-emerald-900/20 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-widest text-emerald-300">Analyst Rating</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-mono">MAINTAINED</span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-3">
+              <span class="text-5xl font-black tracking-tight text-emerald-400">BUY</span>
+              <span class="text-xs text-slate-300 font-medium">Horizon:<br /><strong class="text-white">18–24 Months</strong></span>
+            </div>
+            <div class="mt-5 pt-4 border-t border-emerald-500/25 grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <div class="text-slate-400">Oct 2026 IPO</div>
+                <div class="font-mono font-semibold text-white">₹30,188 Cr (24.5x)</div>
+              </div>
+              <div>
+                <div class="text-slate-400">FY26 Benchmark</div>
+                <div class="font-mono font-semibold text-white">₹76,255 Cr EBITDA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mt-8 pt-6 border-t border-slate-800">
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Q2 Operating Rev</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">₹40,475 <span class="text-sm font-normal text-slate-400">Cr</span></div>
+            <div class="mt-1 text-xs font-mono font-semibold text-emerald-400">+11.4% YoY</div>
+          </div>
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">EBITDA Margin</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">54.1%</div>
+            <div class="mt-1 text-xs font-mono font-semibold text-emerald-400">+250 bps YoY</div>
+          </div>
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Total Customers</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">542.4 <span class="text-sm font-normal text-slate-400">Mn</span></div>
+            <div class="mt-1 text-xs font-mono font-semibold text-emerald-400">+7.1% YoY (1.6% churn)</div>
+          </div>
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Exit ARPU / Mo</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">₹218.8</div>
+            <div class="mt-1 text-xs font-mono font-semibold text-emerald-400">+3.5% YoY mix-led</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Net Leverage</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">0.10x</div>
+            <div class="mt-1 text-xs font-mono font-semibold text-sky-300">Net-cash post IPO</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TWO-LAYER BUSINESS MODEL SWITCHER -->
+    <section id="architecture" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 01</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Two-Layer Business Model: How Jio Earns Money</h2>
+          <p class="text-sm text-slate-600 mt-1">Toggle between the regulated connectivity pipe (RJIL) and the high-margin digital platform (JPL Standalone).</p>
+        </div>
+
+        <!-- Layer Switcher Buttons -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 self-start md:self-auto">
+          <button id="btn-layer-a" onclick="switchLayer('A')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm">
+            Layer A: Connectivity (RJIL)
+          </button>
+          <button id="btn-layer-b" onclick="switchLayer('B')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+            Layer B: Digital (Standalone)
+          </button>
+        </div>
+      </div>
+
+      <!-- Revenue Mix Bar -->
+      <div class="mb-6">
+        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+          <span>Consolidated Revenue Share (Q2 FY27: ₹40,475 Cr)</span>
+          <span class="font-mono">~87% Connectivity | ~12% Digital</span>
+        </div>
+        <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden flex">
+          <div id="bar-a" class="bg-navy-800 h-full transition-all duration-500" style="width: 87.2%;"></div>
+          <div id="bar-b" class="bg-emerald-500 h-full transition-all duration-500" style="width: 12.1%;"></div>
+          <div class="bg-slate-300 h-full" style="width: 0.7%;"></div>
+        </div>
+      </div>
+
+      <!-- Layer A Panel -->
+      <div id="panel-layer-a" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-navy-900/5 text-navy-900 text-xs font-mono font-semibold">
+            Q2 Rev: ₹35,307 Cr | +10.8% YoY
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Layer A — Connectivity Utility (RJIL)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            India’s largest wireless broadband base acting as the customer-acquisition pipe. Houses licensed spectrum, core 4G/5G SA network, and JioAirFiber powered by proprietary point-to-multipoint Unlicensed Band Radio (UBR), delivering 2x higher net additions without slow trenching costs.
+          </p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Total Users</div>
+            <div class="text-2xl font-mono font-bold text-navy-900 mt-1">542.4 Mn</div>
+            <div class="text-[11px] text-emerald-600 font-medium mt-0.5">+7.1% YoY</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">5G SA Subscribers</div>
+            <div class="text-2xl font-mono font-bold text-navy-900 mt-1">300 Mn</div>
+            <div class="text-[11px] text-slate-500 font-medium mt-0.5">Standalone Core</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Fixed Broadband</div>
+            <div class="text-2xl font-mono font-bold text-navy-900 mt-1">~30 Mn</div>
+            <div class="text-[11px] text-slate-500 font-medium mt-0.5">Connected Homes</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Monthly Data / User</div>
+            <div class="text-2xl font-mono font-bold text-navy-900 mt-1">44.2 GB</div>
+            <div class="text-[11px] text-emerald-600 font-medium mt-0.5">+14% YoY</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 col-span-2">
+            <div class="text-xs text-slate-500">JioAirFiber / Proprietary UBR</div>
+            <div class="text-2xl font-mono font-bold text-navy-900 mt-1">15.1 Mn <span class="text-xs font-sans font-medium text-slate-500">subscribers</span></div>
+            <div class="text-[11px] text-emerald-600 font-medium mt-0.5">~$6 ARPU vs ~$3 operating cost | 2.5–3 yr global tech lead</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer B Panel -->
+      <div id="panel-layer-b" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-mono font-semibold">
+            Q2 Rev: ₹4,881 Cr | +23.9% YoY
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Layer B — Digital &amp; Enterprise Services (JPL Standalone)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Growing more than <strong>2x faster</strong> than core telecom. This asset-light layer monetizes consumer engagement, retention, and enterprise wallet share through entertainment, cloud computing, AI productivity bundles, and managed B2B solutions.
+          </p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">Entertainment</div>
+            <ul class="mt-2 space-y-1.5 text-sm font-medium text-slate-800">
+              <li>• JioTV+ (93% of homes)</li>
+              <li>• JioHotstar</li>
+              <li>• JioSaavn</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-800">Cloud, Gaming &amp; AI</div>
+            <ul class="mt-2 space-y-1.5 text-sm font-medium text-slate-800">
+              <li>• JioGames &amp; JioPC</li>
+              <li>• Gemini AI-Pro (18-mo)</li>
+              <li>• Canva Productivity</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-700">B2B Managed Services</div>
+            <ul class="mt-2 space-y-1.5 text-sm font-medium text-slate-800">
+              <li>• Enterprise Cloud &amp; IoT</li>
+              <li>• Cybersecurity</li>
+              <li>• Quantum-Safe Net</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE CORPORATE STRUCTURE & CASH-FLOW MAP -->
+    <section id="structure" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 02</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Corporate Structure &amp; Off-Balance-Sheet InvIT Loop</h2>
+          <p class="text-sm text-slate-600 mt-1">Click any entity to inspect its role and economics. Toggle animation to visualize recurring cash flows.</p>
+        </div>
+
+        <button id="toggle-flow-btn" onclick="toggleCashFlow()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2 self-start sm:self-auto shrink-0">
+          <span id="flow-dot" class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+          <span id="flow-label">Animate Cash Flow: ON</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- SVG Node Diagram -->
+        <div id="flow-container" class="lg:col-span-8 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 overflow-x-auto flow-active">
+          <svg viewBox="0 0 760 470" class="w-full min-w-[620px] h-auto select-none">
+            <defs>
+              <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+              </marker>
+              <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
+              </marker>
+              <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b" />
+              </marker>
+            </defs>
+
+            <!-- Structural Connectors (Base) -->
+            <path d="M 380 68 L 380 104" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowSlate)" />
+            <path d="M 380 174 L 380 198 L 210 198 L 210 222" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowSlate)" />
+            <path d="M 380 174 L 380 198 L 560 198 L 560 222" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowSlate)" />
+
+            <!-- Cash Flow Connectors: Customers -> RJIL -->
+            <path d="M 105 372 L 105 322 L 140 302" fill="none" stroke="#cbd5e1" stroke-width="3" />
+            <path class="flow-line" d="M 105 372 L 105 322 L 140 302" fill="none" stroke="#10b981" stroke-width="3.5" marker-end="url(#arrowEmerald)" />
+
+            <!-- RJIL -> JDFPL -->
+            <path d="M 210 304 L 210 335 L 285 372" fill="none" stroke="#cbd5e1" stroke-width="2.5" />
+            <path class="flow-line" d="M 210 304 L 210 335 L 285 372" fill="none" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowAmber)" />
+
+            <!-- RJIL -> Summit Digitel -->
+            <path d="M 250 304 L 465 372" fill="none" stroke="#cbd5e1" stroke-width="2.5" />
+            <path class="flow-line" d="M 250 304 L 465 372" fill="none" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowAmber)" />
+
+            <!-- RJIL -> DoT -->
+            <path d="M 290 304 L 645 372" fill="none" stroke="#cbd5e1" stroke-width="2.5" />
+            <path class="flow-line" d="M 290 304 L 645 372" fill="none" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowAmber)" />
+
+            <!-- Node: RIL & Shareholders -->
+            <g class="org-node" onclick="selectNode('ril')">
+              <rect x="175" y="14" width="410" height="54" rx="12" fill="#0f172a" />
+              <text x="380" y="37" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Reliance Industries Ltd. (RIL) ~64.5%</text>
+              <text x="380" y="55" text-anchor="middle" fill="#94a3b8" font-size="11">+ Meta, Google, PE &amp; Public ~35.5%</text>
+            </g>
+
+            <!-- Node: JPL -->
+            <g class="org-node" onclick="selectNode('jpl')">
+              <rect x="165" y="106" width="430" height="68" rx="14" fill="#1e3a5f" stroke="#10b981" stroke-width="2" />
+              <text x="380" y="131" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">Jio Platforms Limited (JPL)</text>
+              <text x="380" y="150" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="JetBrains Mono, monospace">NSE: JPL | BSE: 545004</text>
+              <text x="380" y="165" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-family="JetBrains Mono, monospace">Consol Rev: ₹40,475 Cr | Digital SA: ₹4,881 Cr</text>
+            </g>
+
+            <!-- Ownership Labels -->
+            <rect x="168" y="187" width="84" height="20" rx="10" fill="#e2e8f0" />
+            <text x="210" y="201" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">Owns 100%</text>
+
+            <rect x="505" y="187" width="110" height="20" rx="10" fill="#e2e8f0" />
+            <text x="560" y="201" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">Apps &amp; Digital</text>
+
+            <!-- Node: RJIL -->
+            <g class="org-node" onclick="selectNode('rjil')">
+              <rect x="60" y="224" width="300" height="80" rx="14" fill="#ffffff" stroke="#0b192c" stroke-width="2" />
+              <text x="210" y="250" text-anchor="middle" fill="#0b192c" font-size="13.5" font-weight="800">Reliance Jio Infocomm (RJIL)</text>
+              <text x="210" y="269" text-anchor="middle" fill="#475569" font-size="11">Licensed Telecom Operator • Owns DoT Spectrum</text>
+              <text x="210" y="288" text-anchor="middle" fill="#059669" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">542.4M Users | 300M 5G SA</text>
+            </g>
+
+            <!-- Node: Digital Apps -->
+            <g class="org-node" onclick="selectNode('apps')">
+              <rect x="410" y="224" width="300" height="80" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+              <text x="560" y="250" text-anchor="middle" fill="#064e3b" font-size="13.5" font-weight="800">Subsidiaries &amp; Digital Apps</text>
+              <text x="560" y="269" text-anchor="middle" fill="#065f46" font-size="11">JioTV+, JioGames, JioPC, Enterprise Cloud/IoT</text>
+              <text x="560" y="288" text-anchor="middle" fill="#047857" font-size="11" font-weight="700">AI Partners: Gemini AI-Pro &amp; Canva</text>
+            </g>
+
+            <!-- Flow Badge Labels -->
+            <text x="64" y="348" fill="#047857" font-size="10" font-weight="700">1. Monthly Bill</text>
+            <text x="220" y="348" fill="#b45309" font-size="10" font-weight="700">2. Fiber Rent</text>
+            <text x="392" y="342" fill="#b45309" font-size="10" font-weight="700">3. Tower Rent</text>
+            <text x="556" y="342" fill="#b45309" font-size="10" font-weight="700">4. Spectrum/AGR</text>
+
+            <!-- Bottom Row Nodes -->
+            <g class="org-node" onclick="selectNode('customers')">
+              <rect x="18" y="374" width="166" height="78" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+              <text x="101" y="399" text-anchor="middle" fill="#14532d" font-size="12" font-weight="700">Customers / Homes</text>
+              <text x="101" y="416" text-anchor="middle" fill="#166534" font-size="10.5">&amp; Enterprises</text>
+              <text x="101" y="435" text-anchor="middle" fill="#15803d" font-size="10" font-family="JetBrains Mono, monospace">Prepaid / Postpaid</text>
+            </g>
+
+            <g class="org-node" onclick="selectNode('jdfpl')">
+              <rect x="200" y="374" width="174" height="78" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+              <text x="287" y="397" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">JDFPL (Fiber InvIT)</text>
+              <text x="287" y="414" text-anchor="middle" fill="#92400e" font-size="10">51% InvIT / 49% Reliance</text>
+              <text x="287" y="433" text-anchor="middle" fill="#b45309" font-size="9.5">Buried Glass Cables • O&amp;M</text>
+            </g>
+
+            <g class="org-node" onclick="selectNode('summit')">
+              <rect x="390" y="374" width="174" height="78" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+              <text x="477" y="397" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700">Summit Digitel</text>
+              <text x="477" y="414" text-anchor="middle" fill="#92400e" font-size="10">Brookfield InvIT &amp; 3rd Party</text>
+              <text x="477" y="433" text-anchor="middle" fill="#b45309" font-size="9.5">Steel Towers / Poles • O&amp;M</text>
+            </g>
+
+            <g class="org-node" onclick="selectNode('dot')">
+              <rect x="580" y="374" width="162" height="78" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+              <text x="661" y="397" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Dept. of Telecom</text>
+              <text x="661" y="414" text-anchor="middle" fill="#334155" font-size="10">Govt. of India (DoT)</text>
+              <text x="661" y="433" text-anchor="middle" fill="#475569" font-size="9.5">Spectrum &amp; AGR Fees</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Detail Drawer Card -->
+        <div class="lg:col-span-4 bg-navy-950 text-white rounded-2xl p-6 border border-slate-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <span id="node-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              CLICKED ENTITY
+            </span>
+            <span class="text-[11px] text-slate-400">Tap any node</span>
+          </div>
+          <h3 id="node-title" class="text-xl font-bold leading-snug">JDFPL (Fiber InvIT)</h3>
+          <p id="node-desc" class="text-sm text-slate-300 leading-relaxed">
+            Owns Reliance Jio's buried optical fiber glass cables. Carved out into an independent SEBI-registered Infrastructure Investment Trust (51% Digital Fibre InvIT / 49% Reliance) to keep JPL’s balance sheet light (0.10x pre-IPO net leverage).
+          </p>
+          <div id="node-meta" class="pt-4 border-t border-slate-800 grid grid-cols-1 gap-2.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Cash Flow Direction</span>
+              <span class="font-mono text-amber-300">RJIL → JDFPL (Fiber Rent)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Use of Proceeds</span>
+              <span class="text-slate-200">O&amp;M + Debt Interest + Yield</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Analyst Watchpoint</span>
+              <span class="text-rose-300">Fixed off-balance-sheet lease</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TECHNICAL FOUNDATION: SPECTRUM, TOWERS & FIBER EXPLORER -->
+    <section id="spectrum" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 03</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Technical Foundation: The Air-and-Ground Loop</h2>
+        <p class="text-sm text-slate-600 mt-1">Every call and data packet travels as digital IP packets across six licensed bands. Select a band tier to inspect physics trade-offs.</p>
+      </div>
+
+      <!-- Horizontal Signal Path -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-8">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <div class="text-lg">📱</div>
+          <div class="text-xs font-bold text-slate-900 mt-1">1. Phone</div>
+          <div class="text-[10px] text-slate-500">Digital Packets</div>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-center">
+          <div class="text-lg">📡</div>
+          <div class="text-xs font-bold text-emerald-900 mt-1">2. Spectrum</div>
+          <div id="path-band-label" class="text-[10px] font-mono text-emerald-700">700 / 800 MHz</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <div class="text-lg">🗼</div>
+          <div class="text-xs font-bold text-slate-900 mt-1">3. Monopole</div>
+          <div class="text-[10px] text-slate-500">Leased Footprint</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <div class="text-lg">🔌</div>
+          <div class="text-xs font-bold text-slate-900 mt-1">4. Optical Fiber</div>
+          <div class="text-[10px] text-slate-500">Underground Glass</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <div class="text-lg">🗼</div>
+          <div class="text-xs font-bold text-slate-900 mt-1">5. Dest. Tower</div>
+          <div class="text-[10px] text-slate-500">5G SA Routing</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <div class="text-lg">📲</div>
+          <div class="text-xs font-bold text-slate-900 mt-1">6. Receiver</div>
+          <div class="text-[10px] text-slate-500">Low Latency Delivery</div>
+        </div>
+      </div>
+
+      <!-- Spectrum Band Selector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 flex flex-col gap-2.5">
+          <button id="band-low" onclick="selectBand('low')" class="text-left p-4 rounded-xl border-2 border-navy-900 bg-navy-900 text-white transition">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Low-Band Spectrum</span>
+              <span class="font-mono text-xs bg-white/15 px-2 py-0.5 rounded">700 &amp; 800 MHz</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">Deep indoor &amp; rural coverage foundation</p>
+          </button>
+
+          <button id="band-mid" onclick="selectBand('mid')" class="text-left p-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-slate-300 text-slate-900 transition">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Mid-Band Spectrum</span>
+              <span class="font-mono text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded">1800 / 2300 / 3300 MHz</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">City-wide 4G / 5G capacity workhorse</p>
+          </button>
+
+          <button id="band-high" onclick="selectBand('high')" class="text-left p-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-slate-300 text-slate-900 transition">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">High-Band (mmWave)</span>
+              <span class="font-mono text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded">26 GHz</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Ultra-dense urban hotspots &amp; fixed wireless</p>
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-5">
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
+              <span>Coverage Radius &amp; Wall Penetration</span>
+              <span id="band-cov-text" class="font-mono text-navy-900">95% (Max Reach)</span>
+            </div>
+            <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="band-cov-bar" class="h-full bg-navy-800 rounded-full transition-all duration-500" style="width: 95%;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
+              <span>Peak Data Speed &amp; Capacity</span>
+              <span id="band-spd-text" class="font-mono text-emerald-700">35% (Balanced)</span>
+            </div>
+            <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="band-spd-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 35%;"></div>
+            </div>
+          </div>
+
+          <p id="band-note" class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-3 border-t border-slate-200">
+            <strong>Physics &amp; 6G Advantage:</strong> Low-band waves travel long distances and penetrate concrete walls effectively, making 700 MHz Jio's crown jewel for deep indoor 5G SA. Because spectrum is <strong>technology-neutral in India</strong>, future 6G services can be refarmed onto existing 5G bands alongside new mid-band allocations. Last-mile 5G density uses compact <strong>grey monopole towers</strong> on leased municipal/private footprints rather than purchased land.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FINANCIAL & OPERATING PERFORMANCE EXPLORER -->
+    <section id="financials" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 04</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Financial &amp; Operating Performance (Q2 &amp; H1 FY27)</h2>
+          <p class="text-sm text-slate-600 mt-1">Explore quarterly progression, operating leverage, and free cash flow inflection.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Category Tabs -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+            <button id="fin-tab-rev" onclick="setFinTab('rev')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white transition">Revenue</button>
+            <button id="fin-tab-prof" onclick="setFinTab('prof')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Profitability &amp; FCF</button>
+            <button id="fin-tab-bs" onclick="setFinTab('bs')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Balance Sheet &amp; Users</button>
+          </div>
+          <!-- Unit Toggle -->
+          <button id="fin-mode-btn" onclick="toggleFinMode()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-mono font-semibold text-slate-800 transition">
+            View: ₹ Crore / Abs
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Visual Chart Container (Pure HTML/CSS responsive bar chart) -->
+      <div id="fin-chart" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Complete Data Table -->
+      <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="px-4 py-3">Metric (₹ Crore, unless stated)</th>
+              <th class="px-4 py-3 text-right font-mono">Q2 FY26</th>
+              <th class="px-4 py-3 text-right font-mono">Q1 FY27</th>
+              <th class="px-4 py-3 text-right font-mono bg-emerald-50/70 text-navy-900">Q2 FY27</th>
+              <th class="px-4 py-3 text-right font-mono">YoY %</th>
+              <th class="px-4 py-3 text-right font-mono">H1 FY27</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 font-mono tabular-nums">
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-sans font-medium text-slate-800">Gross Revenue (Value of Services)</td>
+              <td class="px-4 py-2.5 text-right">42,652</td>
+              <td class="px-4 py-2.5 text-right">45,961</td>
+              <td class="px-4 py-2.5 text-right font-bold bg-emerald-50/40">47,485</td>
+              <td class="px-4 py-2.5 text-right text-emerald-600 font-semibold">+11.3%</td>
+              <td class="px-4 py-2.5 text-right text-slate-400">—</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-sans font-semibold text-slate-900">Operating Revenue (JPL Consolidated)</td>
+              <td class="px-4 py-2.5 text-right">36,332</td>
+              <td class="px-4 py-2.5 text-right">39,173</td>
+              <td class="px-4 py-2.5 text-right font-bold bg-emerald-50/40">40,475</td>
+              <td class="px-4 py-2.5 text-right text-emerald-600 font-semibold">+11.4%</td>
+              <td class="px-4 py-2.5 text-right">79,648</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-sans text-slate-700">RJIL Revenue (Connectivity Entity)</td>
+              <td class="px-4 py-2.5 text-right">31,857</td>
+              <td class="px-4 py-2.5 text-right">34,212</td>
+              <td class="px-4 py-2.5 text-right font-bold bg-emerald-50/40">35,307</td>
+              <td class="px-4 py-2.5 text-right text-emerald-600 font-semibold">+10.8%</td>
+              <td class="px-4 py-2.5 text-right">69,519</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-sans text-slate-700">JPL Standalone (Digital Services)</td>
+              <td class="px-4 py-2.5 text-right">3,941</td>
+              <td class="px-4 py-2.5 text-right">4,747</td>
+              <td class="px-4 py-2.5 text-right font-bold bg-emerald-50/40">4,881</td>
+              <td class="px-4 py-2.5 text-right text-emerald-600 font-semibold">+23.9%</td>
+              <td class="px-4 py-2.5 text-right">9,628</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-sans font-semibold text-slate-900">EBITDA (Consolidated)</td>
+              <td class="px-4 py-2.5 text-right">18,757</td>
+              <td class="px-4 py-2.5 text-right">20,865</td>
+              <td class="px-4 py-2.5 text-right font-bold bg-emerald-50/40">21,879</td>
+              <td class="px-4 py-2.5 text-right text-emerald-600 font-semibold">+16.6%</td>
+              <td class="px-4 py-2.5 text-right">42,744</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-sans text-slate-700">EBITDA Margin (%)</td>
+              <td class="px-4 py-2.5 text-right">51.6%</td>
+              <td class="px-4 py-2.5 text-right">53.3%</td>
+              <td class="px-4 py-2.5 text-right font-bold bg-emerald-50/40">54.1%</td>
+              <td class="px-4 py-2.5 text-right text-emerald-600 font-semibold">+250 bps</td>
+              <td class="px-4 py-2.5 text-right">53.7%</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-sans text-slate-700">EBIT (Consolidated)</td>
+              <td class="px-4 py-2.5 text-right">12,082</td>
+              <td class="px-4 py-2.5 text-right">13,407</td>
+              <td class="px-4 py-2.5 text-right font-bold bg-emerald-50/40">14,268</td>
+              <td class="px-4 py-2.5 text-right text-emerald-600 font-semibold">+18.1%</td>
+              <td class="px-4 py-2.5 text-right">27,675</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-sans font-semibold text-slate-900">Profit After Tax (PAT)</td>
+              <td class="px-4 py-2.5 text-right">7,375</td>
+              <td class="px-4 py-2.5 text-right">7,764</td>
+              <td class="px-4 py-2.5 text-right font-bold bg-emerald-50/40">8,387</td>
+              <td class="px-4 py-2.5 text-right text-emerald-600 font-semibold">+13.7%</td>
+              <td class="px-4 py-2.5 text-right">16,151</td>
+            </tr>
+            <tr class="hover:bg-slate-50 bg-emerald-50/20">
+              <td class="px-4 py-2.5 font-sans font-semibold text-emerald-900">EBITDA less Cash Capex (FCF Proxy)</td>
+              <td class="px-4 py-2.5 text-right">10,129</td>
+              <td class="px-4 py-2.5 text-right">16,681</td>
+              <td class="px-4 py-2.5 text-right font-bold bg-emerald-50/60">15,449</td>
+              <td class="px-4 py-2.5 text-right text-emerald-700 font-bold">+52.5%</td>
+              <td class="px-4 py-2.5 text-right">32,130</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-sans text-slate-700">Net Debt (Cr) / Net Leverage (x)</td>
+              <td class="px-4 py-2.5 text-right">41,161 / 0.55x</td>
+              <td class="px-4 py-2.5 text-right">9,539 / 0.11x</td>
+              <td class="px-4 py-2.5 text-right font-bold bg-emerald-50/40">8,822 / 0.10x</td>
+              <td class="px-4 py-2.5 text-right text-emerald-600 font-semibold">-78.6%</td>
+              <td class="px-4 py-2.5 text-right">0.10x</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-sans text-slate-700">Total Customers (Mn) / Churn (%)</td>
+              <td class="px-4 py-2.5 text-right">506.4 / 1.9%</td>
+              <td class="px-4 py-2.5 text-right">533.3 / 1.6%</td>
+              <td class="px-4 py-2.5 text-right font-bold bg-emerald-50/40">542.4 / 1.6%</td>
+              <td class="px-4 py-2.5 text-right text-emerald-600 font-semibold">+7.1% / -30 bps</td>
+              <td class="px-4 py-2.5 text-right">542.4 / 1.6%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-[11px] text-slate-500 mt-3">
+        <strong>Post-IPO Liquidity Note:</strong> Full-year FY26 closed at ₹1,46,885 Cr revenue, ₹76,255 Cr EBITDA (&gt;$8B), and ₹30,049 Cr PAT. Post-Sep 30, 2026 IPO proceeds of ₹30,188 Cr shifted JPL from ₹8,822 Cr net debt to net-cash positive. Capex over the next 4–5 years is guided not to exceed FY26 levels.
+      </p>
+    </section>
+
+    <!-- 6. INTERACTIVE ARPU & SUBSCRIBER SENSITIVITY SANDBOX -->
+    <section id="sandbox" class="bg-navy-900 text-white rounded-3xl shadow-xl border border-slate-800 p-6 sm:p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Interactive Sandbox</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">ARPU &amp; Subscriber Sensitivity</h2>
+            <p class="text-sm text-slate-300 mt-1">Test illustrative annualized connectivity revenue run-rate from mix-led ARPU uplift or subscriber additions.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-2">
+                <span class="text-slate-300">Exit ARPU (₹ / month)</span>
+                <span id="arpu-val" class="font-mono font-bold text-emerald-400 text-sm">₹218.8</span>
+              </div>
+              <input id="arpu-slider" type="range" min="200" max="300" step="0.5" value="218.8" class="w-full" oninput="updateSandbox()" />
+              <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+                <span>₹200</span>
+                <span>Current: ₹218.8</span>
+                <span>₹300</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-2">
+                <span class="text-slate-300">Total Customers (Mn)</span>
+                <span id="subs-val" class="font-mono font-bold text-emerald-400 text-sm">542.4 Mn</span>
+              </div>
+              <input id="subs-slider" type="range" min="500" max="650" step="1" value="542.4" class="w-full" oninput="updateSandbox()" />
+              <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+                <span>500 Mn</span>
+                <span>Current: 542.4 Mn</span>
+                <span>650 Mn</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-slate-800/80 border border-slate-700 rounded-2xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="col-span-1 sm:col-span-2 pb-4 border-b border-slate-700">
+            <div class="text-xs uppercase tracking-wider text-slate-400">Annualized Connectivity Run-Rate</div>
+            <div id="sim-rev" class="text-4xl font-mono font-bold text-white tabular-nums mt-1">₹1,42,412 Cr</div>
+            <div class="text-xs text-slate-400 mt-1">Formula: ARPU × Customers × 12 ÷ 10 (₹ Cr)</div>
+          </div>
+
+          <div>
+            <div class="text-xs text-slate-400">Delta vs. Q2 Baseline</div>
+            <div id="sim-delta" class="text-2xl font-mono font-bold text-emerald-400 mt-1">+₹0 Cr</div>
+            <div id="sim-pct" class="text-xs font-mono text-slate-300 mt-0.5">0.0% change</div>
+          </div>
+
+          <div>
+            <div class="text-xs text-slate-400">Est. Incremental EBITDA</div>
+            <div id="sim-ebitda" class="text-2xl font-mono font-bold text-sky-300 mt-1">₹0 Cr</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">At ~78% incremental flow-through</div>
+          </div>
+
+          <button onclick="resetSandbox()" class="col-span-1 sm:col-span-2 mt-1 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-slate-100 transition">
+            Reset to Q2 FY27 Baseline (₹218.8 | 542.4 Mn)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. STRATEGIC UPDATES, CATALYSTS VS RISKS -->
+    <section id="catalysts" class="space-y-6">
+      <!-- Accenture JV Spotlight -->
+      <div class="bg-gradient-to-r from-indigo-950 via-navy-900 to-navy-950 text-white rounded-3xl p-6 sm:p-8 border border-indigo-500/30 shadow-lg">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+            Section 05 — Strategic Update
+          </span>
+          <span class="text-xs font-mono text-slate-300">Announced Dec 2, 2026</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-2.5">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Accenture-Jio Autonomous Enterprise JV</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Equal <strong>50:50 joint venture</strong> ($240M USD initial capital contribution each), led by CEO <strong>Senthil Ramani</strong>, targeting operational launch by mid-to-late 2027 in the US and Europe. Combines Reliance’s operating scale and Jio’s licensed IP with Accenture’s ~814,000 workforce and 9,000+ enterprise clients to deliver autonomous operations across telecom, retail/commerce, and energy.
+            </p>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div class="bg-white/10 border border-white/15 rounded-xl p-4">
+              <div class="text-xs text-slate-300">Patent Applications</div>
+              <div class="text-2xl font-mono font-bold text-white mt-1">7,220</div>
+              <div class="text-[11px] text-indigo-300 mt-0.5">4G/5G/6G, AI &amp; Core</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl p-4">
+              <div class="text-xs text-slate-300">UBR Unit Economics</div>
+              <div class="text-2xl font-mono font-bold text-emerald-400 mt-1">~$6 / ~$3</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">ARPU vs. Opex/mo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catalysts vs Risks Side-by-Side -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Bull Catalysts -->
+        <div class="bg-white rounded-3xl border border-emerald-200 shadow-sm p-6 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">↑</div>
+            <div>
+              <h3 class="font-bold text-lg text-slate-900">Key Upside Catalysts (Why BUY)</h3>
+              <p class="text-xs text-slate-500">Click any card to expand details</p>
+            </div>
+          </div>
+
+          <details class="group border border-slate-200 rounded-xl p-4 bg-slate-50 open:bg-emerald-50/40 open:border-emerald-200 transition" open>
+            <summary class="font-semibold text-sm text-slate-900 cursor-pointer list-none flex justify-between items-center">
+              <span>1. Operating Leverage &amp; FCF Inflection</span>
+              <span class="text-emerald-600 font-mono text-xs group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              With major 5G rollout completed (~78% incremental EBITDA flow-through), EBITDA less Cash Capex jumped <strong>+52.5% YoY to ₹15,449 Cr</strong> in Q2 FY27, and Capex is capped near FY26 levels for the next 4–5 years.
+            </p>
+          </details>
+
+          <details class="group border border-slate-200 rounded-xl p-4 bg-slate-50 open:bg-emerald-50/40 open:border-emerald-200 transition">
+            <summary class="font-semibold text-sm text-slate-900 cursor-pointer list-none flex justify-between items-center">
+              <span>2. Home Broadband &amp; Digital Upside</span>
+              <span class="text-emerald-600 font-mono text-xs group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              India's home broadband market is projected to grow from 64 Mn (FY26) to 150 Mn (FY31P). JioAirFiber/UBR (~$3 opex) and digital partnerships (Gemini AI-Pro 18-mo cohort, Canva, JioPC) drive wallet share and lower churn (1.6%).
+            </p>
+          </details>
+
+          <details class="group border border-slate-200 rounded-xl p-4 bg-slate-50 open:bg-emerald-50/40 open:border-emerald-200 transition">
+            <summary class="font-semibold text-sm text-slate-900 cursor-pointer list-none flex justify-between items-center">
+              <span>3. Global IP &amp; JV Monetization</span>
+              <span class="text-emerald-600 font-mono text-xs group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              The Accenture-Jio 50:50 JV ($240M each) de-risks international enterprise go-to-market in the US/Europe without heavy tower/fiber Capex, backed by 7,220 patent applications.
+            </p>
+          </details>
+        </div>
+
+        <!-- Key Risks -->
+        <div class="bg-white rounded-3xl border border-rose-200 shadow-sm p-6 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold">!</div>
+            <div>
+              <h3 class="font-bold text-lg text-slate-900">Key Risks &amp; Watchpoints</h3>
+              <p class="text-xs text-slate-500">Click any card to expand details</p>
+            </div>
+          </div>
+
+          <details class="group border border-slate-200 rounded-xl p-4 bg-slate-50 open:bg-rose-50/40 open:border-rose-200 transition" open>
+            <summary class="font-semibold text-sm text-slate-900 cursor-pointer list-none flex justify-between items-center">
+              <span>1. Off-Balance-Sheet Lease Commitments</span>
+              <span class="text-rose-600 font-mono text-xs group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              While post-IPO JPL is net-cash positive, investors must monitor long-term fixed fiber (JDFPL) and tower (Summit Digitel) lease outflows that represent real economic fixed costs.
+            </p>
+          </details>
+
+          <details class="group border border-slate-200 rounded-xl p-4 bg-slate-50 open:bg-rose-50/40 open:border-rose-200 transition">
+            <summary class="font-semibold text-sm text-slate-900 cursor-pointer list-none flex justify-between items-center">
+              <span>2. Rising Finance Costs &amp; RoCE</span>
+              <span class="text-rose-600 font-mono text-xs group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Q2 FY27 finance costs rose <strong>+40.3% YoY to ₹3,009 Cr</strong>, and annualised RoCE sits at <strong>11.0%</strong> (vs. 12.5% in Q2 FY26) as the capital base expands with capitalized 5G/spectrum assets.
+            </p>
+          </details>
+
+          <details class="group border border-slate-200 rounded-xl p-4 bg-slate-50 open:bg-rose-50/40 open:border-rose-200 transition">
+            <summary class="font-semibold text-sm text-slate-900 cursor-pointer list-none flex justify-between items-center">
+              <span>3. JV Execution &amp; Regulatory Risk</span>
+              <span class="text-rose-600 font-mono text-xs group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              The Accenture JV awaits antitrust/regulatory approvals (mid-to-late 2027 launch). Domestic tariff hikes remain sensitive to Bharti Airtel competition and TRAI/DoT oversight.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer & Disclaimer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-4">
+    <div class="bg-slate-200/70 border border-slate-300 rounded-2xl p-6 text-xs text-slate-600 leading-relaxed flex flex-col sm:flex-row justify-between gap-4">
+      <div class="max-w-4xl">
+        <strong class="text-slate-800">Analyst Disclosures &amp; Disclaimer:</strong> This interactive report is prepared for educational and informational purposes only based on Jio Platforms Limited’s Q2 &amp; H1 FY27 Results Presentation &amp; Analyst Call Transcript (Oct 30, 2026) and the Accenture-Jio JV Media Release (Dec 2, 2026) filed with BSE (545004) and NSE (JPL). It does not constitute personalized investment advice, a solicitation, or an offer to buy or sell securities. Pre-IPO Net Leverage (0.10x) excludes the ₹30,188 Cr IPO proceeds impact. Investors should consult a SEBI-registered investment advisor before making financial decisions.
+      </div>
+      <div class="shrink-0 flex sm:flex-col items-center sm:items-end justify-center gap-2 no-print">
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold transition">
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Logic -->
+  <script>
+    // 1. Business Model Switcher
+    function switchLayer(layer) {
+      const btnA = document.getElementById('btn-layer-a');
+      const btnB = document.getElementById('btn-layer-b');
+      const panelA = document.getElementById('panel-layer-a');
+      const panelB = document.getElementById('panel-layer-b');
+
+      if (layer === 'A') {
+        btnA.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm';
+        btnB.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+        panelA.classList.remove('hidden');
+        panelB.classList.add('hidden');
+      } else {
+        btnB.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-600 text-white shadow-sm';
+        btnA.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+        panelB.classList.remove('hidden');
+        panelA.classList.add('hidden');
+      }
+    }
+
+    // 2. Corporate Structure & Cash Flow Map
+    const nodeData = {
+      ril: {
+        title: 'Reliance Industries Ltd. (RIL) & Shareholders',
+        desc: 'RIL retains a controlling ~64.5% stake in Jio Platforms Limited, while global strategic partners (Meta, Google), private equity funds, and public shareholders post-October 2026 IPO hold ~35.5%.',
+        m1: ['RIL Ownership', '~64.5%'],
+        m2: ['Strategic & Public', '~35.5%'],
+        m3: ['Governance', 'Holding Parent']
+      },
+      jpl: {
+        title: 'Jio Platforms Limited (JPL)',
+        desc: 'The listed holding company (NSE: JPL | BSE: 545004) uniting RJIL’s connectivity utility with high-growth digital, AI, cloud, and enterprise software platforms.',
+        m1: ['Consolidated Q2 Rev', '₹40,475 Cr (+11.4%)'],
+        m2: ['Digital SA Q2 Rev', '₹4,881 Cr (+23.9%)'],
+        m3: ['Post-IPO Balance Sheet', 'Net-Cash Positive']
+      },
+      rjil: {
+        title: 'Reliance Jio Infocomm (RJIL)',
+        desc: 'The 100%-owned licensed telecom operator housing DoT spectrum, core 4G/5G SA infrastructure, 542.4 Mn total users, and 300 Mn 5G SA subscribers.',
+        m1: ['Q2 Revenue', '₹35,307 Cr (~87%)'],
+        m2: ['Monthly Data / User', '44.2 GB (+14% YoY)'],
+        m3: ['Fixed Broadband', '~30 Mn Homes']
+      },
+      apps: {
+        title: 'Subsidiaries & Digital Apps',
+        desc: 'High-margin consumer and B2B ecosystem running atop RJIL’s pipe—monetizing JioTV+, JioHotstar, JioGames, JioPC, Gemini AI-Pro, Canva, Cloud, IoT, and Quantum-Safe Networking.',
+        m1: ['Growth Rate', '+23.9% YoY'],
+        m2: ['TV OS Penetration', '93% of 30 Mn Homes'],
+        m3: ['IP Portfolio', '7,220 Patent Apps']
+      },
+      customers: {
+        title: 'Customers, Homes & Enterprises',
+        desc: '542.4 Mn wireless subscribers, ~30 Mn connected homes, and enterprise clients paying recurring monthly prepaid/postpaid bills directly to RJIL.',
+        m1: ['Exit ARPU', '₹218.8 / month'],
+        m2: ['Monthly Churn', '1.6% (-30 bps YoY)'],
+        m3: ['Cash Flow Direction', 'Customers → RJIL']
+      },
+      jdfpl: {
+        title: 'JDFPL (Fiber InvIT)',
+        desc: 'Owns buried optical fiber glass cables. Carved out into an independent SEBI-registered InvIT (51% Digital Fibre InvIT / 49% Reliance) to keep JPL’s balance sheet light.',
+        m1: ['Cash Flow Direction', 'RJIL → JDFPL (Fiber Rent)'],
+        m2: ['Use of Proceeds', 'O&M + Debt Interest + Yield'],
+        m3: ['Analyst Watchpoint', 'Fixed off-balance-sheet lease']
+      },
+      summit: {
+        title: 'Summit Digitel (Tower InvIT)',
+        desc: 'Brookfield-sponsored InvIT and third-party tower partners owning passive steel towers and compact urban monopoles leased to RJIL on long-term contracts.',
+        m1: ['Cash Flow Direction', 'RJIL → Tower InvIT'],
+        m2: ['Asset Type', 'Steel Towers / Poles'],
+        m3: ['Use of Proceeds', 'O&M + Debt Interest + Yield']
+      },
+      dot: {
+        title: 'Dept. of Telecom (DoT) / Govt. of India',
+        desc: 'Regulator and spectrum licensor. RJIL pays spectrum auction installments and Adjusted Gross Revenue (AGR) license fees to the Government of India.',
+        m1: ['Cash Flow Direction', 'RJIL → DoT / GoI'],
+        m2: ['Spectrum Regime', 'Technology-Neutral (6G Ready)'],
+        m3: ['Oversight', 'TRAI / DoT']
+      }
+    };
+
+    function selectNode(key) {
+      const info = nodeData[key];
+      if (!info) return;
+      document.getElementById('node-title').textContent = info.title;
+      document.getElementById('node-desc').textContent = info.desc;
+      document.getElementById('node-meta').innerHTML = `
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">${info.m1[0]}</span>
+          <span class="font-mono text-emerald-300 text-right">${info.m1[1]}</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">${info.m2[0]}</span>
+          <span class="text-slate-200 text-right">${info.m2[1]}</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">${info.m3[0]}</span>
+          <span class="text-amber-300 text-right">${info.m3[1]}</span>
+        </div>
+      `;
+    }
+
+    let flowActive = true;
+    function toggleCashFlow() {
+      flowActive = !flowActive;
+      const container = document.getElementById('flow-container');
+      const label = document.getElementById('flow-label');
+      const dot = document.getElementById('flow-dot');
+      if (flowActive) {
+        container.classList.add('flow-active');
+        label.textContent = 'Animate Cash Flow: ON';
+        dot.classList.add('animate-pulse');
+      } else {
+        container.classList.remove('flow-active');
+        label.textContent = 'Animate Cash Flow: OFF';
+        dot.classList.remove('animate-pulse');
+      }
+    }
+
+    // 3. Spectrum Band Explorer
+    const bands = {
+      low: {
+        label: '700 / 800 MHz',
+        cov: 95,
+        covText: '95% (Max Reach)',
+        spd: 35,
+        spdText: '35% (Balanced)',
+        note: '<strong>Physics &amp; 6G Advantage:</strong> Low-band waves travel long distances and penetrate concrete walls effectively, making 700 MHz Jio\'s crown jewel for deep indoor 5G SA. Because spectrum is <strong>technology-neutral in India</strong>, future 6G services can be refarmed onto existing 5G bands alongside new mid-band allocations.'
+      },
+      mid: {
+        label: '1800 / 2300 / 3300 MHz',
+        cov: 68,
+        covText: '68% (City-Wide)',
+        spd: 75,
+        spdText: '75% (High Capacity)',
+        note: '<strong>City-Wide 4G/5G Workhorse:</strong> Mid-band balances wide urban coverage with heavy data capacity—carrying the bulk of India\'s 44.2 GB/user/month consumption. Delivered via compact <strong>grey monopole towers</strong> on leased municipal/private footprints rather than purchased land.'
+      },
+      high: {
+        label: '26 GHz mmWave',
+        cov: 24,
+        covText: '24% (Short Range)',
+        spd: 98,
+        spdText: '98% (Ultra-Dense Peak)',
+        note: '<strong>Ultra-Dense Hotspots &amp; Fixed Wireless:</strong> Millimeter wave (26 GHz) delivers fiber-like peak speeds in stadiums, enterprise campuses, and dense clusters with minimal interference, complementing Jio\'s terrestrial fiber and UBR air-fiber stack.'
+      }
+    };
+
+    function selectBand(id) {
+      const b = bands[id];
+      ['low', 'mid', 'high'].forEach(k => {
+        const el = document.getElementById('band-' + k);
+        if (k === id) {
+          el.className = 'text-left p-4 rounded-xl border-2 border-navy-900 bg-navy-900 text-white transition';
+          el.querySelector('span:last-child').className = 'font-mono text-xs bg-white/15 px-2 py-0.5 rounded';
+          el.querySelector('p').className = 'text-xs text-slate-300 mt-1';
+        } else {
+          el.className = 'text-left p-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-slate-300 text-slate-900 transition';
+          el.querySelector('span:last-child').className = 'font-mono text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded';
+          el.querySelector('p').className = 'text-xs text-slate-500 mt-1';
+        }
+      });
+      document.getElementById('path-band-label').textContent = b.label;
+      document.getElementById('band-cov-bar').style.width = b.cov + '%';
+      document.getElementById('band-cov-text').textContent = b.covText;
+      document.getElementById('band-spd-bar').style.width = b.spd + '%';
+      document.getElementById('band-spd-text').textContent = b.spdText;
+      document.getElementById('band-note').innerHTML = b.note;
+    }
+
+    // 4. Financial Chart Explorer
+    let activeFinTab = 'rev';
+    let finMode = 'abs'; // 'abs' or 'yoy'
+
+    const finDatasets = {
+      rev: [
+        { title: 'Operating Revenue (Consol)', unit: '₹ Cr', q2_26: 36332, q1_27: 39173, q2_27: 40475, yoy: '+11.4%', yoyNum: 11.4, color: 'bg-navy-800' },
+        { title: 'RJIL Revenue (Connectivity)', unit: '₹ Cr', q2_26: 31857, q1_27: 34212, q2_27: 35307, yoy: '+10.8%', yoyNum: 10.8, color: 'bg-slate-600' },
+        { title: 'JPL Standalone (Digital)', unit: '₹ Cr', q2_26: 3941, q1_27: 4747, q2_27: 4881, yoy: '+23.9%', yoyNum: 23.9, color: 'bg-emerald-500' }
+      ],
+      prof: [
+        { title: 'EBITDA (Consolidated)', unit: '₹ Cr', q2_26: 18757, q1_27: 20865, q2_27: 21879, yoy: '+16.6%', yoyNum: 16.6, color: 'bg-navy-800' },
+        { title: 'Profit After Tax (PAT)', unit: '₹ Cr', q2_26: 7375, q1_27: 7764, q2_27: 8387, yoy: '+13.7%', yoyNum: 13.7, color: 'bg-sky-600' },
+        { title: 'EBITDA less Cash Capex', unit: '₹ Cr', q2_26: 10129, q1_27: 16681, q2_27: 15449, yoy: '+52.5%', yoyNum: 52.5, color: 'bg-emerald-500' }
+      ],
+      bs: [
+        { title: 'Total Customers (Mn)', unit: 'Mn', q2_26: 506.4, q1_27: 533.3, q2_27: 542.4, yoy: '+7.1%', yoyNum: 7.1, color: 'bg-emerald-500' },
+        { title: 'Pre-IPO Net Debt (₹ Cr)', unit: '₹ Cr', q2_26: 41161, q1_27: 9539, q2_27: 8822, yoy: '-78.6%', yoyNum: 78.6, color: 'bg-amber-500' },
+        { title: 'EBITDA Margin (%)', unit: '%', q2_26: 51.6, q1_27: 53.3, q2_27: 54.1, yoy: '+250 bps', yoyNum: 25, color: 'bg-navy-800' }
+      ]
+    };
+
+    function renderFinChart() {
+      const container = document.getElementById('fin-chart');
+      const items = finDatasets[activeFinTab];
+      container.innerHTML = items.map(item => {
+        if (finMode === 'abs') {
+          const max = Math.max(item.q2_26, item.q1_27, item.q2_27);
+          const p1 = Math.max(12, Math.round((item.q2_26 / max) * 100));
+          const p2 = Math.max(12, Math.round((item.q1_27 / max) * 100));
+          const p3 = Math.max(12, Math.round((item.q2_27 / max) * 100));
+          return `
+            <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
+              <div class="flex justify-between items-start gap-2 mb-3">
+                <span class="text-xs font-bold text-slate-800">${item.title}</span>
+                <span class="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${item.yoy}</span>
+              </div>
+              <div class="h-28 flex items-end gap-3 pt-2">
+                <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                  <span class="text-[10px] font-mono text-slate-500">${item.q2_26.toLocaleString()}</span>
+                  <div class="w-full rounded-t-md bg-slate-300 transition-all duration-500" style="height:${p1}%"></div>
+                  <span class="text-[10px] font-medium text-slate-500">Q2'26</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                  <span class="text-[10px] font-mono text-slate-600">${item.q1_27.toLocaleString()}</span>
+                  <div class="w-full rounded-t-md bg-slate-400 transition-all duration-500" style="height:${p2}%"></div>
+                  <span class="text-[10px] font-medium text-slate-500">Q1'27</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                  <span class="text-[10px] font-mono font-bold text-slate-900">${item.q2_27.toLocaleString()}</span>
+                  <div class="w-full rounded-t-md ${item.color} transition-all duration-500" style="height:${p3}%"></div>
+                  <span class="text-[10px] font-bold text-slate-900">Q2'27</span>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const w = Math.min(100, Math.max(18, Math.abs(item.yoyNum) * 1.25));
+          return `
+            <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-center gap-3">
+              <div class="text-xs font-bold text-slate-800">${item.title}</div>
+              <div class="text-3xl font-mono font-extrabold text-emerald-600">${item.yoy}</div>
+              <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full ${item.color} rounded-full transition-all duration-500" style="width:${w}%"></div>
+              </div>
+              <div class="text-[11px] text-slate-500 font-mono">Q2 FY27 vs. Q2 FY26 YoY Change</div>
+            </div>
+          `;
+        }
+      }).join('');
+    }
+
+    function setFinTab(tab) {
+      activeFinTab = tab;
+      ['rev', 'prof', 'bs'].forEach(k => {
+        const btn = document.getElementById('fin-tab-' + k);
+        btn.className = k === tab
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      });
+      renderFinChart();
+    }
+
+    function toggleFinMode() {
+      finMode = finMode === 'abs' ? 'yoy' : 'abs';
+      document.getElementById('fin-mode-btn').textContent = finMode === 'abs' ? 'View: ₹ Crore / Abs' : 'View: YoY % Growth';
+      renderFinChart();
+    }
+
+    // 5. ARPU & Subscriber Sensitivity Sandbox
+    const BASE_ARPU = 218.8;
+    const BASE_SUBS = 542.4;
+    const BASE_REV = (BASE_ARPU * BASE_SUBS * 12) / 10; // ₹ Crore
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN') + ' Cr';
+    }
+
+    function updateSandbox() {
+      const arpu = parseFloat(document.getElementById('arpu-slider').value);
+      const subs = parseFloat(document.getElementById('subs-slider').value);
+      const simRev = (arpu * subs * 12) / 10;
+      const delta = simRev - BASE_REV;
+      const pct = (delta / BASE_REV) * 100;
+      const incEbitda = delta * 0.78;
+
+      document.getElementById('arpu-val').textContent = '₹' + arpu.toFixed(1);
+      document.getElementById('subs-val').textContent = subs.toFixed(1) + ' Mn';
+      document.getElementById('sim-rev').textContent = formatINR(simRev);
+
+      const deltaEl = document.getElementById('sim-delta');
+      deltaEl.textContent = (delta >= 0 ? '+' : '') + formatINR(delta);
+      deltaEl.className = 'text-2xl font-mono font-bold mt-1 ' + (delta >= 0 ? 'text-emerald-400' : 'text-rose-400');
+
+      document.getElementById('sim-pct').textContent = (pct >= 0 ? '+' : '') + pct.toFixed(1) + '% vs. baseline';
+      document.getElementById('sim-ebitda').textContent = (incEbitda >= 0 ? '+' : '') + formatINR(incEbitda);
+    }
+
+    function resetSandbox() {
+      document.getElementById('arpu-slider').value = BASE_ARPU;
+      document.getElementById('subs-slider').value = BASE_SUBS;
+      updateSandbox();
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFinChart();
+      updateSandbox();
+    });
+  </script>
+</body>
+</html>
