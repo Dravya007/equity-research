@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supreet Chemicals Limited — Interactive Equity Research &amp; IPO Analysis</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-badge {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 0.34rem 0.55rem;
+      border-radius: 7px;
+    }
+    .brand-name { font-weight: 700; font-size: 0.92rem; line-height: 1.2; }
+    .brand-sub { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+
+    .nav-links {
+      display: flex;
+      gap: 0.95rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.55rem; }
+    .nav-pill {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+    }
+    .btn {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); border-color: var(--navy); }
+    .btn-print {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .btn-print:hover { background: #1e293b; }
+
+    /* Layout */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+    section {
+      margin-top: 2.25rem;
+      scroll-margin-top: 4.5rem;
+    }
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+    .section-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      margin-bottom: 0.25rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 1.65rem 1.75rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .hero-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.18rem 0.55rem;
+    }
+    .hero h1 {
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .hero-desc {
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.62;
+    }
+
+    .status-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .status-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .status-badge {
+      display: inline-block;
+      margin-top: 0.2rem;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+    }
+    .status-main {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--green);
+      letter-spacing: 0.01em;
+      margin-top: 0.25rem;
+    }
+    .status-rows {
+      border-top: 1px solid var(--border-strong);
+      padding-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8rem;
+      gap: 0.5rem;
+    }
+    .status-row span:first-child { color: var(--muted); font-weight: 500; }
+    .status-row span:last-child { color: var(--navy); font-weight: 700; text-align: right; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 1.32rem; font-weight: 800; color: var(--navy); margin: 0.15rem 0; }
+    .kpi-sub { font-size: 0.73rem; font-weight: 600; color: var(--green); }
+    .kpi-sub.amber { color: var(--amber); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Clickable Value Chain */
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .node-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.15s;
+    }
+    .node-box:hover, .node-box.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .node-step { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); font-weight: 700; }
+    .node-name { font-size: 0.92rem; font-weight: 700; color: var(--navy); margin: 0.2rem 0; }
+    .node-sub { font-size: 0.75rem; color: var(--muted); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { color: var(--navy); }
+    tr.highlight { background: var(--primary-soft); font-weight: 700; color: var(--navy); }
+
+    /* Sandbox */
+    .slider-group { margin-bottom: 1rem; }
+    .slider-header { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 0.3rem; }
+    .slider-header strong { color: var(--primary); }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .sandbox-out {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    .sandbox-metric .lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .sandbox-metric .val { font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-top: 0.15rem; }
+
+    /* Accordions */
+    .accordion-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.6rem;
+      overflow: hidden;
+    }
+    .accordion-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: left;
+    }
+    .accordion-body {
+      display: none;
+      padding: 0.7rem 1rem 0.9rem;
+      font-size: 0.84rem;
+      color: #334155;
+      border-top: 1px solid var(--border);
+      background: #fcfdff;
+    }
+    .accordion-item.open .accordion-body { display: block; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid-2 { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .node-grid { grid-template-columns: 1fr 1fr; }
+      .sandbox-out { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      .navbar, .btn, .tab-btn, input[type="range"] { display: none !important; }
+      .hero, .card, .kpi-card, .node-box, .accordion-item { box-shadow: none !important; }
+      .accordion-body { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#thesis">
+        <span class="brand-badge">SCL</span>
+        <div>
+          <span class="brand-name">Supreet Chemicals Ltd.</span>
+          <span class="brand-sub">NSE &amp; BSE Proposed | Specialty Chemicals</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#thesis">Thesis</a>
+        <a href="#chemistry">Chemistry</a>
+        <a href="#facility4">Facility 4 Loop</a>
+        <a href="#financials">Financials</a>
+        <a href="#sandbox">Sandbox</a>
+        <a href="#peers">Peers</a>
+        <a href="#risks">Catalysts &amp; Risks</a>
+      </div>
+      <div class="nav-actions">
+        <span class="nav-pill">RATING: BUY</span>
+        <button class="btn btn-print" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section id="thesis" style="margin-top: 0;">
+      <div class="hero">
+        <div>
+          <div class="hero-eyebrow">EQUITY RESEARCH &amp; BUSINESS ARCHITECTURE | INDIA SPECIALTY CHEMICALS</div>
+          <div class="hero-chips">
+            <span class="hero-chip">NSE / BSE Proposed | FV: ₹2</span>
+            <span class="hero-chip">Dec 22–24, 2026</span>
+            <span class="hero-chip">Price Band: ₹134 – ₹142</span>
+          </div>
+          <h1>Supreet Chemicals Limited</h1>
+          <p class="hero-desc">
+            <strong>Investment Thesis — BUY:</strong> Incorporated in 1992 in Vapi, Gujarat, Supreet Chemicals manufactures
+            <strong>168 commercialized specialty chemical intermediates</strong> across 15+ chemistries and up to 15 multi-step unit operations.
+            Following its <strong>₹99 Cr Pre-IPO placement at ₹142/share</strong> on Dec 4, 2026, the IPO is a <strong>100% Fresh Issue of ₹400 Cr</strong>
+            (zero Offer for Sale) dedicated to funding the greenfield <strong>Manufacturing Facility 4</strong> (expanding capacity from
+            <strong>6,962 MTPA to 12,985 MTPA</strong>) and ₹65 Cr of debt repayment. FY26 closed with ₹407.29 Cr revenue, ₹92.08 Cr EBITDA (22.6% margin),
+            and ₹58.22 Cr PAT, backed by ₹103.95 Cr in cumulative 3-year operating cash flow.
+          </p>
+        </div>
+
+        <aside class="status-box">
+          <div>
+            <div class="status-label">ANALYST RATING</div>
+            <span class="status-badge">IPO INITIATING</span>
+            <div class="status-main">BUY</div>
+          </div>
+          <div class="status-rows">
+            <div class="status-row">
+              <span>Dec 2026 IPO</span>
+              <span>₹400.00 Cr (Fresh)</span>
+            </div>
+            <div class="status-row">
+              <span>Price Band (@ Cap)</span>
+              <span>₹134 – ₹142 (24.1x P/E)</span>
+            </div>
+            <div class="status-row">
+              <span>FY26 Benchmark</span>
+              <span>₹92.08 Cr EBITDA</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">FY26 Revenue</div>
+          <div class="kpi-value">₹407.3 Cr</div>
+          <div class="kpi-sub">+30.3% FY24–26 CAGR</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">EBITDA Margin</div>
+          <div class="kpi-value">22.6%</div>
+          <div class="kpi-sub">+579 bps vs FY24</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">FY26 PAT &amp; RoE</div>
+          <div class="kpi-value">₹58.2 Cr</div>
+          <div class="kpi-sub">21.9% RoE (avg. NW)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">FY26 Utilization</div>
+          <div class="kpi-value">83.4%</div>
+          <div class="kpi-sub amber">6,962 MTPA base</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">3Y Cumulative OCF</div>
+          <div class="kpi-value">₹104.0 Cr</div>
+          <div class="kpi-sub">~77% PAT conversion</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Chemistry -->
+    <section id="chemistry">
+      <div class="section-tag">Section 01</div>
+      <h2 class="section-title">Chemistry &amp; Product Architecture</h2>
+      <p class="section-sub">Toggle between Supreet's product families to inspect reaction complexity, key molecules, and FY26 revenue share.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showChem('amines', this)">Aromatic Amines &amp; Sulphonamides (33.0%)</button>
+        <button class="tab-btn" onclick="showChem('phenols', this)">Amino Phenols (15.2%)</button>
+        <button class="tab-btn" onclick="showChem('specialties', this)">Other Specialties (39.9%)</button>
+        <button class="tab-btn" onclick="showChem('others', this)">CMO &amp; Others (11.9%)</button>
+      </div>
+      <div class="card" id="chem-panel"></div>
+    </section>
+
+    <!-- Section 02: Value Chain & Facility 4 -->
+    <section id="facility4">
+      <div class="section-tag">Section 02</div>
+      <h2 class="section-title">Operating Loop &amp; Greenfield Facility 4</h2>
+      <p class="section-sub">Click any stage to inspect sourcing, installed capacity, capex deployment, and customer reach.</p>
+
+      <div class="node-grid">
+        <button class="node-box active" onclick="showNode('feedstock', this)">
+          <div class="node-step">Stage 1</div>
+          <div class="node-name">Feedstock Sourcing</div>
+          <div class="node-sub">MNCB, PNCB, ONCB &amp; acids</div>
+        </button>
+        <button class="node-box" onclick="showNode('units', this)">
+          <div class="node-step">Stage 2</div>
+          <div class="node-name">Units 1–3 (Vapi)</div>
+          <div class="node-sub">6,962 MTPA | 83.4% util.</div>
+        </button>
+        <button class="node-box" onclick="showNode('greenfield', this)">
+          <div class="node-step">Stage 3</div>
+          <div class="node-name">Facility 4 Expansion</div>
+          <div class="node-sub">+6,023 MTPA | ₹464 Cr capex</div>
+        </button>
+        <button class="node-box" onclick="showNode('customers', this)">
+          <div class="node-step">Stage 4</div>
+          <div class="node-name">Domestic &amp; Exports</div>
+          <div class="node-sub">276 clients | 14 countries</div>
+        </button>
+      </div>
+      <div class="card" id="node-detail"></div>
+    </section>
+
+    <!-- Section 03: Financials -->
+    <section id="financials">
+      <div class="section-tag">Section 03</div>
+      <h2 class="section-title">Restated Financial Performance (Standalone)</h2>
+      <p class="section-sub">Revenue, operating margins, normalized Q1 FY27 (ex-₹13.71 Cr fire insurance claim), and cash flows.</p>
+
+      <div class="grid-2" style="margin-bottom: 1rem;">
+        <div class="card">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:0.5rem;">REVENUE VS. EBITDA (₹ Cr)</div>
+          <svg viewBox="0 0 360 175" width="100%" height="175" aria-label="Revenue and EBITDA bar chart">
+            <line x1="30" y1="145" x2="345" y2="145" stroke="#cbd5e1" stroke-width="1" />
+            <rect x="52" y="81" width="28" height="64" rx="4" fill="#0f172a" />
+            <rect x="84" y="134" width="28" height="11" rx="4" fill="#1d4ed8" />
+            <text x="66" y="75" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">240</text>
+            <text x="98" y="128" fill="#1d4ed8" font-size="10" font-weight="700" text-anchor="middle">40</text>
+            <text x="82" y="162" fill="#64748b" font-size="11" text-anchor="middle">FY24</text>
+
+            <rect x="150" y="48" width="28" height="97" rx="4" fill="#0f172a" />
+            <rect x="182" y="124" width="28" height="21" rx="4" fill="#1d4ed8" />
+            <text x="164" y="42" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">363</text>
+            <text x="196" y="118" fill="#1d4ed8" font-size="10" font-weight="700" text-anchor="middle">78</text>
+            <text x="180" y="162" fill="#64748b" font-size="11" text-anchor="middle">FY25</text>
+
+            <rect x="248" y="36" width="28" height="109" rx="4" fill="#0f172a" />
+            <rect x="280" y="120" width="28" height="25" rx="4" fill="#1d4ed8" />
+            <text x="262" y="30" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">407</text>
+            <text x="294" y="114" fill="#1d4ed8" font-size="10" font-weight="700" text-anchor="middle">92</text>
+            <text x="278" y="162" fill="#64748b" font-size="11" text-anchor="middle">FY26</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:0.5rem;">OPERATING CASH FLOW VS. CAPEX (₹ Cr)</div>
+          <svg viewBox="0 0 360 175" width="100%" height="175" aria-label="OCF and Capex bar chart">
+            <line x1="30" y1="145" x2="345" y2="145" stroke="#cbd5e1" stroke-width="1" />
+            <rect x="52" y="137" width="28" height="8" rx="4" fill="#047857" />
+            <rect x="84" y="102" width="28" height="43" rx="4" fill="#b45309" />
+            <text x="66" y="131" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">9</text>
+            <text x="98" y="96" fill="#b45309" font-size="10" font-weight="700" text-anchor="middle">48</text>
+            <text x="82" y="162" fill="#64748b" font-size="11" text-anchor="middle">FY24</text>
+
+            <rect x="150" y="108" width="28" height="37" rx="4" fill="#047857" />
+            <rect x="182" y="35" width="28" height="110" rx="4" fill="#b45309" />
+            <text x="164" y="102" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">41</text>
+            <text x="196" y="29" fill="#b45309" font-size="10" font-weight="700" text-anchor="middle">123</text>
+            <text x="180" y="162" fill="#64748b" font-size="11" text-anchor="middle">FY25</text>
+
+            <rect x="248" y="97" width="28" height="48" rx="4" fill="#047857" />
+            <rect x="280" y="106" width="28" height="39" rx="4" fill="#b45309" />
+            <text x="262" y="91" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">54</text>
+            <text x="294" y="100" fill="#b45309" font-size="10" font-weight="700" text-anchor="middle">43</text>
+            <text x="278" y="162" fill="#64748b" font-size="11" text-anchor="middle">FY26</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Particulars (₹ Cr)</th>
+              <th>FY24</th>
+              <th>FY25</th>
+              <th>FY26</th>
+              <th>Q1 FY27 (3M)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Revenue from Operations</td><td>239.76</td><td>362.55</td><td>407.29</td><td>106.26</td></tr>
+            <tr><td>Raw Material Cost</td><td>146.55</td><td>224.64</td><td>251.77</td><td>63.65</td></tr>
+            <tr><td>Operating EBITDA (excl. OI)</td><td>40.33</td><td>78.42</td><td>92.08</td><td>25.97</td></tr>
+            <tr><td>EBITDA Margin (%)</td><td>16.82%</td><td>21.63%</td><td>22.61%</td><td>24.44%</td></tr>
+            <tr><td>Exceptional Item (Fire Ins. Claim)</td><td>—</td><td>—</td><td>—</td><td>13.71</td></tr>
+            <tr><td>PAT (Reported)</td><td>25.59</td><td>51.92</td><td>58.22</td><td>25.25</td></tr>
+            <tr><td>Operating Cash Flow (OCF)</td><td>8.64</td><td>41.21</td><td>54.10</td><td>25.62</td></tr>
+            <tr><td>Total Borrowings</td><td>80.89</td><td>200.70</td><td>193.35</td><td>144.84</td></tr>
+            <tr><td>Net Working Capital Days</td><td>167</td><td>135</td><td>158</td><td>167</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 04: Sandbox -->
+    <section id="sandbox">
+      <div class="section-tag">Section 04 — Interactive Sandbox</div>
+      <h2 class="section-title">Facility 4 Ramp-Up &amp; Valuation Sensitivity</h2>
+      <p class="section-sub">Adjust future utilization (on 12,985 MTPA post-Facility 4) and EBITDA margin to stress-test implied EV/EBITDA at ₹142/share.</p>
+
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <div class="slider-group">
+              <div class="slider-header"><span>Target Capacity Utilization (12,985 MTPA)</span><strong id="util-val">75%</strong></div>
+              <input type="range" id="util-slider" min="50" max="90" value="75" oninput="updateSandbox()" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-header"><span>Target EBITDA Margin (%)</span><strong id="ebitda-val">22.6%</strong></div>
+              <input type="range" id="ebitda-slider" min="16" max="26" step="0.2" value="22.6" oninput="updateSandbox()" />
+            </div>
+            <button class="btn" onclick="resetSandbox()">Reset to Base Case (75% | 22.6%)</button>
+          </div>
+          <div class="sandbox-out">
+            <div class="sandbox-metric">
+              <div class="lbl">Est. Revenue Run-Rate</div>
+              <div class="val" id="out-rev">₹683 Cr</div>
+            </div>
+            <div class="sandbox-metric">
+              <div class="lbl">Est. EBITDA</div>
+              <div class="val" id="out-ebitda">₹154 Cr</div>
+            </div>
+            <div class="sandbox-metric">
+              <div class="lbl">Implied EV / EBITDA</div>
+              <div class="val" id="out-mult">7.2x</div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:0.74rem;color:var(--muted);margin-top:0.8rem;">
+          Assumes FY26 realization (~₹7.02 lakh/MT on 5,805 MT sold) and illustrative EV of ₹1,112 Cr (net of IPO cash &amp; debt repayment).
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 05: Peer Comparison -->
+    <section id="peers">
+      <div class="section-tag">Section 05</div>
+      <h2 class="section-title">Listed Peer Comparison</h2>
+      <p class="section-sub">Click any column header to sort. Supreet metrics are post-issue at ₹142 upper band (FY26).</p>
+
+      <div class="card table-wrap">
+        <table id="peer-table">
+          <thead>
+            <tr>
+              <th class="sortable" onclick="sortTable(0)">Company ⇅</th>
+              <th class="sortable" onclick="sortTable(1)">Mkt Cap (₹ Cr) ⇅</th>
+              <th class="sortable" onclick="sortTable(2)">Sales (₹ Cr) ⇅</th>
+              <th class="sortable" onclick="sortTable(3)">EBITDA Margin (%) ⇅</th>
+              <th class="sortable" onclick="sortTable(4)">RoE (%) ⇅</th>
+              <th class="sortable" onclick="sortTable(5)">P/E (x) ⇅</th>
+              <th class="sortable" onclick="sortTable(6)">EV/EBITDA (x) ⇅</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td>Supreet Chemicals (IPO @ ₹142)</td><td>1401</td><td>407</td><td>22.6</td><td>19.8</td><td>24.1</td><td>12.1</td></tr>
+            <tr><td>Deepak Nitrite Ltd</td><td>22171</td><td>7887</td><td>12.5</td><td>9.4</td><td>40.2</td><td>23.7</td></tr>
+            <tr><td>Balaji Amines Ltd</td><td>5686</td><td>1419</td><td>18.7</td><td>8.5</td><td>34.0</td><td>20.9</td></tr>
+            <tr><td>Alkyl Amines Chemicals</td><td>7495</td><td>1536</td><td>18.6</td><td>11.7</td><td>41.6</td><td>25.6</td></tr>
+            <tr><td>Aarti Industries Ltd</td><td>16516</td><td>8286</td><td>14.1</td><td>7.0</td><td>39.9</td><td>17.8</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 06: Catalysts & Risks -->
+    <section id="risks">
+      <div class="section-tag">Section 06</div>
+      <h2 class="section-title">Key Catalysts &amp; Risk Factors</h2>
+      <p class="section-sub">Click any card to expand RHP-level diligence notes.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:0.92rem;color:var(--green);margin-bottom:0.6rem;">↑ Upside Catalysts</h3>
+          <div class="accordion-item open">
+            <button class="accordion-head" onclick="toggleAcc(this)">1. Capacity Doubling via Facility 4 <span>▼</span></button>
+            <div class="accordion-body">Greenfield Facility 4 at Vapi adds 6,023 MTPA, taking total installed capacity from 6,962 MTPA to 12,985 MTPA (+86.5%) with ₹168.87 Cr already deployed.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-head" onclick="toggleAcc(this)">2. Shift to 6–15 Step Complex Molecules <span>▼</span></button>
+            <div class="accordion-body">Complex products (6–15 reaction steps) scaled from 47 SKUs in FY24 to 83 in Q1 FY27, supporting EBITDA margin expansion from 16.82% to 22.61% (24.44% in Q1 FY27).</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-head" onclick="toggleAcc(this)">3. Strong Institutional Pre-IPO Participation <span>▼</span></button>
+            <div class="accordion-body">Zero OFS issue; institutional investors subscribed ₹99 Cr in the Pre-IPO placement on Dec 4, 2026 at ₹142/share — matching the upper price band.</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.92rem;color:var(--red);margin-bottom:0.6rem;">! Key Risks &amp; Watchpoints</h3>
+          <div class="accordion-item open">
+            <button class="accordion-head" onclick="toggleAcc(this)">1. Unplaced Capex Orders (88.3%) <span>▼</span></button>
+            <div class="accordion-body">Out of ₹285.64 Cr budgeted for Facility 4 plant &amp; machinery, 88.34% (₹252.34 Cr) has no firm orders placed yet (vendor quotes only), and objects are not bank-appraised.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-head" onclick="toggleAcc(this)">2. Vapi Concentration, 2022 Fire &amp; NGT Stay <span>▼</span></button>
+            <div class="accordion-body">All existing units and Facility 4 sit in Vapi, Gujarat. A Sept 2022 fire killed 3 employees and kept Unit 3 partly shut till April 2024; the company is also party to a pending NGT Vapi effluent stay.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-head" onclick="toggleAcc(this)">3. Customer Concentration &amp; Governance <span>▼</span></button>
+            <div class="accordion-body">Top 10 customers accounted for 55.5% of FY26 revenue (no long-term contracts). Promoter-group entities operate in similar lines of business, and no director has prior listed-company board experience.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Disclaimer:</strong> Prepared for educational and informational purposes only based on Supreet Chemicals Limited's Red Herring Prospectus (dated December 15, 2026). It does not constitute personalized investment advice, a solicitation, or an offer to buy or sell securities. Investors should consult a SEBI-registered investment advisor before making financial decisions.
+    </footer>
+  </main>
+
+  <script>
+    const chemData = {
+      amines: {
+        title: "Aromatic Amines & Sulphonamides",
+        share: "33.0% of FY26 Rev (₹134 Cr) | 49.0% of Q1 FY27",
+        desc: "Multi-step reduction, nitration, and high-temperature chlorosulfonation intermediates serving antimalarial APIs (Chloroquine), agrochemicals, food colours, and optical brighteners.",
+        items: ["MCA (Meta Chloro Aniline)", "2-Aminophenol-4-Sulphonamide", "Sulfone derivatives"]
+      },
+      phenols: {
+        title: "Amino Phenols",
+        share: "15.2% of FY26 Rev (₹62 Cr) | 7.6% of Q1 FY27",
+        desc: "Sulfonated and nitrated aromatic compounds powering azo dyes and pigments across textile, leather, and paper applications.",
+        items: ["4-NAPSA (4-Nitro-2-Amino Phenol-6-Sulfonic Acid)", "MVR-backed effluent handling"]
+      },
+      specialties: {
+        title: "Other Specialties",
+        share: "39.9% of FY26 Rev (₹163 Cr) | 29.1% of Q1 FY27",
+        desc: "Customized, higher-margin multi-step intermediates driving personal care growth (20.1% of FY26 revenue, up from 8.0% in FY24).",
+        items: ["Phase Transfer Catalysts (PTC)", "Etheramine HCl (EAH)", "Biocides & 15-step SAMBA"]
+      },
+      others: {
+        title: "CMO & Others",
+        share: "11.9% of FY26 Rev (₹48 Cr) | 14.3% of Q1 FY27",
+        desc: "Contract manufacturing (toll/custom synthesis), trading, and duty drawback leveraging existing reactor capacity in Vapi.",
+        items: ["Dedicated reactor blocks", "Long-standing clients (Colourtex 25+ yrs, Anupam Rasayan 20+ yrs)"]
+      }
+    };
+
+    const nodeData = {
+      feedstock: {
+        title: "Stage 1 — Feedstock Sourcing",
+        body: "Key raw materials include crude-linked benzene derivatives (MNCB, PNCB, ONCB), nitric/sulfuric/hydrochloric acids, hydrogen gas, and caustic soda lye. Top 10 suppliers account for ~59.4% of FY26 RM cost with no long-term fixed-price contracts; imports were 10.9% in FY26."
+      },
+      units: {
+        title: "Stage 2 — Manufacturing Facilities 1–3 (Vapi, Gujarat)",
+        body: "Combined installed capacity of 6,962 MTPA across three ISO 9001/14001-certified Vapi units equipped with high-pressure autoclaves, safety interlocks, and MVR wastewater concentration. Utilization rose from 71.3% (FY24) to 83.4% (FY26)."
+      },
+      greenfield: {
+        title: "Stage 3 — Greenfield Facility 4 Expansion",
+        body: "Adjacent Vapi site adding ~6,023 MTPA (total: 12,985 MTPA). Total estimated project cost: ₹463.98 Cr. ₹168.87 Cr already deployed (Dec 2026); balance funded by ₹272.50 Cr IPO proceeds and ₹22.61 Cr internal accruals. Note: 88.34% of machinery orders are still unplaced."
+      },
+      customers: {
+        title: "Stage 4 — Domestic & Global Sales",
+        body: "Served 276 customers in Q1 FY27 (244 domestic, 32 global across 14 countries). Exports contributed 21.7% of FY26 revenue led by China (6.8%), Mexico (4.9%), and Thailand (4.5%). Top 10 customers accounted for 55.5% of FY26 revenue."
+      }
+    };
+
+    function showChem(key, btn) {
+      document.querySelectorAll('#chemistry .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const d = chemData[key];
+      document.getElementById('chem-panel').innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+          <h3 style="font-size:1.05rem;color:var(--navy);">${d.title}</h3>
+          <span class="badge badge-blue">${d.share}</span>
+        </div>
+        <p style="font-size:0.88rem;color:#334155;margin-bottom:0.75rem;">${d.desc}</p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          ${d.items.map(i => `<span style="background:var(--surface-alt);border:1px solid var(--border);padding:0.25rem 0.6rem;border-radius:7px;font-size:0.78rem;color:var(--navy);">• ${i}</span>`).join('')}
+        </div>`;
+    }
+
+    function showNode(key, btn) {
+      document.querySelectorAll('.node-box').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const d = nodeData[key];
+      document.getElementById('node-detail').innerHTML = `
+        <h3 style="font-size:1.02rem;margin-bottom:0.35rem;color:var(--primary);">${d.title}</h3>
+        <p style="font-size:0.88rem;color:#334155;">${d.body}</p>`;
+    }
+
+    function updateSandbox() {
+      const util = parseFloat(document.getElementById('util-slider').value);
+      const margin = parseFloat(document.getElementById('ebitda-slider').value);
+      document.getElementById('util-val').textContent = util + '%';
+      document.getElementById('ebitda-val').textContent = margin.toFixed(1) + '%';
+      const mtSold = 12985 * (util / 100);
+      const revCr = mtSold * (407.29 / 5805);
+      const ebitdaCr = revCr * (margin / 100);
+      const mult = 1112 / ebitdaCr;
+      document.getElementById('out-rev').textContent = '₹' + Math.round(revCr).toLocaleString('en-IN') + ' Cr';
+      document.getElementById('out-ebitda').textContent = '₹' + Math.round(ebitdaCr).toLocaleString('en-IN') + ' Cr';
+      document.getElementById('out-mult').textContent = mult.toFixed(1) + 'x';
+    }
+
+    function resetSandbox() {
+      document.getElementById('util-slider').value = 75;
+      document.getElementById('ebitda-slider').value = 22.6;
+      updateSandbox();
+    }
+
+    function toggleAcc(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    let sortDir = 1;
+    function sortTable(colIdx) {
+      const tbody = document.querySelector('#peer-table tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      sortDir = -sortDir;
+      rows.sort((a, b) => {
+        const av = a.children[colIdx].innerText;
+        const bv = b.children[colIdx].innerText;
+        const an = parseFloat(av), bn = parseFloat(bv);
+        if (!isNaN(an) && !isNaN(bn)) return (an - bn) * sortDir;
+        return av.localeCompare(bv) * sortDir;
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    }
+
+    showChem('amines');
+    showNode('feedstock');
+    updateSandbox();
+  </script>
+</body>
+</html>
