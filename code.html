@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transline Technologies Limited — Interactive Equity Research &amp; IPO Analysis</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-badge {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 0.34rem 0.55rem;
+      border-radius: 7px;
+    }
+    .brand-name { font-weight: 700; font-size: 0.92rem; line-height: 1.2; }
+    .brand-sub { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+
+    .nav-links {
+      display: flex;
+      gap: 0.95rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.55rem; }
+    .nav-pill {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+    }
+    .btn {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); border-color: var(--navy); }
+    .btn-print {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .btn-print:hover { background: #1e293b; }
+
+    /* Layout */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+    section {
+      margin-top: 2.25rem;
+      scroll-margin-top: 4.5rem;
+    }
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+    .section-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      margin-bottom: 0.25rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 1.65rem 1.75rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .hero-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.18rem 0.55rem;
+    }
+    .hero h1 {
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .hero-desc {
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.62;
+    }
+
+    .status-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .status-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .status-badge {
+      display: inline-block;
+      margin-top: 0.2rem;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+    }
+    .status-main {
+      font-size: 1.62rem;
+      font-weight: 900;
+      color: var(--amber);
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      margin-top: 0.3rem;
+    }
+    .status-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      font-weight: 600;
+    }
+    .status-rows {
+      border-top: 1px solid var(--border-strong);
+      padding-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8rem;
+      gap: 0.5rem;
+    }
+    .status-row span:first-child { color: var(--muted); font-weight: 500; }
+    .status-row span:last-child { color: var(--navy); font-weight: 700; text-align: right; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 1.32rem; font-weight: 800; color: var(--navy); margin: 0.15rem 0; }
+    .kpi-sub { font-size: 0.73rem; font-weight: 600; color: var(--green); }
+    .kpi-sub.amber { color: var(--amber); }
+    .kpi-sub.red { color: var(--red); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Clickable Operating Loop */
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .node-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.15s;
+    }
+    .node-box:hover, .node-box.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .node-step { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); font-weight: 700; }
+    .node-name { font-size: 0.92rem; font-weight: 700; color: var(--navy); margin: 0.2rem 0; }
+    .node-sub { font-size: 0.75rem; color: var(--muted); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { color: var(--navy); }
+    tr.highlight { background: var(--primary-soft); font-weight: 700; color: var(--navy); }
+
+    /* Sandbox */
+    .slider-group { margin-bottom: 1rem; }
+    .slider-header { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 0.3rem; }
+    .slider-header strong { color: var(--primary); }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .sandbox-out {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    .sandbox-metric .lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .sandbox-metric .val { font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-top: 0.15rem; }
+
+    /* Accordions */
+    .accordion-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.6rem;
+      overflow: hidden;
+    }
+    .accordion-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: left;
+    }
+    .accordion-body {
+      display: none;
+      padding: 0.7rem 1rem 0.9rem;
+      font-size: 0.84rem;
+      color: #334155;
+      border-top: 1px solid var(--border);
+      background: #fcfdff;
+    }
+    .accordion-item.open .accordion-body { display: block; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid-2 { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .node-grid { grid-template-columns: 1fr 1fr; }
+      .sandbox-out { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      .navbar, .btn, .tab-btn, input[type="range"] { display: none !important; }
+      .hero, .card, .kpi-card, .node-box, .accordion-item { box-shadow: none !important; }
+      .accordion-body { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#thesis">
+        <span class="brand-badge">TTL</span>
+        <div>
+          <span class="brand-name">Transline Technologies Ltd.</span>
+          <span class="brand-sub">NSE &amp; BSE Proposed | Surveillance &amp; IT Integration</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#thesis">Thesis</a>
+        <a href="#verticals">Business Mix</a>
+        <a href="#loop">Operating Loop</a>
+        <a href="#financials">Financials</a>
+        <a href="#sandbox">Sandbox</a>
+        <a href="#peers">Peers</a>
+        <a href="#risks">Moat &amp; Risks</a>
+      </div>
+      <div class="nav-actions">
+        <span class="nav-pill">RATING: CAUTIOUS / SELECTIVE</span>
+        <button class="btn btn-print" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section id="thesis" style="margin-top: 0;">
+      <div class="hero">
+        <div>
+          <div class="hero-eyebrow">EQUITY RESEARCH &amp; BUSINESS ARCHITECTURE | INDIA B2G TECH &amp; SURVEILLANCE</div>
+          <div class="hero-chips">
+            <span class="hero-chip">NSE / BSE Proposed | FV: ₹2</span>
+            <span class="hero-chip">Dec 28–30, 2026</span>
+            <span class="hero-chip">Price Band: ₹252 – ₹265</span>
+          </div>
+          <h1>Transline Technologies Limited</h1>
+          <p class="hero-desc">
+            <strong>Investment Stance — Cautious / Selective (Neutral to Avoid for conservative investors):</strong>
+            Do not apply aggressively. Incorporated in 2001 in New Delhi, Transline is a B2G and enterprise system integrator across
+            <strong>video surveillance, IT infrastructure, biometrics, and AMC services</strong>. Despite strong FY24–FY26 compounding
+            (₹225.89 Cr to ₹488.46 Cr revenue; 22.36% FY26 EBITDA margin), the <strong>₹429.07 Cr IPO is a 100% Offer for Sale</strong>
+            (zero fresh capital entering the business). At <strong>33.8x FY26 EPS</strong> with a working-capital-intensive government
+            model, muted ~6.8% grey market premium, and a loss-making Q1 FY27 (₹2.27 Cr net loss), risk-reward favors waiting for
+            <strong>post-listing earnings clarity</strong>—specifically Q2/Q3 FY27 revenue recovery, receivable collection, and OCF turning positive.
+          </p>
+        </div>
+
+        <aside class="status-box">
+          <div>
+            <div class="status-label">ANALYST RATING</div>
+            <span class="status-badge">IPO INITIATING</span>
+            <div class="status-main">CAUTIOUS / SELECTIVE</div>
+            <div class="status-note">Do not apply aggressively</div>
+          </div>
+          <div class="status-rows">
+            <div class="status-row">
+              <span>Dec 2026 IPO</span>
+              <span>₹429.07 Cr (100% OFS)</span>
+            </div>
+            <div class="status-row">
+              <span>Price Band (@ Cap)</span>
+              <span>₹252 – ₹265 (33.8x P/E)</span>
+            </div>
+            <div class="status-row">
+              <span>FY26 Benchmark</span>
+              <span>₹109.23 Cr EBITDA</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">FY26 Revenue</div>
+          <div class="kpi-value">₹488.5 Cr</div>
+          <div class="kpi-sub">~47.1% FY24–26 CAGR</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">EBITDA Margin</div>
+          <div class="kpi-value">22.4%</div>
+          <div class="kpi-sub amber">5.0% in Q1 FY27</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">FY26 PAT &amp; RoNW</div>
+          <div class="kpi-value">₹70.3 Cr</div>
+          <div class="kpi-sub">32.87% RoNW</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Order Book (Sep '26)</div>
+          <div class="kpi-value">~₹140 Cr</div>
+          <div class="kpi-sub red">Down ~45% vs Mar '24</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">FY25 Operating CF</div>
+          <div class="kpi-value">-₹81.1 Cr</div>
+          <div class="kpi-sub red">~165 WC days</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Business Verticals -->
+    <section id="verticals">
+      <div class="section-tag">Section 01</div>
+      <h2 class="section-title">Business Mix &amp; Revenue Architecture</h2>
+      <p class="section-sub">Toggle between Transline's four active integration verticals and nascent SaaS arm to inspect execution scope and FY26 / Q1 FY27 revenue share.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showSeg('surveillance', this)">Video Surveillance (30.9%)</button>
+        <button class="tab-btn" onclick="showSeg('itinfra', this)">IT Infrastructure (25.7%)</button>
+        <button class="tab-btn" onclick="showSeg('biometrics', this)">Biometric Solutions (20.8%)</button>
+        <button class="tab-btn" onclick="showSeg('services', this)">AMC &amp; Services (22.6%)</button>
+        <button class="tab-btn" onclick="showSeg('saas', this)">SaaS Platforms (0.04%)</button>
+      </div>
+      <div class="card" id="seg-panel"></div>
+    </section>
+
+    <!-- Section 02: Operating Loop & OFS Structure -->
+    <section id="loop">
+      <div class="section-tag">Section 02</div>
+      <h2 class="section-title">B2G Operating Loop &amp; Offer Structure</h2>
+      <p class="section-sub">Click any stage to inspect tender execution, OEM sourcing, working-capital drag, and the 100% OFS shareholder exit.</p>
+
+      <div class="node-grid">
+        <button class="node-box active" onclick="showNode('tender', this)">
+          <div class="node-step">Stage 1</div>
+          <div class="node-name">Tender Bidding</div>
+          <div class="node-sub">66% govt | L1 price bids</div>
+        </button>
+        <button class="node-box" onclick="showNode('deploy', this)">
+          <div class="node-step">Stage 2</div>
+          <div class="node-name">OEM Integration</div>
+          <div class="node-sub">Cameras, servers &amp; UAT</div>
+        </button>
+        <button class="node-box" onclick="showNode('collect', this)">
+          <div class="node-step">Stage 3</div>
+          <div class="node-name">Billing &amp; Cash Drag</div>
+          <div class="node-sub">~150–165 WC/debtor days</div>
+        </button>
+        <button class="node-box" onclick="showNode('ofs', this)">
+          <div class="node-step">Stage 4</div>
+          <div class="node-name">100% OFS Exit</div>
+          <div class="node-sub">Zero fresh issue | ₹429 Cr</div>
+        </button>
+      </div>
+      <div class="card" id="node-detail"></div>
+    </section>
+
+    <!-- Section 03: Financials -->
+    <section id="financials">
+      <div class="section-tag">Section 03</div>
+      <h2 class="section-title">Restated Financial Performance</h2>
+      <p class="section-sub">Strong FY24–FY26 full-year compounding contrasted with a sharp Q1 FY27 dip driven by IT Infrastructure lumpiness.</p>
+
+      <div class="grid-2" style="margin-bottom: 1rem;">
+        <div class="card">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:0.5rem;">REVENUE VS. EBITDA (₹ Cr)</div>
+          <svg viewBox="0 0 360 175" width="100%" height="175" aria-label="Revenue and EBITDA bar chart">
+            <line x1="30" y1="145" x2="345" y2="145" stroke="#cbd5e1" stroke-width="1" />
+            <rect x="42" y="94" width="26" height="51" rx="4" fill="#0f172a" />
+            <rect x="72" y="133" width="26" height="12" rx="4" fill="#1d4ed8" />
+            <text x="55" y="88" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">226</text>
+            <text x="85" y="127" fill="#1d4ed8" font-size="10" font-weight="700" text-anchor="middle">52</text>
+            <text x="70" y="162" fill="#64748b" font-size="10.5" text-anchor="middle">FY24</text>
+
+            <rect x="122" y="61" width="26" height="84" rx="4" fill="#0f172a" />
+            <rect x="152" y="127" width="26" height="18" rx="4" fill="#1d4ed8" />
+            <text x="135" y="55" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">371</text>
+            <text x="165" y="121" fill="#1d4ed8" font-size="10" font-weight="700" text-anchor="middle">79</text>
+            <text x="150" y="162" fill="#64748b" font-size="10.5" text-anchor="middle">FY25</text>
+
+            <rect x="202" y="34" width="26" height="111" rx="4" fill="#0f172a" />
+            <rect x="232" y="120" width="26" height="25" rx="4" fill="#1d4ed8" />
+            <text x="215" y="28" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">488</text>
+            <text x="245" y="114" fill="#1d4ed8" font-size="10" font-weight="700" text-anchor="middle">109</text>
+            <text x="230" y="162" fill="#64748b" font-size="10.5" text-anchor="middle">FY26</text>
+
+            <rect x="282" y="134" width="26" height="11" rx="4" fill="#b45309" />
+            <rect x="312" y="143" width="26" height="2" rx="1" fill="#b91c1c" />
+            <text x="295" y="128" fill="#b45309" font-size="10" font-weight="700" text-anchor="middle">47</text>
+            <text x="325" y="137" fill="#b91c1c" font-size="10" font-weight="700" text-anchor="middle">2.3</text>
+            <text x="310" y="162" fill="#64748b" font-size="10.5" text-anchor="middle">Q1'27</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:0.5rem;">PAT VS. FY25 OPERATING CASH FLOW (₹ Cr)</div>
+          <svg viewBox="0 0 360 175" width="100%" height="175" aria-label="PAT vs Operating Cash Flow chart">
+            <line x1="30" y1="95" x2="345" y2="95" stroke="#cbd5e1" stroke-width="1" />
+            <rect x="52" y="71" width="32" height="24" rx="4" fill="#047857" />
+            <text x="68" y="65" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">35.5</text>
+            <text x="68" y="112" fill="#64748b" font-size="10.5" text-anchor="middle">FY24 PAT</text>
+
+            <rect x="128" y="62" width="28" height="33" rx="4" fill="#047857" />
+            <rect x="160" y="95" width="28" height="55" rx="4" fill="#b91c1c" />
+            <text x="142" y="56" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">48.3</text>
+            <text x="174" y="164" fill="#b91c1c" font-size="10" font-weight="700" text-anchor="middle">-81.1 OCF</text>
+            <text x="158" y="18" fill="#64748b" font-size="10" text-anchor="middle">FY25 Divergence</text>
+
+            <rect x="225" y="47" width="32" height="48" rx="4" fill="#047857" />
+            <text x="241" y="41" fill="#047857" font-size="10" font-weight="700" text-anchor="middle">70.3</text>
+            <text x="241" y="112" fill="#64748b" font-size="10.5" text-anchor="middle">FY26 PAT</text>
+
+            <rect x="292" y="95" width="32" height="4" rx="2" fill="#b91c1c" />
+            <text x="308" y="114" fill="#b91c1c" font-size="10" font-weight="700" text-anchor="middle">-2.3</text>
+            <text x="308" y="128" fill="#64748b" font-size="10.5" text-anchor="middle">Q1'27</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Particulars (₹ Cr)</th>
+              <th>FY24</th>
+              <th>FY25</th>
+              <th>FY26</th>
+              <th>Q1 FY27 (3M)*</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Revenue from Operations</td><td>225.89</td><td>371.08</td><td>488.46</td><td>46.93</td></tr>
+            <tr><td>Total Income</td><td>226.34</td><td>371.91</td><td>489.80</td><td>47.30</td></tr>
+            <tr><td>EBITDA</td><td>52.27</td><td>79.37</td><td>109.23</td><td>2.34</td></tr>
+            <tr><td>EBITDA Margin (%)</td><td>23.14%</td><td>21.39%</td><td>22.36%</td><td>4.98%</td></tr>
+            <tr><td>PAT</td><td>35.47</td><td>48.33</td><td>70.28</td><td>(2.27)</td></tr>
+            <tr><td>PAT Margin (%)</td><td>15.67%</td><td>13.00%</td><td>14.35%</td><td>(4.80%)</td></tr>
+            <tr><td>Diluted EPS (₹)</td><td>4.51</td><td>5.44</td><td>7.84</td><td>(0.25)</td></tr>
+            <tr><td>RoE / RoNW (%)</td><td>62.36%</td><td>36.86%</td><td>32.87%</td><td>(0.92%)</td></tr>
+            <tr><td>RoCE (%)</td><td>76.62%</td><td>53.37%</td><td>46.99%</td><td>0.48%</td></tr>
+            <tr><td>Debt-to-Equity (x)</td><td>0.49</td><td>0.48</td><td>0.44</td><td>0.46</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.74rem;color:var(--muted);margin-top:0.5rem;">*Q1 FY27 (Apr–Jun 2026) metrics are not annualized. Reported FY25 Operating Cash Flow was -₹81.07 Cr against ₹189.59 Cr receivables.</p>
+    </section>
+
+    <!-- Section 04: Interactive Sandbox -->
+    <section id="sandbox">
+      <div class="section-tag">Section 04 — Interactive Sandbox</div>
+      <h2 class="section-title">FY27 Earnings Recovery &amp; P/E Sensitivity</h2>
+      <p class="section-sub">Stress-test full-year revenue recovery (vs. FY26's ₹488.5 Cr) and net margin to see implied P/E at the ₹265 upper band.</p>
+
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <div class="slider-group">
+              <div class="slider-header"><span>FY27 Est. Full-Year Revenue (₹ Cr)</span><strong id="rev-val">₹488 Cr</strong></div>
+              <input type="range" id="rev-slider" min="300" max="650" step="10" value="488" oninput="updateSandbox()" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-header"><span>FY27 Est. PAT Margin (%)</span><strong id="patm-val">14.4%</strong></div>
+              <input type="range" id="patm-slider" min="6" max="17" step="0.2" value="14.4" oninput="updateSandbox()" />
+            </div>
+            <button class="btn" onclick="resetSandbox()">Reset to FY26 Baseline (₹488 Cr | 14.4%)</button>
+          </div>
+          <div class="sandbox-out">
+            <div class="sandbox-metric">
+              <div class="lbl">Est. FY27 PAT</div>
+              <div class="val" id="out-pat">₹70.3 Cr</div>
+            </div>
+            <div class="sandbox-metric">
+              <div class="lbl">Est. Diluted EPS</div>
+              <div class="val" id="out-eps">₹7.84</div>
+            </div>
+            <div class="sandbox-metric">
+              <div class="lbl">Implied P/E @ ₹265</div>
+              <div class="val" id="out-pe">33.8x</div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:0.74rem;color:var(--muted);margin-top:0.8rem;">
+          Implied diluted share count (~8.96 Cr shares) derived from FY26 PAT (₹70.28 Cr) / diluted EPS (₹7.84). Illustrative sensitivity only.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 05: Peer Comparison -->
+    <section id="peers">
+      <div class="section-tag">Section 05</div>
+      <h2 class="section-title">Listed Peer Comparison</h2>
+      <p class="section-sub">Click any column header to sort. Transline metrics are standalone at ₹265 upper band; peer figures are consolidated per RHP (Dec 11, 2026).</p>
+
+      <div class="card table-wrap">
+        <table id="peer-table">
+          <thead>
+            <tr>
+              <th class="sortable" onclick="sortTable(0)">Company ⇅</th>
+              <th class="sortable" onclick="sortTable(1)">Diluted EPS (₹) ⇅</th>
+              <th class="sortable" onclick="sortTable(2)">P/E (x) ⇅</th>
+              <th class="sortable" onclick="sortTable(3)">RoNW (%) ⇅</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td>Transline Technologies (IPO @ ₹265)</td><td>7.84</td><td>33.80</td><td>32.87</td></tr>
+            <tr><td>Allied Digital Services Ltd.</td><td>6.25</td><td>16.41</td><td>5.29</td></tr>
+            <tr><td>Orient Technologies Ltd.</td><td>1.00</td><td>196.52</td><td>1.36</td></tr>
+            <tr><td>Nelco Ltd.</td><td>1.45</td><td>494.83</td><td>3.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 06: Moat Assessment & Risks -->
+    <section id="risks">
+      <div class="section-tag">Section 06</div>
+      <h2 class="section-title">Competitive Moat &amp; Key Risk Factors</h2>
+      <p class="section-sub">No wide structural moat — execution capability and government empanelment keep smaller startups out, not established L1 peers.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:0.92rem;color:var(--green);margin-bottom:0.6rem;">↑ Narrow Strengths &amp; Watchpoints</h3>
+          <div class="accordion-item open">
+            <button class="accordion-head" onclick="toggleAcc(this)">1. Government Empanelment &amp; 25-Yr Track Record <span>▼</span></button>
+            <div class="accordion-body">Past project credentials, security clearances, and marquee rollouts (railways, IndianOil, NTPC) help Transline clear public-sector tender eligibility thresholds that block new entrants.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-head" onclick="toggleAcc(this)">2. Sticky Post-Installation AMC Segment <span>▼</span></button>
+            <div class="accordion-body">Services / AMC contributed ₹110.49 Cr (22.6% of FY26 revenue). Once surveillance and biometric networks go live, clients face operational friction switching maintenance vendors mid-cycle.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-head" onclick="toggleAcc(this)">3. Strong Historical Return Ratios <span>▼</span></button>
+            <div class="accordion-body">Delivered 32.87% RoNW and 46.99% RoCE in FY26, materially ahead of listed peer Allied Digital Services (5.29% RoNW), justifying a partial premium—though not without cash-flow proof.</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.92rem;color:var(--red);margin-bottom:0.6rem;">! Key Risks &amp; Red Flags</h3>
+          <div class="accordion-item open">
+            <button class="accordion-head" onclick="toggleAcc(this)">1. Negative OCF &amp; Stretched Working Capital <span>▼</span></button>
+            <div class="accordion-body">Despite ₹48.33 Cr PAT in FY25, Operating Cash Flow was negative at -₹81.07 Cr, tied up in ₹189.59 Cr of receivables and a ~165-day working-capital cycle. Zero fresh IPO capital enters the balance sheet.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-head" onclick="toggleAcc(this)">2. Customer Concentration &amp; Shrinking Order Book <span>▼</span></button>
+            <div class="accordion-body">Top 10 customers accounted for ~80.97% of FY25 revenue (66.03% government contracts), while the order book declined ~45% from ₹255 Cr (Mar 2024) to ~₹140 Cr (Sep 2026) amid L1 tender competition.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-head" onclick="toggleAcc(this)">3. Q1 FY27 Loss &amp; Promoter Secondary Exit <span>▼</span></button>
+            <div class="accordion-body">IT Infrastructure slumped to ₹3.73 Cr in Q1 FY27, pulling total revenue to ₹46.93 Cr and PAT to a ₹2.27 Cr loss. 99.7% of the ₹429.07 Cr OFS is from promoters/promoter group exiting at ₹0.97–₹2.49/share cost.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Disclaimer:</strong> Prepared for educational and informational purposes only based on Transline Technologies Limited's Red Herring Prospectus (dated December 17, 2026). It does not constitute personalized investment advice, a solicitation, or an offer to buy or sell securities. Investors should consult a SEBI-registered investment advisor before making financial decisions.
+    </footer>
+  </main>
+
+  <script>
+    const segData = {
+      surveillance: {
+        title: "Video Surveillance (AI, IoT & Smart City)",
+        share: "30.9% of FY26 Rev (₹150.69 Cr) | 36.0% of Q1 FY27 (₹16.88 Cr)",
+        desc: "End-to-end design, installation, and command-center integration of IP/ANPR cameras, storage servers (NVRs), and AI analytics for smart cities, traffic enforcement, banks, and public-sector undertakings.",
+        items: ["ICCC Command Centers", "ANPR & Perimeter Alerts", "FY24: ₹74.22 Cr → FY26: ₹150.69 Cr"]
+      },
+      itinfra: {
+        title: "IT Infrastructure (Data Centers & Networking)",
+        share: "25.7% of FY26 Rev (₹125.72 Cr) | 7.9% of Q1 FY27 (₹3.73 Cr)",
+        desc: "Turnkey procurement and setup of server racks, storage arrays, UPS/cooling, firewalls, and structured fiber cabling. Most milestone-driven and lumpy vertical—fell sharply in Q1 FY27.",
+        items: ["Data Center Buildouts", "Enterprise Networking", "FY24: ₹41.07 Cr → FY26: ₹125.72 Cr"]
+      },
+      biometrics: {
+        title: "Biometric Solutions (Identity & Access Control)",
+        share: "20.8% of FY26 Rev (₹101.35 Cr) | 37.6% of Q1 FY27 (₹17.65 Cr)",
+        desc: "Deployment and central-database integration of fingerprint, iris, and facial-recognition terminals for large-scale government ID verification, exam centers, and restricted facilities.",
+        items: ["Fingerprint / Iris / Facial ID", "Public-Sector Rollouts", "FY24: ₹60.26 Cr → FY26: ₹101.35 Cr"]
+      },
+      services: {
+        title: "Services — AMC & Managed Support",
+        share: "22.6% of FY26 Rev (₹110.49 Cr) | 18.3% of Q1 FY27 (₹8.59 Cr)",
+        desc: "Preventive/corrective maintenance, SLA uptime management, and 24/7 helpdesk support for already-installed surveillance, biometric, and IT infrastructure. Steadiest recurring revenue line.",
+        items: ["Multi-Year AMCs", "SLA Field Support", "FY24: ₹50.34 Cr → FY26: ₹110.49 Cr"]
+      },
+      saas: {
+        title: "SaaS Platforms (Early Stage)",
+        share: "0.04% of FY26 Rev (₹0.21 Cr) | 0.2% of Q1 FY27 (₹0.09 Cr)",
+        desc: "Proprietary cloud/analytics software initiatives aimed at shifting toward recurring software revenue over time. Commercially negligible today; business should be valued as an integrator/AMC play.",
+        items: ["StorePulse", "CamStore", "IDI / IDOne"]
+      }
+    };
+
+    const nodeData = {
+      tender: {
+        title: "Stage 1 — Public-Sector & Enterprise Tender Bidding",
+        body: "Government contracts accounted for ~66.03% of FY25 revenue, with the Top 10 customers contributing ~80.97%. Tenders are typically awarded on lowest-price (L1) bidding after meeting past-credential and net-worth thresholds."
+      },
+      deploy: {
+        title: "Stage 2 — OEM Procurement & On-Site Integration",
+        body: "Transline generally procures third-party cameras, servers, and biometric hardware rather than manufacturing core silicon or sensors, integrating software and passing strict User Acceptance Testing (UAT) on site."
+      },
+      collect: {
+        title: "Stage 3 — Milestone Billing & Working-Capital Drag",
+        body: "Payment clearances from government bodies frequently stretch several months—resulting in ~150–155 debtor days, ~165 working-capital days, ₹189.59 Cr receivables, and negative FY25 Operating Cash Flow (-₹81.07 Cr)."
+      },
+      ofs: {
+        title: "Stage 4 — 100% OFS Exit (Zero Growth Capital)",
+        body: "Total offer of up to 16,191,500 shares (₹429.07 Cr at ₹265). Sellers: RKG Enterprises Pvt. Ltd. (7.98M shares, WACA ₹2.49), Amita Gupta (5.50M, ₹1.03), Arun Gupta HUF (2.66M, ₹0.97), and Rahul Jain (50k, ₹54.00)."
+      }
+    };
+
+    function showSeg(key, btn) {
+      document.querySelectorAll('#verticals .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const d = segData[key];
+      document.getElementById('seg-panel').innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+          <h3 style="font-size:1.05rem;color:var(--navy);">${d.title}</h3>
+          <span class="badge ${key === 'saas' ? 'badge-amber' : 'badge-blue'}">${d.share}</span>
+        </div>
+        <p style="font-size:0.88rem;color:#334155;margin-bottom:0.75rem;">${d.desc}</p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          ${d.items.map(i => `<span style="background:var(--surface-alt);border:1px solid var(--border);padding:0.25rem 0.6rem;border-radius:7px;font-size:0.78rem;color:var(--navy);">• ${i}</span>`).join('')}
+        </div>`;
+    }
+
+    function showNode(key, btn) {
+      document.querySelectorAll('.node-box').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const d = nodeData[key];
+      document.getElementById('node-detail').innerHTML = `
+        <h3 style="font-size:1.02rem;margin-bottom:0.35rem;color:var(--primary);">${d.title}</h3>
+        <p style="font-size:0.88rem;color:#334155;">${d.body}</p>`;
+    }
+
+    function updateSandbox() {
+      const rev = parseFloat(document.getElementById('rev-slider').value);
+      const patm = parseFloat(document.getElementById('patm-slider').value);
+      document.getElementById('rev-val').textContent = '₹' + Math.round(rev) + ' Cr';
+      document.getElementById('patm-val').textContent = patm.toFixed(1) + '%';
+      const pat = rev * (patm / 100);
+      const sharesCr = 70.28 / 7.84;
+      const eps = pat / sharesCr;
+      const pe = 265 / eps;
+      document.getElementById('out-pat').textContent = '₹' + pat.toFixed(1) + ' Cr';
+      document.getElementById('out-eps').textContent = '₹' + eps.toFixed(2);
+      document.getElementById('out-pe').textContent = pe.toFixed(1) + 'x';
+    }
+
+    function resetSandbox() {
+      document.getElementById('rev-slider').value = 488;
+      document.getElementById('patm-slider').value = 14.4;
+      updateSandbox();
+    }
+
+    function toggleAcc(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    let sortDir = 1;
+    function sortTable(colIdx) {
+      const tbody = document.querySelector('#peer-table tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      sortDir = -sortDir;
+      rows.sort((a, b) => {
+        const av = a.children[colIdx].innerText;
+        const bv = b.children[colIdx].innerText;
+        const an = parseFloat(av), bn = parseFloat(bv);
+        if (!isNaN(an) && !isNaN(bn)) return (an - bn) * sortDir;
+        return av.localeCompare(bv) * sortDir;
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    }
+
+    showSeg('surveillance');
+    showNode('tender');
+    updateSandbox();
+  </script>
+</body>
+</html>
