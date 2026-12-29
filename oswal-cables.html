@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The IPO Analyst — Oswal Cables Limited (OCL)</title>
+  <style>
+    /* Clean Institutional Light Theme (Default) */
+    :root,
+    [data-theme="light"] {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f5;
+      --border: #dde2e7;
+      --text: #111827;
+      --text-body: #334155;
+      --text-muted: #52606d;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.08);
+      --danger-border: rgba(185, 28, 28, 0.3);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.09);
+      --warning-border: rgba(180, 83, 9, 0.3);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.09);
+      --success-border: rgba(21, 128, 61, 0.35);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --toggle-bg: #e2e8f0;
+      --toggle-knob: #ffffff;
+    }
+
+    /* Institutional Dark Theme */
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.4);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.35);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --success-border: rgba(74, 222, 128, 0.4);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      --toggle-bg: #334155;
+      --toggle-knob: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 64px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Top Bar with Brand & Theme Switch */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand-mark {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .brand-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--text); }
+    .switch-track {
+      position: relative;
+      width: 38px;
+      height: 20px;
+      background: var(--toggle-bg);
+      border-radius: 999px;
+      transition: background 0.25s ease;
+    }
+    .switch-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background: var(--toggle-knob);
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform 0.25s ease;
+    }
+    [data-theme="dark"] .switch-knob { transform: translateX(18px); }
+
+    /* Header */
+    .report-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+    .subtitle { color: var(--text-muted); font-size: 14px; margin-top: 6px; }
+
+    .rating-box {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      border-radius: 10px;
+      padding: 16px 24px;
+      text-align: center;
+      min-width: 230px;
+    }
+    .rating-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .rating-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--success);
+      margin-top: 2px;
+    }
+    .rating-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Metric Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .metric-card .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .metric-card .val { font-size: 20px; font-weight: 700; margin-top: 6px; color: var(--text); }
+    .metric-card .note { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .val.danger { color: var(--danger); }
+    .val.accent { color: var(--accent); }
+    .val.warning { color: var(--warning); }
+    .val.success { color: var(--success); }
+
+    /* Standout Strip: What Concerns Me Most */
+    .concern-strip {
+      background: var(--surface);
+      border: 1px solid var(--danger-border);
+      border-top: 3px solid var(--danger);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .concern-strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .concern-strip-head h2 {
+      border: none;
+      margin: 0;
+      padding: 0;
+      font-size: 16px;
+      color: var(--danger);
+    }
+    .concern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .concern-item {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .concern-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--danger);
+      line-height: 1.15;
+    }
+    .concern-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .concern-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    h2 {
+      font-size: 17.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--text);
+    }
+    h2 span.tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    p { margin-bottom: 12px; font-size: 14.5px; color: var(--text-body); }
+    .footnote {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* Callout Quote */
+    .callout-flag {
+      background: var(--warning-soft);
+      border-left: 3px solid var(--warning);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 14px 0 6px;
+      font-size: 13.5px;
+      color: var(--text-body);
+    }
+    .callout-info {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 14px 0 6px;
+      font-size: 13.5px;
+      color: var(--text-body);
+    }
+
+    /* Interactive Business Verticals */
+    .vertical-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .v-tab {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .v-tab:hover { border-color: var(--accent); color: var(--text); }
+    .v-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .v-panel { display: none; animation: fadeIn 0.25s ease; }
+    .v-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Segmented Mix Bar */
+    .mix-bar-wrap { margin: 14px 0 16px; }
+    .mix-bar-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .mix-bar {
+      display: flex;
+      height: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .mix-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      transition: width 0.4s ease;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .seg-mfg { background: var(--accent); }
+    .seg-trading { background: var(--warning); }
+    .seg-renew { background: var(--success); }
+    .seg-other { background: #64748b; }
+
+    /* Process Flow Pipeline */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .flow-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .flow-step.warn { border-top-color: var(--warning); }
+    .flow-num {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .flow-title { font-size: 13.5px; font-weight: 700; margin: 4px 0; color: var(--text); }
+    .flow-desc { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+
+    /* Capacity Utilization Meters */
+    .meter-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .meter-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .meter-stat { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .meter-stat.warn { color: var(--warning); }
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .meter-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .meter-fill.warn { background: var(--warning); }
+    .meter-meta { font-size: 12px; color: var(--text-muted); }
+
+    /* Grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .sub-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .sub-card h3 { font-size: 15px; margin-bottom: 8px; color: var(--accent); }
+    .sub-card.warn h3 { color: var(--warning); }
+    .sub-card.bad h3 { color: var(--danger); }
+    .sub-card.good h3 { color: var(--success); }
+    .sub-card ul { padding-left: 18px; font-size: 13.5px; color: var(--text-body); }
+    .sub-card li { margin-bottom: 6px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td.num, th.num { text-align: right; }
+    tr:last-child td { border-bottom: none; }
+    .highlight-row td { background: var(--accent-soft); font-weight: 600; }
+
+    /* Verdict Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .badge-avoid { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-watch { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning-border); }
+    .badge-ok { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+
+    /* Callout / Final Verdict */
+    .verdict-banner {
+      background: var(--surface);
+      border: 1px solid var(--success-border);
+      border-left: 4px solid var(--success);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .verdict-banner h2 { border-bottom-color: var(--success-border); color: var(--success); }
+
+    /* What Could Change My View Box */
+    .change-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(29, 78, 216, 0.2);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+    .change-box h3 {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .change-box ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-body);
+    }
+    .change-box li { margin-bottom: 4px; }
+
+    /* Disclaimer */
+    .disclaimer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--text-muted);
+      border-radius: 8px;
+      padding: 15px 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 20px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .disclaimer strong { color: var(--text); }
+    .disclaimer p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px; }
+    .disclaimer p:last-child { margin-bottom: 0; }
+
+    footer { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 22px; }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Brand & Theme Switch -->
+    <div class="top-bar">
+      <div class="brand-mark">
+        <span class="brand-name">The IPO Analyst</span>
+        <span class="brand-sub">Independent IPO Research &bull; Merchant Banker&#8217;s Perspective</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode">
+        <span id="themeIcon">&#9728;&#65039;</span>
+        <span id="themeLabel">Light</span>
+        <span class="switch-track"><span class="switch-knob"></span></span>
+        <span>&#127769;</span>
+      </button>
+    </div>
+
+    <!-- Header -->
+    <header class="report-header">
+      <div>
+        <div class="eyebrow">Mainboard IPO Equity Research &bull; High-Voltage Conductors &amp; Cables</div>
+        <h1>Oswal Cables Limited (OCL)</h1>
+        <div class="subtitle">RHP: Dec 21, 2026 &bull; Issue: Dec 28 &ndash; Dec 30, 2026 &bull; Listing: Jan 4, 2027 (Tentative) &bull; BSE &amp; NSE</div>
+      </div>
+      <div class="rating-box">
+        <div class="rating-label">Personal Call</div>
+        <div class="rating-value">APPLY (LONG TERM)</div>
+        <div class="rating-sub">Multi-year T&amp;D &amp; capex story.</div>
+      </div>
+    </header>
+
+    <!-- Key Metrics (All Ratios on FY26 Full-Year Base) -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="label">Price Band</div>
+        <div class="val accent">&#8377;100 &ndash; &#8377;106</div>
+        <div class="note">FV &#8377;5 &bull; Lot: 141 sh. (&#8377;14,946)</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Gross Offer Value (at &#8377;106)</div>
+        <div class="val">&#8377;435.00 Cr*</div>
+        <div class="note">Fresh: &#8377;300 Cr | OFS: &#8377;135 Cr</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Offer Structure (Reg 6(1))</div>
+        <div class="val accent">50% QIB</div>
+        <div class="note">Up to 60% of QIB for Anchor &bull; &ge;15% NII &bull; &ge;35% Retail</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">FY26 Revenue</div>
+        <div class="val">&#8377;614.77 Cr</div>
+        <div class="note">~12.3% FY24&ndash;26 CAGR</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">FY26 Working Capital</div>
+        <div class="val warning">&#8377;230.51 Cr AR</div>
+        <div class="note">FY26 OCF: &minus;&#8377;52.50 Cr</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Valuation (FY26 EPS)</div>
+        <div class="val warning">79.6x Post P/E</div>
+        <div class="note">Pre: 69.3x &bull; FY26 EPS: &#8377;1.53</div>
+      </div>
+    </section>
+    <p class="footnote" style="margin-top:-14px; margin-bottom:20px;">
+      *At the &#8377;106 cap price, the offer aggregates up to &#8377;435.00 Cr (~4,10,37,886 equity shares of FV &#8377;5 each). Under the Regulation 6(1) book-building route, not more than 50% is allocated to QIBs (of which up to 60% of the QIB portion&#8212;&#8377;130.50 Cr&#8212;has been allocated to Anchor Investors), not less than 15% to NIIs, and not less than 35% to Retail investors. BRLM: Pantomath Capital Advisors Private Limited. Registrar: MUFG Intime India Private Limited.
+    </p>
+
+    <!-- Standout Section: What Concerns Me Most -->
+    <section class="concern-strip">
+      <div class="concern-strip-head">
+        <h2>What Concerns Me Most</h2>
+        <span class="footnote" style="margin:0;">Source: Oswal Cables Limited RHP (Dec 21, 2026)</span>
+      </div>
+      <div class="concern-grid">
+        <div class="concern-item">
+          <div class="concern-num">~79.6x P/E</div>
+          <div class="concern-label">Rich FY26 Valuation</div>
+          <div class="concern-sub">Post-issue P/E (~69.3x pre-issue) vs. 19.4x&ndash;22.8x for larger listed peers.</div>
+        </div>
+        <div class="concern-item">
+          <div class="concern-num">&minus;&#8377;52.50 Cr</div>
+          <div class="concern-label">FY26 Negative OCF</div>
+          <div class="concern-sub">Despite positive PAT of &#8377;28.93 Cr; receivables rose to &#8377;230.51 Cr (37.5% of FY26 rev).</div>
+        </div>
+        <div class="concern-item">
+          <div class="concern-num">&#8377;233.32 Cr</div>
+          <div class="concern-label">FY26 Borrowings</div>
+          <div class="concern-sub">Debt doubled vs. FY25 (&#8377;118.43 Cr), pushing Debt/Equity to 1.70x.</div>
+        </div>
+        <div class="concern-item">
+          <div class="concern-num">80.43%</div>
+          <div class="concern-label">Jaipur Unit-I Dependence</div>
+          <div class="concern-sub">Single-site manufacturing concentration; Fire NOC currently pending.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Business Model & Revenue Mix -->
+    <section class="card">
+      <h2>1. Business Model &amp; Revenue Mix <span class="tag">What Does It Actually Do?</span></h2>
+      <p>
+        Incorporated in 1971 in Jaipur (converted to public limited in July 2025), <strong>Oswal Cables Limited</strong> is an integrated manufacturer of <strong>high-voltage conductivity products up to 765 kV</strong>&#8212;not a diversified conglomerate. Its sole wholly-owned subsidiary is <em>Ecogen Renewable Private Limited</em>. All primary ratios and mix splits below use <strong>full-year FY26</strong> as the base.
+      </p>
+
+      <div class="vertical-tabs" role="tablist">
+        <button class="v-tab active" data-tab="overview" type="button">Overview &amp; FY26 Revenue Mix</button>
+        <button class="v-tab" data-tab="workflow" type="button">How Projects Work (End-to-End)</button>
+        <button class="v-tab" data-tab="facilities" type="button">Facilities &amp; Capex Pipeline</button>
+      </div>
+
+      <div class="v-panel active" id="panel-overview">
+        <div class="mix-bar-wrap">
+          <div class="mix-bar-header">
+            <span>FY26 Revenue Split (Total: &#8377;614.77 Cr)</span>
+            <span>Energy (T&amp;D) 82.8% &bull; Trading 10.4% &bull; Mobility &amp; Others 5.5% &bull; Renewables 1.3%</span>
+          </div>
+          <div class="mix-bar">
+            <div class="mix-seg seg-mfg" style="width: 82.76%;" title="Energy / T&D: 82.76%">Energy (T&amp;D) 82.8%</div>
+            <div class="mix-seg seg-trading" style="width: 10.43%;" title="Trading: 10.43%">Trading 10.4%</div>
+            <div class="mix-seg seg-other" style="width: 5.48%;" title="Mobility & Others: 5.48%">5.5%</div>
+            <div class="mix-seg seg-renew" style="width: 1.33%;" title="Renewables: 1.33%"></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="sub-card">
+            <h3>Core Manufacturing Arm (~82.8% FY26)</h3>
+            <ul>
+              <li><strong>Energy / T&amp;D Products (&#8377;508.81 Cr):</strong> Conductors and cables up to 765 kV&#8212;AAC, AAAC, ACSR, ACFR, HTLS, aerial bunched cables, energy cables, and railway signalling cables.</li>
+              <li>Technical MoU with Japan&#8217;s <strong>Tokyo Rope International Inc.</strong> for ACFR conductors.</li>
+              <li><strong>Facilities:</strong> Jaipur Unit-I (&#8377;494.48 Cr | 80.43%), Medak Unit (&#8377;116.29 Cr | 18.92%), and Windmill (0.65%).</li>
+            </ul>
+          </div>
+          <div class="sub-card warn">
+            <h3>Trading &amp; Secondary Verticals (~17.2% FY26)</h3>
+            <ul>
+              <li><strong>Raw Material Trading (&#8377;64.09 Cr | 10.43%):</strong> Opportunistic aluminium/copper arbitrage (down from 11.97% in FY25).</li>
+              <li><strong>Mobility, Renewables &amp; Others (&#8377;41.87 Cr | 6.81%):</strong> Railways/mobility (1.44%), solar/wind renewables (1.33%), and scrap/miscellaneous (4.04%).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="v-panel" id="panel-workflow">
+        <p style="margin-bottom:8px;"><strong>How Projects Work (End-to-End Flow):</strong></p>
+        <div class="flow-grid">
+          <div class="flow-step">
+            <div class="flow-num">Step 1 &bull; Orders</div>
+            <div class="flow-title">Tenders &amp; Direct POs</div>
+            <div class="flow-desc">Bids in multilateral/central utility tenders &amp; direct private EPC POs (6&ndash;12 month pre-qualification).</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Step 2 &bull; Sourcing</div>
+            <div class="flow-title">Back-to-Back LME Buying</div>
+            <div class="flow-desc">Sources aluminium, copper, PVC/XLPE &amp; steel wires from 131+ suppliers (Top 10 = 73.15% in FY26).</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Step 3 &bull; Mfg. &amp; QA</div>
+            <div class="flow-title">Stranding &amp; Type Testing</div>
+            <div class="flow-desc">In-house drawing, stranding &amp; insulation tested to ASTM/BIS/BS/DIN/NFC; CPRI/ERDA validated.</div>
+          </div>
+          <div class="flow-step warn">
+            <div class="flow-num">Step 4 &bull; Dispatch</div>
+            <div class="flow-title">Inspection &amp; Export/Local</div>
+            <div class="flow-desc">Pre-dispatch customer audits, third-party freight, and 12&ndash;18 month product warranties.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="v-panel" id="panel-facilities">
+        <p style="margin-bottom:8px;"><strong>FY26 Facility Revenue Contribution &amp; Expansion Pipeline:</strong></p>
+        <div class="two-col">
+          <div class="meter-card">
+            <div class="meter-head">
+              <span class="meter-title">Jaipur Unit - I (Rajasthan)</span>
+              <span class="meter-stat">80.43% (&#8377;494.48 Cr)</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width: 80.43%;"></div></div>
+            <div class="meter-meta">
+              Primary workhorse plant (FY25: 83.34% | FY24: 88.74%). Fire NOC currently pending.
+            </div>
+          </div>
+          <div class="meter-card">
+            <div class="meter-head">
+              <span class="meter-title">Medak Unit (Telangana)</span>
+              <span class="meter-stat warn">18.92% (&#8377;116.29 Cr)</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill warn" style="width: 18.92%;"></div></div>
+            <div class="meter-meta">
+              Ramped from 10.88% (FY24) to 18.92% (FY26). Provisional Fire NOC pending.
+            </div>
+          </div>
+        </div>
+        <div class="callout-info" style="margin-top:14px;">
+          <strong>IPO-Funded Expansion (Jaipur Unit-II &amp; Badnu BESS):</strong> &#8377;178.74 Cr of fresh proceeds funds Jaipur Unit-II (Mahindra World City; COD expected end-FY27), adding MV underground cables, MVCC, LV power cables, building wires, and solar DC cables. Separately, the 100 MW / 200 MWh Badnu BESS project (BOO basis) adds renewable optionality.
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Customer Concentration & Promoter Monetisation -->
+    <section class="card">
+      <h2>2. Customer Concentration &amp; Promoter Monetisation <span class="tag">OFS &amp; Concentration</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter / Selling Shareholder</th>
+              <th class="num">Metric / Shares Offered</th>
+              <th class="num">Share / WACA (&#8377;)</th>
+              <th>Analytical Context</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Top 10 Customers</strong></td>
+              <td class="num">57.80% (FY26)</td>
+              <td class="num">High Concentration</td>
+              <td>Down from 70.54% (FY24); PO-to-PO with no long-term lock-in with Top-1</td>
+            </tr>
+            <tr>
+              <td><strong>North America (% of Exports)</strong></td>
+              <td class="num">45.38% (FY26)</td>
+              <td class="num">Export Pivot</td>
+              <td>Jumped from 2.91% (FY25); exposed to US tariff / IEEPA duty shifts</td>
+            </tr>
+            <tr>
+              <td><strong>Manak Chand Talera</strong> (Promoter Group)</td>
+              <td class="num">49,33,766 shares</td>
+              <td class="num">38.7% | &#8377;0.02</td>
+              <td>Promoter group monetisation at &#8377;106 upper band</td>
+            </tr>
+            <tr>
+              <td><strong>Surendra Talera</strong> (Promoter Group)</td>
+              <td class="num">49,33,766 shares</td>
+              <td class="num">38.7% | &#8377;0.05</td>
+              <td>Secondary liquidity (~2,120x WACA at &#8377;106 upper band)</td>
+            </tr>
+            <tr>
+              <td><strong>Shakuntala &amp; Madhu Talera</strong> (Promoter Group)</td>
+              <td class="num">28,68,468 shares</td>
+              <td class="num">22.5% | Neg. / Nil</td>
+              <td>14.34L each; combined group accounts for 100% of OFS (31.0% of total IPO)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout-info">
+        <strong>The Growth &amp; Deleveraging Balance:</strong> Oswal operates in a working-capital-intensive T&amp;D manufacturing business where export transit cycles and utility/EPC receivables require continuous liquidity. Unlike a pure-OFS exit, <strong>68.97% of this IPO (&#8377;300.00 Cr) is a Fresh Issue</strong>, directly funding <strong>Jaipur Unit-II capex (&#8377;178.74 Cr)</strong> and <strong>debt repayment (&#8377;48.00 Cr)</strong> alongside general corporate purposes.
+      </div>
+      <p class="footnote">
+        <strong>Institutional Benchmark Note:</strong> On December 11, 2026 (10 days before the RHP), core promoters Puneet and Gaurav Talera sold ~7.00% pre-issue equity in a secondary placement to Malabar India Fund, VQ FasterCap Fund II, ValueQuest India G.I.F.T. Fund, and Malabar Evergreen Fund at <strong>&#8377;106/share</strong>&#8212;the exact cap price of the IPO.
+      </p>
+    </section>
+
+    <!-- 3. Financial Performance & Cash Flow -->
+    <section class="card">
+      <h2>3. Financial Performance &amp; Cash Flow <span class="tag">How Good Are The Numbers?</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric (&#8377; Crore, except EPS &amp; D/E)</th>
+              <th class="num">FY24 (SA)</th>
+              <th class="num">FY25 (SA)</th>
+              <th class="num">FY26 (Consol.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Revenue from Operations</td>
+              <td class="num">487.75</td>
+              <td class="num">630.42</td>
+              <td class="num"><strong>614.77</strong></td>
+            </tr>
+            <tr>
+              <td>EBITDA</td>
+              <td class="num">34.28</td>
+              <td class="num">53.63</td>
+              <td class="num"><strong>56.97</strong></td>
+            </tr>
+            <tr>
+              <td>EBITDA Margin (%)</td>
+              <td class="num">7.03%</td>
+              <td class="num">8.51%</td>
+              <td class="num"><strong>9.27%</strong></td>
+            </tr>
+            <tr>
+              <td>Profit After Tax (PAT)</td>
+              <td class="num">26.74</td>
+              <td class="num">29.77</td>
+              <td class="num"><strong>28.93</strong></td>
+            </tr>
+            <tr>
+              <td>PAT Margin (%)</td>
+              <td class="num">5.30%</td>
+              <td class="num">4.66%</td>
+              <td class="num"><strong>4.62%</strong></td>
+            </tr>
+            <tr>
+              <td>Net Worth (Total Equity)</td>
+              <td class="num">78.95</td>
+              <td class="num">108.58</td>
+              <td class="num"><strong>137.45</strong></td>
+            </tr>
+            <tr>
+              <td>Total Borrowings</td>
+              <td class="num">104.34</td>
+              <td class="num">118.43</td>
+              <td class="num"><strong>233.32</strong></td>
+            </tr>
+            <tr>
+              <td>Debt / Equity Ratio (times)</td>
+              <td class="num">1.32x</td>
+              <td class="num">1.09x</td>
+              <td class="num" style="color: var(--danger); font-weight:700;">1.70x</td>
+            </tr>
+            <tr>
+              <td>Operating Cash Flow (OCF)</td>
+              <td class="num">16.81</td>
+              <td class="num">49.22</td>
+              <td class="num" style="color: var(--danger); font-weight:700;">(52.50)</td>
+            </tr>
+            <tr>
+              <td>RoNW / RoE (%)</td>
+              <td class="num">33.87%</td>
+              <td class="num">27.42%</td>
+              <td class="num"><strong>21.05%</strong></td>
+            </tr>
+            <tr>
+              <td>RoCE (%)</td>
+              <td class="num">18.67%</td>
+              <td class="num">24.67%</td>
+              <td class="num"><strong>15.27%</strong></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Diluted EPS (&#8377;)</td>
+              <td class="num">1.41</td>
+              <td class="num">1.58</td>
+              <td class="num">1.53</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout-flag">
+        <strong>Earnings Quality &amp; Working Capital Flag:</strong> While EBITDA margins expanded steadily for three consecutive years (7.03% &rarr; 8.51% &rarr; <strong>9.27%</strong>), <strong>FY26 Operating Cash Flow turned negative at &minus;&#8377;52.50 Cr</strong> against &#8377;230.51 Cr in trade receivables (37.50% of FY26 revenue) and doubled total borrowings (&#8377;233.32 Cr; 1.70x D/E). Monitoring whether receivable collections normalize and OCF turns solidly positive post-listing is essential. <em>(All ratios standardized on full-year FY26 restated consolidated financials.)</em>
+      </div>
+    </section>
+
+    <!-- 4. Valuation: Expensive or Reasonable? -->
+    <section class="card">
+      <h2>4. Valuation: Expensive or Reasonable? <span class="tag">FY26 Basis at &#8377;106 Cap</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th class="num">FY26 Rev (&#8377; Cr)</th>
+              <th class="num">Diluted EPS (&#8377;)</th>
+              <th class="num">NAV / Share (&#8377;)</th>
+              <th class="num">RoNW (%)</th>
+              <th class="num">P/E Multiple</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>Oswal Cables (at &#8377;106)</td>
+              <td class="num">614.77</td>
+              <td class="num">1.53 (1.33 post)</td>
+              <td class="num">7.27 (20.13 post*)</td>
+              <td class="num">21.05%</td>
+              <td class="num">69.28x (~79.62x post)</td>
+              <td><span class="badge badge-ok">Apply (Long Term)</span></td>
+            </tr>
+            <tr>
+              <td>Dynamic Cables Ltd.</td>
+              <td class="num">1,197.82</td>
+              <td class="num">17.42</td>
+              <td class="num">94.36</td>
+              <td class="num">&mdash;</td>
+              <td class="num">19.37x</td>
+              <td><span class="badge badge-watch">Cheaper Peer</span></td>
+            </tr>
+            <tr>
+              <td>Universal Cables Ltd.</td>
+              <td class="num">3,022.67</td>
+              <td class="num">47.01</td>
+              <td class="num">545.03</td>
+              <td class="num">&mdash;</td>
+              <td class="num">22.84x</td>
+              <td><span class="badge badge-watch">Cheaper Peer</span></td>
+            </tr>
+            <tr>
+              <td>Diamond Power Infra</td>
+              <td class="num">1,910.10</td>
+              <td class="num">3.00</td>
+              <td class="num">(11.47)</td>
+              <td class="num">&mdash;</td>
+              <td class="num">140.10x</td>
+              <td><span class="badge badge-watch">Distorted Peer</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        *Post-issue FY26 NAV computed as FY26 Net Worth (&#8377;137.45 Cr) + Fresh Issue (&#8377;300.00 Cr) = &#8377;437.45 Cr divided by ~21.73 Cr post-issue shares (&#8377;20.13/share; <strong>5.27x post-issue P/B</strong>). Pre-issue FY26 P/B = <strong>14.58x</strong>. Compared strictly to established peers <strong>Dynamic Cables</strong> (19.37x) and <strong>Universal Cables</strong> (22.84x), Oswal asks a steep premium on trailing FY26 earnings&#8212;meaning the investment case rests on multi-year compounding and Jaipur Unit-II execution rather than near-term valuation arbitrage.
+      </p>
+    </section>
+
+    <!-- 5. Investment Positives & Risks -->
+    <section class="card">
+      <h2>5. Investment Positives &amp; Risks <span class="tag">Risk-Reward</span></h2>
+      <div class="two-col">
+        <div class="sub-card good">
+          <h3>Positives</h3>
+          <ul>
+            <li>Consistent 3-year EBITDA margin expansion: <strong>7.03% (FY24) &rarr; 8.51% (FY25) &rarr; 9.27% (FY26)</strong>.</li>
+            <li><strong>&#8377;300 Cr Fresh Issue (69% of offer)</strong> directly funds Jaipur Unit-II expansion (MV/LV cables, building wires, solar DC) and <strong>&#8377;48 Cr debt repayment</strong>.</li>
+            <li>Integrated 765 kV conductor/cable niche with <strong>Tokyo Rope ACFR</strong> technical MoU and steadily declining Top-10 customer concentration (70.5% &rarr; 57.8%).</li>
+            <li>Strong institutional validation: <strong>53.64% of &#8377;130.5 Cr anchor book</strong> allocated to domestic MFs (ABSL &amp; Bandhan), plus 7% pre-IPO secondary buy-in at &#8377;106.</li>
+          </ul>
+        </div>
+        <div class="sub-card bad">
+          <h3>Key Risks to Monitor</h3>
+          <ul>
+            <li><strong>Rich trailing FY26 valuation:</strong> ~79.6x post-issue P/E (69.3x pre-issue) vs. 19.4x&ndash;22.8x for larger listed peers.</li>
+            <li><strong>Negative FY26 OCF (&minus;&#8377;52.50 Cr)</strong> and rising debt (&#8377;233.32 Cr; 1.70x D/E) driven by export working-capital cycles.</li>
+            <li><strong>Single-site &amp; export concentration:</strong> Jaipur Unit-I = 80.43% of FY26 output; North America = 45.38% of FY26 exports (tariff/IEEPA policy sensitive).</li>
+            <li>Execution risk on unproven new lines (MV/LV cables at Jaipur Unit-II, 100 MW / 200 MWh Badnu BESS project), pending Fire NOCs, and DRI inquiry.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. My Final Verdict -->
+    <section class="verdict-banner">
+      <h2>6. My Final Verdict</h2>
+      <p>
+        <strong>Personal Call: APPLY (LONG TERM).</strong> Backed for the multi-year T&amp;D and capex compounding story&#8212;not for quick listing gains.
+      </p>
+      <p>
+        On a backward-looking <strong>FY26 base</strong>, the IPO is richly priced at <strong>~79.6x post-issue earnings (69.3x pre-issue)</strong> compared to peers at 19x&ndash;23x, so near-term listing moves may be volatile. However, the <strong>long-term thesis</strong> is supported by steady EBITDA margin expansion (7.03% &rarr; 9.27%), improving customer diversification, <strong>&#8377;300 Cr of fresh growth capital</strong> funding Jaipur Unit-II and debt reduction, a focused 765 kV niche with Tokyo Rope&#8217;s ACFR tie-up, and solid institutional conviction (domestic MFs taking 53.6% of the anchor book and Malabar/ValueQuest buying pre-IPO at &#8377;106).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">Evaluation Parameter</th>
+              <th>Key Finding &amp; Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Business Model &amp; Differentiation</strong></td>
+              <td>Integrated 765 kV conductor/cable player with Tokyo Rope ACFR tie-up; 82.8% Energy/T&amp;D &amp; 10.4% trading in FY26, positioned for grid-capex tailwinds</td>
+            </tr>
+            <tr>
+              <td><strong>Financials &amp; Cash Flow</strong></td>
+              <td>FY26 EBITDA margin improved to 9.27% with 21.05% RoNW; however, negative OCF (&minus;&#8377;52.50 Cr) and 1.70x D/E require post-listing monitoring</td>
+            </tr>
+            <tr>
+              <td><strong>Concentration &amp; Operational Risk</strong></td>
+              <td>Top-10 customers improved to 57.8% (from 70.5% in FY24), though Jaipur Unit-I (80.4%) and US export exposure (45.4% of exports) remain concentrated</td>
+            </tr>
+            <tr>
+              <td><strong>Offer Structure &amp; Valuation</strong></td>
+              <td>69% Fresh Issue (&#8377;300 Cr for capex &amp; debt paydown); rich trailing FY26 P/E (~79.6x post / 69.3x pre) requiring multi-year earnings compounding</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Overall IPO Call</strong></td>
+              <td>Multi-year T&amp;D expansion, Jaipur Unit-II ramp &amp; strong institutional backing &nbsp;<span class="badge badge-ok">APPLY (LONG TERM)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="change-box">
+        <h3>What Could Change My View?</h3>
+        <ul>
+          <li>Persistent negative Operating Cash Flow or further receivable buildup beyond FY26 levels without collection improvement.</li>
+          <li>Delays or cost overruns in commissioning <strong>Jaipur Unit-II</strong> (new MV/LV cables, building wires, solar DC) or the <strong>Badnu BESS</strong> project.</li>
+          <li>Adverse US tariff/trade policy disruptions materially impacting North American export volumes (45.4% of FY26 exports).</li>
+          <li>Debt-to-Equity failing to moderate meaningfully even after deploying the &#8377;48 Cr IPO debt-repayment proceeds.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Disclaimer & Interest Disclosures -->
+    <div class="disclaimer">
+      <p>
+        <strong>Disclaimer:</strong> This report represents my personal research and analysis, prepared purely for informational and educational purposes. I work in the merchant banking industry; however, the views expressed are entirely my own and do not represent my employer&#8217;s views. I am not a SEBI-registered Investment Adviser or Research Analyst. The analysis is based on publicly available information, including DRHP/RHP filings, and should not be construed as financial, investment, or legal advice or a recommendation to subscribe to or avoid any IPO. Please consult a SEBI-registered professional and conduct your own due diligence before making any investment decision.
+      </p>
+      <p>
+        <strong>Personal Interest &amp; Conflict Disclosure:</strong> Neither I nor my dependent family members hold any long or short position or financial interest in Oswal Cables Limited as of the date of this note. To the best of my knowledge, my employer has no mandate or direct interest in this IPO.
+      </p>
+    </div>
+
+    <footer>
+      Prepared by <strong>Dravya Jethva</strong> &bull; <strong>The IPO Analyst</strong><br />
+      Sources: Oswal Cables Limited RHP (Dec 21, 2026) &amp; Public Market Disclosures
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const label = document.getElementById("themeLabel");
+      const saved = localStorage.getItem("research-theme") || "light";
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        label.textContent = theme === "dark" ? "Dark" : "Light";
+        localStorage.setItem("research-theme", theme);
+      }
+      applyTheme(saved);
+      toggleBtn.addEventListener("click", function () {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      const tabs = document.querySelectorAll(".v-tab");
+      const panels = document.querySelectorAll(".v-panel");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const target = tab.getAttribute("data-tab");
+          tabs.forEach(t => t.classList.remove("active"));
+          panels.forEach(p => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById("panel-" + target).classList.add("active");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
