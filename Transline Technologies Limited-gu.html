@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="gu" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The IPO Analyst — ટ્રાન્સલાઇન ટેક્નોલોજીસ લિમિટેડ (ગુજરાતી)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Clean Institutional Light Theme (Default) */
+    :root,
+    [data-theme="light"] {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f5;
+      --border: #dde2e7;
+      --text: #111827;
+      --text-body: #334155;
+      --text-muted: #52606d;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.08);
+      --danger-border: rgba(185, 28, 28, 0.3);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.09);
+      --warning-border: rgba(180, 83, 9, 0.3);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.09);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --toggle-bg: #e2e8f0;
+      --toggle-knob: #ffffff;
+    }
+
+    /* Institutional Dark Theme */
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.4);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.35);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      --toggle-bg: #334155;
+      --toggle-knob: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans Gujarati", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 16px 64px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Top Bar with Brand & Theme Switch */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand-mark {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .brand-mark span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--text); }
+    .switch-track {
+      position: relative;
+      width: 38px;
+      height: 20px;
+      background: var(--toggle-bg);
+      border-radius: 999px;
+      transition: background 0.25s ease;
+    }
+    .switch-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background: var(--toggle-knob);
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform 0.25s ease;
+    }
+    [data-theme="dark"] .switch-knob { transform: translateX(18px); }
+
+    /* Header */
+    .report-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 28px; font-weight: 700; color: var(--text); }
+    .subtitle { color: var(--text-muted); font-size: 14px; margin-top: 6px; }
+
+    .rating-box {
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      border-radius: 10px;
+      padding: 16px 24px;
+      text-align: center;
+      min-width: 260px;
+    }
+    .rating-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .rating-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--warning);
+      margin-top: 3px;
+    }
+    .rating-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Metric Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .metric-card .label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .metric-card .val { font-size: 20px; font-weight: 700; margin-top: 6px; color: var(--text); }
+    .metric-card .note { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .val.danger { color: var(--danger); }
+    .val.accent { color: var(--accent); }
+    .val.warning { color: var(--warning); }
+
+    /* Standout Strip: The Numbers That Concern Me Most */
+    .concern-strip {
+      background: var(--surface);
+      border: 1px solid var(--danger-border);
+      border-top: 3px solid var(--danger);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .concern-strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .concern-strip-head h2 {
+      border: none;
+      margin: 0;
+      padding: 0;
+      font-size: 17px;
+      color: var(--danger);
+    }
+    .concern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .concern-item {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .concern-num {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--danger);
+      line-height: 1.2;
+    }
+    .concern-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .concern-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--text);
+    }
+    h2 span.tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    p { margin-bottom: 12px; font-size: 14.5px; color: var(--text-body); }
+    .footnote {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    /* Callout Quote */
+    .callout-flag {
+      background: var(--warning-soft);
+      border-left: 3px solid var(--warning);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 14px 0 6px;
+      font-size: 13.5px;
+      color: var(--text-body);
+    }
+
+    /* Interactive Business Verticals */
+    .vertical-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .v-tab {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .v-tab:hover { border-color: var(--accent); color: var(--text); }
+    .v-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .v-panel { display: none; animation: fadeIn 0.25s ease; }
+    .v-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Segmented Mix Bar */
+    .mix-bar-wrap { margin: 14px 0 16px; }
+    .mix-bar-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .mix-bar {
+      display: flex;
+      height: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .mix-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      transition: width 0.4s ease;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .seg-surv { background: #1d4ed8; }
+    .seg-it { background: #b45309; }
+    .seg-bio { background: #0f766e; }
+    .seg-amc { background: #475569; }
+
+    /* Process Flow Pipeline */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .flow-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .flow-step.warn { border-top-color: var(--warning); }
+    .flow-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .flow-title { font-size: 14px; font-weight: 700; margin: 4px 0; color: var(--text); }
+    .flow-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+
+    /* Order Book / Utilization Meters */
+    .meter-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .meter-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .meter-stat { font-size: 12.5px; font-weight: 700; color: var(--danger); }
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .meter-fill { height: 100%; border-radius: 999px; background: var(--danger); }
+    .meter-fill.accent { background: var(--accent); }
+    .meter-meta { font-size: 12.5px; color: var(--text-muted); }
+
+    /* Grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .sub-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .sub-card h3 { font-size: 15.5px; margin-bottom: 8px; color: var(--accent); }
+    .sub-card.warn h3 { color: var(--warning); }
+    .sub-card.bad h3 { color: var(--danger); }
+    .sub-card.good h3 { color: var(--success); }
+    .sub-card ul { padding-left: 18px; font-size: 13.5px; color: var(--text-body); }
+    .sub-card li { margin-bottom: 6px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    td.num, th.num { text-align: right; }
+    tr:last-child td { border-bottom: none; }
+    .highlight-row td { background: var(--accent-soft); font-weight: 600; }
+
+    /* Verdict Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-avoid { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-watch { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning-border); }
+    .badge-ok { background: var(--success-soft); color: var(--success); border: 1px solid rgba(21, 128, 61, 0.25); }
+
+    /* Callout / Final Verdict */
+    .verdict-banner {
+      background: var(--surface);
+      border: 1px solid var(--warning-border);
+      border-left: 4px solid var(--warning);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .verdict-banner h2 { border-bottom-color: var(--warning-border); color: var(--warning); }
+
+    /* What Could Change My View Box */
+    .change-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(29, 78, 216, 0.2);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+    .change-box h3 {
+      font-size: 14.5px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .change-box ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-body);
+    }
+    .change-box li { margin-bottom: 4px; }
+
+    /* Disclaimer */
+    .disclaimer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--text-muted);
+      border-radius: 8px;
+      padding: 15px 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-top: 20px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .disclaimer strong { color: var(--text); }
+    .disclaimer p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px; }
+    .disclaimer p:last-child { margin-bottom: 0; }
+
+    footer { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 22px; }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Brand & Theme Switch -->
+    <div class="top-bar">
+      <div class="brand-mark">
+        The IPO Analyst
+        <span>સ્વતંત્ર IPO રિસર્ચ &bull; મર્ચન્ટ બેન્કરના દ્રષ્ટિકોણથી</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="લાઇટ અને ડાર્ક મોડ બદલો">
+        <span id="themeIcon">&#9728;&#65039;</span>
+        <span id="themeLabel">લાઇટ</span>
+        <span class="switch-track"><span class="switch-knob"></span></span>
+        <span>&#127769;</span>
+      </button>
+    </div>
+
+    <!-- Header -->
+    <header class="report-header">
+      <div>
+        <div class="eyebrow">મેઇનબોર્ડ IPO ઇક્વિટી રિસર્ચ &bull; B2G ટેક, સર્વેલન્સ અને IT ઇન્ટિગ્રેશન</div>
+        <h1>ટ્રાન્સલાઇન ટેક્નોલોજીસ લિમિટેડ</h1>
+        <div class="subtitle">RHP: 17 ડિસે, 2026 &bull; ઇશ્યૂ: 28 &ndash; 30 ડિસે, 2026 &bull; લિસ્ટિંગ: 4 જાન્યુ, 2027 (સંભવિત) &bull; BSE અને NSE</div>
+      </div>
+      <div class="rating-box">
+        <div class="rating-label">મારો અંગત નિર્ણય</div>
+        <div class="rating-value">પસંદગીયુક્ત / આક્રમક બિડ નહીં</div>
+        <div class="rating-sub">એકથી વધુ ખાતાઓમાંથી અરજી નહીં &bull; સંપૂર્ણ OFS</div>
+      </div>
+    </header>
+
+    <!-- Key Metrics -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="label">પ્રાઇસ બેન્ડ</div>
+        <div class="val accent">&#8377;252 &ndash; &#8377;265</div>
+        <div class="note">FV &#8377;2 &bull; લોટ: 56 શેર (&#8377;14,840)</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">કુલ ઓફર સાઇઝ (&#8377;265 ભાવે)</div>
+        <div class="val">&#8377;429.07 Cr*</div>
+        <div class="note">ફ્રેશ ઇશ્યૂ: શૂન્ય | 100% OFS (1.62 Cr શેર)</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">ઓફર સ્ટ્રક્ચર (Reg 6(1))</div>
+        <div class="val">50% QIB</div>
+        <div class="note">&ge;15% NII | &ge;35% રિટેલ | 60% એન્કર</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">FY26 આવક</div>
+        <div class="val">&#8377;488.46 Cr</div>
+        <div class="note">~47.1% FY24&ndash;26 CAGR</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">વર્કિંગ કેપિટલ સાયકલ</div>
+        <div class="val warning">~165 દિવસ</div>
+        <div class="note">FY25 OCF: -&#8377;81.07 Cr</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">વેલ્યુએશન (FY26 EPS)</div>
+        <div class="val danger">33.8x P/E</div>
+        <div class="note">EPS &#8377;7.84 | ~6.8% GMP (~&#8377;18)</div>
+      </div>
+    </section>
+    <p class="footnote" style="margin-top:-14px; margin-bottom:20px;">
+      *&#8377;265 ના ઉપલા ભાવે કુલ ઓફર સાઇઝ &#8377;429.07 કરોડ છે (&#8377;2 ફેસ વેલ્યુના 1,61,91,500 ઇક્વિટી શેર). આ <strong>સંપૂર્ણ ઓફર ફોર સેલ (OFS — ફ્રેશ ઇશ્યૂ: શૂન્ય)</strong> હોવાથી કંપનીની બેલેન્સ શીટમાં એક પણ રૂપિયો આવશે નહીં. BRLM: મોતીલાલ ઓસવાલ ઇન્વેસ્ટમેન્ટ એડવાઇઝર્સ લિમિટેડ. રજિસ્ટ્રાર: બિગશેર સર્વિસિસ પ્રાઇવેટ લિમિટેડ.
+    </p>
+
+    <!-- Standout Section: The Numbers That Concern Me Most -->
+    <section class="concern-strip">
+      <div class="concern-strip-head">
+        <h2>મને સૌથી વધુ ચિંતા કરાવતા આંકડા</h2>
+        <span class="footnote" style="margin:0;">સ્ત્રોત: ટ્રાન્સલાઇન ટેક્નોલોજીસ RHP (17 ડિસે, 2026)</span>
+      </div>
+      <div class="concern-grid">
+        <div class="concern-item">
+          <div class="concern-num">100% OFS</div>
+          <div class="concern-label">કોઈ નવી મૂડી નહીં</div>
+          <div class="concern-sub">99.7% શેર પ્રમોટર્સ/ગ્રુપ દ્વારા વેચાઈ રહ્યા છે (પડતર &#8377;0.97&ndash;&#8377;2.49).</div>
+        </div>
+        <div class="concern-item">
+          <div class="concern-num">-&#8377;81.07 Cr</div>
+          <div class="concern-label">FY25 નેગેટિવ OCF</div>
+          <div class="concern-sub">&#8377;48.33 Cr ના નફા છતાં; ~165 વર્કિંગ કેપિટલ દિવસ.</div>
+        </div>
+        <div class="concern-item">
+          <div class="concern-num">-&#8377;2.27 Cr</div>
+          <div class="concern-label">Q1 FY27 ચોખ્ખી ખોટ</div>
+          <div class="concern-sub">IT ઇન્ફ્રા મંદીથી આવક ઘટીને &#8377;46.93 Cr થઈ.</div>
+        </div>
+        <div class="concern-item">
+          <div class="concern-num">~45% ઘટાડો</div>
+          <div class="concern-label">ઘટતી ઓર્ડર બુક</div>
+          <div class="concern-sub">માર્ચ '24 ના &#8377;255 Cr થી ઘટીને સપ્ટે '26 માં ~&#8377;140 Cr.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Business Model & Revenue Mix -->
+    <section class="card">
+      <h2>1. બિઝનેસ મોડેલ અને આવકનું માળખું <span class="tag">કંપની ખરેખર શું કરે છે?</span></h2>
+      <p>
+        ફેબ્રુઆરી 2001 માં નવી દિલ્હીમાં સ્થપાયેલી (જાન્યુઆરી 2023 માં પબ્લિક લિમિટેડમાં રૂપાંતરિત) <strong>ટ્રાન્સલાઇન ટેક્નોલોજીસ લિમિટેડ</strong> એ સિક્યુરિટી, આઇડેન્ટિટી અને IT ઇન્ફ્રાસ્ટ્રક્ચર ક્ષેત્રે કામ કરતી B2G અને એન્ટરપ્રાઇઝ <strong>સિસ્ટમ ઇન્ટિગ્રેટર</strong> કંપની છે — તે પ્યોર-પ્લે SaaS કંપની નથી. આવકનું વિભાજન, ટેન્ડર-ટુ-AMC વર્કફ્લો અને ઓર્ડર બુક જોવા માટે નીચેના ટેબ પર ક્લિક કરો.
+      </p>
+
+      <div class="vertical-tabs" role="tablist">
+        <button class="v-tab active" data-tab="overview" type="button">ઝાંખી અને આવકનો હિસ્સો</button>
+        <button class="v-tab" data-tab="workflow" type="button">પ્રોજેક્ટ કેવી રીતે કામ કરે છે</button>
+        <button class="v-tab" data-tab="moat" type="button">મોટ (Moat) અને ઓર્ડર બુક</button>
+      </div>
+
+      <div class="v-panel active" id="panel-overview">
+        <div class="mix-bar-wrap">
+          <div class="mix-bar-header">
+            <span>FY26 આવકનું વિભાજન (કુલ: &#8377;488.46 Cr)</span>
+            <span>સર્વેલન્સ 30.9% &bull; IT ઇન્ફ્રા 25.7% &bull; AMC 22.6% &bull; બાયોમેટ્રિક્સ 20.8%</span>
+          </div>
+          <div class="mix-bar">
+            <div class="mix-seg seg-surv" style="width: 30.9%;">સર્વેલન્સ 30.9%</div>
+            <div class="mix-seg seg-it" style="width: 25.7%;">IT ઇન્ફ્રા 25.7%</div>
+            <div class="mix-seg seg-amc" style="width: 22.6%;">AMC 22.6%</div>
+            <div class="mix-seg seg-bio" style="width: 20.8%;">બાયોમેટ્રિક 20.8%</div>
+          </div>
+        </div>
+        <div class="mix-bar-wrap">
+          <div class="mix-bar-header">
+            <span>Q1 FY27 આવકનું વિભાજન (કુલ: &#8377;46.93 Cr &mdash; IT ઇન્ફ્રામાં તીવ્ર ઘટાડો)</span>
+            <span>બાયોમેટ્રિક્સ 37.6% &bull; સર્વેલન્સ 36.0% &bull; AMC 18.3% &bull; IT ઇન્ફ્રા 7.9%</span>
+          </div>
+          <div class="mix-bar">
+            <div class="mix-seg seg-bio" style="width: 37.6%;">બાયોમેટ્રિક 37.6%</div>
+            <div class="mix-seg seg-surv" style="width: 36.0%;">સર્વેલન્સ 36.0%</div>
+            <div class="mix-seg seg-amc" style="width: 18.3%;">AMC 18.3%</div>
+            <div class="mix-seg seg-it" style="width: 7.9%;">7.9%</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="sub-card warn">
+            <h3>પ્રોજેક્ટ અને ઇન્ટિગ્રેશન વિભાગો (~77% FY26)</h3>
+            <ul>
+              <li><strong>વીડિયો સર્વેલન્સ (&#8377;150.69 Cr):</strong> AI/IoT કેમેરા, ANPR અને સ્માર્ટ-સિટી ICCC કમાન્ડ સેન્ટર્સ.</li>
+              <li><strong>IT ઇન્ફ્રાસ્ટ્રક્ચર (&#8377;125.72 Cr):</strong> ડેટા સેન્ટર્સ, નેટવર્કિંગ અને કેબલિંગ (Q1 FY27 માં ઘટીને &#8377;3.73 Cr).</li>
+              <li><strong>બાયોમેટ્રિક સોલ્યુશન્સ (&#8377;101.35 Cr):</strong> ફિંગરપ્રિન્ટ, આઇરિસ અને ફેશિયલ રેકગ્નિશન સિસ્ટમ્સ.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h3>રિકરિંગ સર્વિસિસ અને પ્રારંભિક SaaS</h3>
+            <ul>
+              <li><strong>સર્વિસિસ / AMC (&#8377;110.49 Cr | 22.6%):</strong> વાર્ષિક મેન્ટેનન્સ કોન્ટ્રાક્ટ્સ, SLA અને 24/7 હેલ્પડેસ્ક સપોર્ટ.</li>
+              <li><strong>SaaS પ્લેટફોર્મ્સ (&#8377;0.21 Cr | 0.04%):</strong> પ્રારંભિક તબક્કાના ક્લાઉડ ટૂલ્સ (<em>StorePulse, CamStore, IDI/IDOne</em>)&mdash;હાલમાં આવકમાં નગણ્ય.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="v-panel" id="panel-workflow">
+        <p style="margin-bottom:8px;"><strong>B2G / એન્ટરપ્રાઇઝ પ્રોજેક્ટ કેવી રીતે પૂર્ણ થાય છે (એન્ડ-ટુ-એન્ડ):</strong></p>
+        <div class="flow-grid">
+          <div class="flow-step warn">
+            <div class="flow-num">તબક્કો 1 &bull; બિડિંગ</div>
+            <div class="flow-title">L1 સરકારી ટેન્ડર્સ</div>
+            <div class="flow-desc">સરકાર/PSU ટેન્ડર બહાર પાડે છે; મોટે ભાગે સૌથી ઓછી કિંમત (L1) ના આધારે કોન્ટ્રાક્ટ મળે છે.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">તબક્કો 2 &bull; સોર્સિંગ</div>
+            <div class="flow-title">થર્ડ-પાર્ટી OEM હાર્ડવેર</div>
+            <div class="flow-desc">વર્કિંગ કેપિટલ લાઇન અને બેંક ગેરંટી દ્વારા OEM પાસેથી કેમેરા, સર્વર અને સ્કેનર ખરીદાય છે.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">તબક્કો 3 &bull; ઇન્સ્ટોલેશન</div>
+            <div class="flow-title">ઇન્ટિગ્રેશન અને UAT</div>
+            <div class="flow-desc">સાઇટ પર કેબલિંગ, સોફ્ટવેર લિંકિંગ, કમાન્ડ સેન્ટર સેટઅપ અને UAT (ટેસ્ટિંગ) મંજૂરી.</div>
+          </div>
+          <div class="flow-step warn">
+            <div class="flow-num">તબક્કો 4 &bull; વસૂલાત અને AMC</div>
+            <div class="flow-title">લાંબી પેમેન્ટ સાયકલ</div>
+            <div class="flow-desc">સરકારી ચુકવણીમાં 150&ndash;165 દિવસ લાગે છે; વોરંટી બાદ બહુ-વર્ષીય AMC શરૂ થાય છે.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="v-panel" id="panel-moat">
+        <p style="margin-bottom:8px;"><strong>સ્પર્ધાત્મક મોટ (Moat) અને ઓર્ડર બુકનું વલણ:</strong></p>
+        <div class="two-col">
+          <div class="meter-card">
+            <div class="meter-head">
+              <span class="meter-title">ઓર્ડર બુકની સ્થિતિ</span>
+              <span class="meter-stat">માર્ચ 2024 થી ~45% ઘટાડો</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width: 55%;"></div></div>
+            <div class="meter-meta">
+              <strong>માર્ચ 2024:</strong> &#8377;255 Cr &rarr; <strong>જૂન 2026:</strong> &#8377;154 Cr &rarr; <strong>સપ્ટે 2026:</strong> ~&#8377;140 Cr. ઘટતો બેકલોગ L1 ટેન્ડર સ્પર્ધા અને નબળી પ્રાઇસિંગ પાવર દર્શાવે છે.
+            </div>
+          </div>
+          <div class="meter-card">
+            <div class="meter-head">
+              <span class="meter-title">મોટ (Moat) રેટિંગ</span>
+              <span class="meter-stat" style="color: var(--warning);">મર્યાદિત / એક્ઝિક્યુશન આધારિત</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill accent" style="width: 38%;"></div></div>
+            <div class="meter-meta">
+              25+ વર્ષનો અનુભવ (રેલ્વે, IndianOil, NTPC) ટેન્ડર પાસ કરવામાં મદદ કરે છે, પરંતુ પોતાનું હાર્ડવેર IP નથી, નેટવર્ક ઇફેક્ટ નથી અને SaaS નગણ્ય (0.04%) છે.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Revenue Concentration & Offer Exit Details -->
+    <section class="card">
+      <h2>2. ગ્રાહક નિર્ભરતા અને OFS એક્ઝિટ વિગતો <span class="tag">ગ્રાહક અને ગવર્નન્સ જોખમ</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>પરિમાણ / વેચનાર શેરધારક</th>
+              <th class="num">માપદંડ / ઓફર કરેલા શેર</th>
+              <th class="num">હિસ્સો / પડતર (&#8377;)</th>
+              <th>વિશ્લેષણાત્મક સંદર્ભ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ટોપ 10 ગ્રાહકો</strong></td>
+              <td class="num">80.97% (FY25)</td>
+              <td class="num">ઊંચું જોખમ</td>
+              <td>ટેન્ડર/માઇલસ્ટોન આધારિત; ક્રેડિટ શરતો પર મર્યાદિત પકડ</td>
+            </tr>
+            <tr>
+              <td><strong>સરકારી / PSU કોન્ટ્રાક્ટ્સ</strong></td>
+              <td class="num">66.03% (FY25)</td>
+              <td class="num">B2G નિર્ભરતા</td>
+              <td>બજેટ સાયકલ, ચૂંટણી અને વિલંબિત મંજૂરીઓની અસર</td>
+            </tr>
+            <tr>
+              <td><strong>RKG એન્ટરપ્રાઇઝિસ પ્રા. લિ.</strong> (પ્રમોટર)</td>
+              <td class="num">79,82,800 શેર</td>
+              <td class="num">49.3% | &#8377;2.49</td>
+              <td>મોટું સેકન્ડરી એક્ઝિટ (&#8377;265 ભાવે પડતરના ~106x)</td>
+            </tr>
+            <tr>
+              <td><strong>અમિતા ગુપ્તા</strong> (પ્રમોટર)</td>
+              <td class="num">55,00,000 શેર</td>
+              <td class="num">34.0% | &#8377;1.03</td>
+              <td>સંપૂર્ણ સેકન્ડરી લિક્વિડિટી (&#8377;265 ભાવે પડતરના ~257x)</td>
+            </tr>
+            <tr>
+              <td><strong>અરુણ ગુપ્તા HUF</strong> (પ્રમોટર ગ્રુપ)</td>
+              <td class="num">26,58,700 શેર</td>
+              <td class="num">16.4% | &#8377;0.97</td>
+              <td>કુલ OFS નો 99.7% હિસ્સો પ્રમોટર/ગ્રુપનો</td>
+            </tr>
+            <tr>
+              <td><strong>રાહુલ જૈન</strong> (અન્ય શેરધારક)</td>
+              <td class="num">50,000 શેર</td>
+              <td class="num">0.3% | &#8377;54.00</td>
+              <td>બાહ્ય રોકાણકાર બેન્ચમાર્ક (&#8377;265 ભાવે ~4.9x એક્ઝિટ)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        <strong>ટાઇમલાઇન નોંધ:</strong> ટ્રાન્સલાઇનને 26 સપ્ટેમ્બર 2025 ના રોજ BSE/NSE ની ઇન-પ્રિન્સિપલ મંજૂરી મળી હતી, છતાં અંતિમ RHP લગભગ 15 મહિના પછી 17 ડિસેમ્બર 2026 ના રોજ ફાઇલ થયું. લિસ્ટિંગ બાદ ગવર્નન્સ અને એક્ઝિક્યુશન પર નજર રાખવી જરૂરી છે.
+      </p>
+    </section>
+
+    <!-- 3. Financial Performance & Cash Flow -->
+    <section class="card">
+      <h2>3. નાણાકીય કામગીરી અને કેશ ફ્લો <span class="tag">આંકડા કેટલા મજબૂત છે?</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>વિગત (&#8377; કરોડ, EPS અને D/E સિવાય)</th>
+              <th class="num">FY24</th>
+              <th class="num">FY25</th>
+              <th class="num">FY26</th>
+              <th class="num">Q1 FY27 (3M)*</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>કામગીરીમાંથી આવક</td>
+              <td class="num">225.89</td>
+              <td class="num">371.08</td>
+              <td class="num">488.46</td>
+              <td class="num" style="color: var(--danger); font-weight:700;">46.93</td>
+            </tr>
+            <tr>
+              <td>કુલ આવક</td>
+              <td class="num">226.34</td>
+              <td class="num">371.91</td>
+              <td class="num">489.80</td>
+              <td class="num">47.30</td>
+            </tr>
+            <tr>
+              <td>EBITDA</td>
+              <td class="num">52.27</td>
+              <td class="num">79.37</td>
+              <td class="num">109.23</td>
+              <td class="num">2.34</td>
+            </tr>
+            <tr>
+              <td>EBITDA માર્જિન (%)</td>
+              <td class="num">23.14%</td>
+              <td class="num">21.39%</td>
+              <td class="num">22.36%</td>
+              <td class="num" style="color: var(--danger); font-weight:700;">4.98%</td>
+            </tr>
+            <tr>
+              <td>ચોખ્ખો નફો (PAT)</td>
+              <td class="num">35.47</td>
+              <td class="num">48.33</td>
+              <td class="num">70.28</td>
+              <td class="num" style="color: var(--danger); font-weight:700;">(2.27)</td>
+            </tr>
+            <tr>
+              <td>PAT માર્જિન (%)</td>
+              <td class="num">15.67%</td>
+              <td class="num">13.00%</td>
+              <td class="num">14.35%</td>
+              <td class="num">(4.80%)</td>
+            </tr>
+            <tr>
+              <td>RoE / RoNW (%)</td>
+              <td class="num">62.36%</td>
+              <td class="num">36.86%</td>
+              <td class="num">32.87%</td>
+              <td class="num">(0.92%)</td>
+            </tr>
+            <tr>
+              <td>RoCE (%)</td>
+              <td class="num">76.62%</td>
+              <td class="num">53.37%</td>
+              <td class="num">46.99%</td>
+              <td class="num">0.48%</td>
+            </tr>
+            <tr>
+              <td>ડેટ / ઇક્વિટી રેશિયો (D/E)</td>
+              <td class="num">0.49x</td>
+              <td class="num">0.48x</td>
+              <td class="num">0.44x</td>
+              <td class="num">0.46x</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>ડાઇલ્યુટેડ EPS (&#8377;)</td>
+              <td class="num">4.51</td>
+              <td class="num">5.44</td>
+              <td class="num">7.84</td>
+              <td class="num">(0.25)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout-flag">
+        <strong>કમાણીની ગુણવત્તા અંગે ચેતવણી:</strong> FY24&ndash;FY26 દરમિયાન મજબૂત વૃદ્ધિ છતાં, FY25 માં ઓપરેટિંગ કેશ ફ્લો (OCF) <strong>-&#8377;81.07 Cr નેગેટિવ</strong> રહ્યો હતો, જેનું મુખ્ય કારણ &#8377;189.59 Cr ના ટ્રેડ રિસીવેબલ્સ (~165 વર્કિંગ કેપિટલ દિવસ) છે. ઉપરાંત Q1 FY27 માં આવક ઘટીને &#8377;46.93 Cr અને <strong>&#8377;2.27 Cr ની ચોખ્ખી ખોટ</strong> (IT ઇન્ફ્રા ~&#8377;31.4 Cr/ક્વાર્ટરથી ઘટીને &#8377;3.73 Cr થતાં) સૂચવે છે કે કેશ કન્વર્ઝન અને H2 FY27 એક્ઝિક્યુશન અત્યંત મહત્વના છે.
+      </div>
+    </section>
+
+    <!-- 4. Valuation: Expensive or Reasonable? -->
+    <section class="card">
+      <h2>4. વેલ્યુએશન: મોંઘું કે વ્યાજબી? <span class="tag">&#8377;265 ભાવે FY26 આધારે</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>કંપની</th>
+              <th class="num">ડાઇલ્યુટેડ EPS (&#8377;)</th>
+              <th class="num">RoNW (%)</th>
+              <th class="num">P/E મલ્ટિપલ</th>
+              <th>મૂલ્યાંકન</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>ટ્રાન્સલાઇન ટેક્નોલોજીસ (&#8377;252&ndash;&#8377;265)</td>
+              <td class="num">7.84</td>
+              <td class="num">32.87%</td>
+              <td class="num">32.1x &ndash; 33.8x</td>
+              <td><span class="badge badge-watch">પસંદગીયુક્ત / આક્રમક બિડ નહીં</span></td>
+            </tr>
+            <tr>
+              <td>એલાઇડ ડિજિટલ સર્વિસિસ લિ.</td>
+              <td class="num">6.25</td>
+              <td class="num">5.29%</td>
+              <td class="num">16.41x</td>
+              <td><span class="badge badge-ok">સસ્તી પીઅર કંપની</span></td>
+            </tr>
+            <tr>
+              <td>ઓરિએન્ટ ટેક્નોલોજીસ લિ.</td>
+              <td class="num">1.00</td>
+              <td class="num">1.36%</td>
+              <td class="num">196.52x</td>
+              <td><span class="badge badge-watch">અસામાન્ય બેઝ</span></td>
+            </tr>
+            <tr>
+              <td>નેલ્કો લિ.</td>
+              <td class="num">1.45</td>
+              <td class="num">3.00%</td>
+              <td class="num">494.83x</td>
+              <td><span class="badge badge-watch">અસામાન્ય બેઝ</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        *ટ્રાન્સલાઇનના આંકડા સ્ટેન્ડઅલોન છે; પીઅર કંપનીઓના આંકડા RHP મુજબ કોન્સોલિડેટેડ છે (11 ડિસે, 2026 સુધી). <strong>એલાઇડ ડિજિટલ સર્વિસિસ</strong> (16.4x P/E) ની સરખામણીમાં ટ્રાન્સલાઇન લગભગ <strong>2 ગણું વેલ્યુએશન</strong> માંગી રહી છે — ઊંચા RoNW (32.87% વિરુદ્ધ 5.29%) નો ટેકો છે, પરંતુ નેગેટિવ FY25 OCF અને Q1 FY27 ની ખોટ ચિંતાનો વિષય છે.
+      </p>
+    </section>
+
+    <!-- 5. Investment Positives & Risks -->
+    <section class="card">
+      <h2>5. સકારાત્મક પાસાં અને મુખ્ય જોખમો <span class="tag">રિસ્ક-રિવોર્ડ</span></h2>
+      <div class="two-col">
+        <div class="sub-card good">
+          <h3>સકારાત્મક પાસાં</h3>
+          <ul>
+            <li>FY24&ndash;FY26 માં મજબૂત વૃદ્ધિ (~47.1% આવક CAGR; ~40.8% PAT CAGR) અને 21%&ndash;23% EBITDA માર્જિન.</li>
+            <li>ઊંચા વાર્ષિક રિટર્ન રેશિયો (FY26 માં 32.87% RoNW, 46.99% RoCE) અને નિયંત્રિત D/E (0.44x&ndash;0.46x).</li>
+            <li>25+ વર્ષની સરકારી પેનલિંગ અને સ્થિર AMC સર્વિસ સેગમેન્ટ (FY26 આવકનો ~22.6%).</li>
+            <li>Reg 6(1) ઇન્સ્ટિટ્યૂશનલ બુક અને મોતીલાલ ઓસવાલ એકમાત્ર BRLM.</li>
+          </ul>
+        </div>
+        <div class="sub-card bad">
+          <h3>મુખ્ય જોખમો</h3>
+          <ul>
+            <li><strong>100% ઓફર ફોર સેલ (&#8377;429.07 Cr):</strong> કંપનીના વિકાસ કે વર્કિંગ કેપિટલ માટે કોઈ નવી મૂડી નથી.</li>
+            <li><strong>FY25 માં નેગેટિવ OCF (-&#8377;81.07 Cr)</strong> અને સરકારી લેણાંમાં ફસાયેલી ~165 દિવસની વર્કિંગ કેપિટલ સાયકલ.</li>
+            <li><strong>ઊંચી નિર્ભરતા:</strong> FY25 આવકમાં ટોપ 10 ગ્રાહકો 80.97% અને સરકારી કોન્ટ્રાક્ટ્સ 66.03%.</li>
+            <li><strong>Q1 FY27 ની ખોટ (-&#8377;2.27 Cr)</strong> અને ઘટતી ઓર્ડર બુક (માર્ચ '24 ના &#8377;255 Cr સામે સપ્ટે '26 માં ~&#8377;140 Cr).</li>
+            <li>મજબૂત મોટ (Moat) નો અભાવ (L1 બિડિંગ, થર્ડ-પાર્ટી હાર્ડવેર, અને નગણ્ય 0.04% SaaS આવક).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. My Final Verdict -->
+    <section class="verdict-banner">
+      <h2>6. મારો અંતિમ નિર્ણય</h2>
+      <p>
+        <strong>અંગત નિર્ણય: એકથી વધુ ખાતાઓમાંથી અરજી નહીં (પસંદગીયુક્ત / આક્રમક રીતે અરજી ન કરવી).</strong>
+        ટ્રાન્સલાઇન ટેક્નોલોજીસે સરકારી સર્વેલન્સ, બાયોમેટ્રિક્સ અને IT ઇન્ફ્રાસ્ટ્રક્ચરમાં સારું એક્ઝિક્યુશન બતાવ્યું છે (~47% આવક CAGR અને ~22% EBITDA માર્જિન), પરંતુ <strong>આ એવો હાઈ-કન્વિક્શન IPO નથી જેમાં એકથી વધુ ખાતાઓમાંથી મૂડી રોકવામાં આવે</strong>.
+      </p>
+      <p>
+        <strong>33.8x FY26 EPS (&#8377;265 ભાવે)</strong> પર, વધુ વર્કિંગ કેપિટલ માંગતા B2G બિઝનેસમાં કોઈ નવી મૂડી આવી રહી નથી (~165 દિવસ સાયકલ અને -&#8377;81.07 Cr FY25 OCF). <strong>100% OFS</strong> (99.7% પ્રમોટર/ગ્રુપ એક્ઝિટ), <strong>Q1 FY27 ની ખોટ (-&#8377;2.27 Cr)</strong>, માર્ચ 2024 થી ~45% ઘટેલી ઓર્ડર બુક (~&#8377;140 Cr) અને સામાન્ય ગ્રે માર્કેટ પ્રીમિયમ (~6.8%) જોતાં, પ્રથમ દિવસના લિસ્ટિંગ ગેઇન માટે આક્રમક બિડ કરવા કરતાં <strong>લિસ્ટિંગ પછીના પરિણામોની રાહ જોવી</strong> વધુ સમજદારીભર્યું છે.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">મૂલ્યાંકન પરિમાણ</th>
+              <th>મુખ્ય તારણ અને કારણ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>બિઝનેસ મોડેલ અને મોટ</strong></td>
+              <td>મર્યાદિત એક્ઝિક્યુશન/પેનલિંગ ફાયદો; L1 ટેન્ડર આધારિત B2G ઇન્ટિગ્રેટર, SaaS નગણ્ય (~0.04%)</td>
+            </tr>
+            <tr>
+              <td><strong>નાણાકીય સ્થિતિ અને કેશ ફ્લો</strong></td>
+              <td>મજબૂત FY24&ndash;FY26 P&amp;L, પરંતુ FY25 OCF -&#8377;81.07 Cr, ~165 WC દિવસ અને Q1 FY27 ખોટ (-&#8377;2.27 Cr)</td>
+            </tr>
+            <tr>
+              <td><strong>ઓર્ડર બુક અને નિર્ભરતા</strong></td>
+              <td>ઓર્ડર બુક ~45% ઘટીને ~&#8377;140 Cr (સપ્ટે '26); ટોપ 10 ગ્રાહકો 80.97% અને સરકારી 66.03% (FY25)</td>
+            </tr>
+            <tr>
+              <td><strong>ઓફર સ્ટ્રક્ચર અને વેલ્યુએશન</strong></td>
+              <td>100% OFS (&#8377;429.07 Cr); 33.8x FY26 EPS (એલાઇડ ડિજિટલથી ~2x), સામાન્ય ~6.8% GMP</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>એકંદર IPO નિર્ણય</strong></td>
+              <td>એકથી વધુ ખાતાઓમાંથી અરજી નહીં; લિસ્ટિંગ પછીની સ્પષ્ટતાની રાહ &nbsp;<span class="badge badge-watch">પસંદગીયુક્ત / આક્રમક બિડ નહીં</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="change-box">
+        <h3>મારો અભિપ્રાય કઈ પરિસ્થિતિમાં બદલાઈ શકે?</h3>
+        <ul>
+          <li>Q2/Q3 FY27 માં આવકમાં સ્પષ્ટ રિકવરી (ખાસ કરીને IT ઇન્ફ્રાસ્ટ્રક્ચરમાં) અને Q1 ની ખોટમાંથી બહાર આવવું.</li>
+          <li>રિસીવેબલ્સની ઝડપી વસૂલાતથી ઓપરેટિંગ કેશ ફ્લો (OCF) સતત પોઝિટિવ થવો.</li>
+          <li>માર્જિન ઘટાડ્યા વગર ઓર્ડર બુક ફરીથી &#8377;250&ndash;&#8377;300 Cr ઉપર પહોંચવી.</li>
+          <li>પોતાની SaaS પ્રોડક્ટ્સ (<em>StorePulse, CamStore, IDI</em>) નું વેપારી ધોરણે 0.04% થી ઘણું મોટું વિસ્તરણ.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Disclaimer & Interest Disclosures -->
+    <div class="disclaimer">
+      <p>
+        <strong>અસ્વીકરણ (Disclaimer):</strong> આ અહેવાલ મારું અંગત સંશોધન અને વિશ્લેષણ છે, જે માત્ર માહિતી અને શૈક્ષણિક હેતુઓ માટે તૈયાર કરવામાં આવ્યો છે. હું મર્ચન્ટ બેન્કિંગ ઉદ્યોગમાં કાર્યરત છું; તેમ છતાં, અહીં વ્યક્ત કરાયેલા વિચારો સંપૂર્ણપણે મારા પોતાના છે અને મારા એમ્પ્લોયરના વિચારોનું પ્રતિનિધિત્વ કરતા નથી. હું SEBI-રજિસ્ટર્ડ ઇન્વેસ્ટમેન્ટ એડવાઇઝર અથવા રિસર્ચ એનાલિસ્ટ નથી. આ વિશ્લેષણ DRHP/RHP ફાઇલિંગ સહિત જાહેરમાં ઉપલબ્ધ માહિતી પર આધારિત છે અને તેને નાણાકીય, રોકાણ અથવા કાનૂની સલાહ તરીકે ન ગણવું જોઈએ. કોઈપણ રોકાણ નિર્ણય લેતા પહેલા કૃપા કરીને SEBI-રજિસ્ટર્ડ નિષ્ણાતની સલાહ લો.
+      </p>
+      <p>
+        <strong>હિત સંબંધિત જાહેરાત (SEBI Merchant Bankers Regulations):</strong> આ નોંધની તારીખ સુધી મારી અથવા મારા આશ્રિત પરિવારના સભ્યોની ટ્રાન્સલાઇન ટેક્નોલોજીસ લિમિટેડમાં કોઈ લાંબી કે ટૂંકી પોઝિશન કે નાણાકીય હિત નથી. મારી શ્રેષ્ઠ જાણકારી મુજબ, મારા એમ્પ્લોયર પાસે આ IPO માં કોઈ મેન્ડેટ કે સીધું હિત નથી.
+      </p>
+    </div>
+
+    <footer>
+      તૈયાર કરનાર: <strong>દ્રવ્ય જેઠવા</strong> &bull; <strong>The IPO Analyst</strong><br />
+      સ્ત્રોત: ટ્રાન્સલાઇન ટેક્નોલોજીસ લિમિટેડ RHP (17 ડિસે, 2026) અને જાહેર બજાર માહિતી
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const label = document.getElementById("themeLabel");
+      const saved = localStorage.getItem("research-theme") || "light";
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        label.textContent = theme === "dark" ? "ડાર્ક" : "લાઇટ";
+        localStorage.setItem("research-theme", theme);
+      }
+      applyTheme(saved);
+      toggleBtn.addEventListener("click", function () {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      const tabs = document.querySelectorAll(".v-tab");
+      const panels = document.querySelectorAll(".v-panel");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const target = tab.getAttribute("data-tab");
+          tabs.forEach(t => t.classList.remove("active"));
+          panels.forEach(p => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById("panel-" + target).classList.add("active");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
