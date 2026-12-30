@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajmera Fashion Limited — Interactive Equity Research &amp; Business Architecture Report</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js via CDN for Audited Financials Visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono for tabular financial precision -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#07111f',
+              900: '#0b192c',
+              800: '#132742',
+              700: '#1e3a5f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f4f6f9;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Animated Cash-Flow SVG paths */
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -28;
+      }
+    }
+
+    .flow-line {
+      stroke-dasharray: 6 8;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .flow-active .flow-line {
+      opacity: 1;
+      animation: flowDash 1.1s linear infinite;
+    }
+
+    /* Node hover/active states */
+    .org-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .org-node:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Smooth range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0b192c;
+      border: 3px solid #10b981;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 25, 44, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Print optimization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-900">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur border-b border-slate-800 text-white no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center font-bold text-navy-950 text-xs tracking-tight shrink-0">
+          AFL
+        </div>
+        <div class="truncate">
+          <span class="font-semibold text-sm tracking-tight">Ajmera Fashion Ltd.</span>
+          <span class="hidden sm:inline text-xs text-slate-400 ml-2 font-mono">Surat • Creator-Led B2B2C</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300">
+        <a href="#thesis" class="hover:text-emerald-400 transition">Thesis</a>
+        <a href="#architecture" class="hover:text-emerald-400 transition">Business Model</a>
+        <a href="#medialoop" class="hover:text-emerald-400 transition">Media Loop</a>
+        <a href="#salepod" class="hover:text-emerald-400 transition">Sale Pod</a>
+        <a href="#industry" class="hover:text-emerald-400 transition">Industry</a>
+        <a href="#financials" class="hover:text-emerald-400 transition">Financials</a>
+        <a href="#peers" class="hover:text-emerald-400 transition">Peers &amp; Sandbox</a>
+        <a href="#risks" class="hover:text-emerald-400 transition">Risks</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+          FY26 AUDITED
+        </span>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-100 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- 1. HERO / EXECUTIVE DASHBOARD -->
+    <section id="thesis" class="bg-navy-900 text-white rounded-3xl shadow-xl overflow-hidden border border-slate-800">
+      <div class="p-6 sm:p-8 lg:p-10">
+        <!-- Top Badges -->
+        <div class="flex flex-wrap items-center gap-2 mb-5">
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-slate-800 text-slate-200 border border-slate-700">
+            Equity Research &amp; Business Architecture | India Ethnic Wear &amp; Retail
+          </span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30">
+            HQ: Surana 101, Sahara Darwaja, Surat
+          </span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            FY25 &amp; FY26 Audited | December 2026
+          </span>
+        </div>
+
+        <!-- Title + Positioning Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 space-y-4">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Ajmera Fashion Limited
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+              <strong class="text-white">Investment Architecture Thesis:</strong> Backed by a <strong class="text-white">32+ year textile legacy</strong> and <span class="text-emerald-400 font-semibold">~10 lakh pieces/month</span> production capacity, Ajmera Fashion has evolved from a Surat wholesale manufacturer into a <strong>creator-led B2B2C ethnic-wear platform</strong> powered by CEO <strong>Ajay Ajmera</strong> (<em>“The Textile Man of India”</em>). His organic social media engine feeds <strong class="text-white">1,00,000+ retailers, traders, and wholesalers</strong>, exports across <strong class="text-white">30+ countries</strong>, and <strong class="text-white">~220–250 operational FOFO franchise stores</strong> (<em>Ajmera Trends</em> &amp; <em>Little Wings</em>) with <span class="font-mono text-emerald-400 font-semibold">550+ tokens issued</span>—targeting <strong>400+ stores by March 2027</strong>.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 bg-gradient-to-br from-emerald-500/20 to-emerald-900/20 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-widest text-emerald-300">Platform Identity</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-mono">ASSET-LIGHT FOFO</span>
+            </div>
+            <div class="mt-3">
+              <div class="text-2xl font-black tracking-tight text-white">Creator-Led B2B2C</div>
+              <div class="text-xs text-emerald-300 font-medium mt-1">Zero-CAC Distribution • Dual-Engine Model</div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-emerald-500/25 grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <div class="text-slate-400">FY26 Growth</div>
+                <div class="font-mono font-semibold text-white">+30.05% Rev</div>
+              </div>
+              <div>
+                <div class="text-slate-400">Store Target</div>
+                <div class="font-mono font-semibold text-emerald-300">400+ (Mar '27)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Card KPI Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mt-8 pt-6 border-t border-slate-800">
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">FY26 Audited Rev</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">₹191.14 <span class="text-sm font-normal text-slate-400">Cr</span></div>
+            <div class="mt-1 text-xs font-mono font-semibold text-emerald-400">+30.05% YoY</div>
+          </div>
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">EBITDA Margin</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">8.21%</div>
+            <div class="mt-1 text-xs font-mono text-slate-300">₹1,568.33 L (+19.3%)</div>
+          </div>
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">FY26 Audited PAT</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">₹9.21 <span class="text-sm font-normal text-slate-400">Cr</span></div>
+            <div class="mt-1 text-xs font-mono font-semibold text-emerald-400">+30.14% YoY (4.82%)</div>
+          </div>
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">B2B Network</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">1,00,000+</div>
+            <div class="mt-1 text-xs font-mono text-sky-300">30+ export countries</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Live FOFO Stores</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">~220–250</div>
+            <div class="mt-1 text-xs font-mono font-semibold text-emerald-400">400+ target (Mar '27)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECTION 01 — TWO-LAYER BUSINESS MODEL SWITCHER -->
+    <section id="architecture" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 01</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Two-Layer Business Model: Dual-Engine Synergy</h2>
+          <p class="text-sm text-slate-600 mt-1">Toggle between the high-volume Surat wholesale engine and the asset-light FOFO franchise &amp; retail multiplier.</p>
+        </div>
+
+        <!-- Layer Switcher Buttons -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 self-start md:self-auto">
+          <button id="btn-layer-a" onclick="switchLayer('A')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm">
+            Layer A: Wholesale &amp; Mfg
+          </button>
+          <button id="btn-layer-b" onclick="switchLayer('B')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+            Layer B: Franchise &amp; Retail
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual-Engine Synergy Bar -->
+      <div class="mb-6">
+        <div class="flex flex-wrap justify-between text-xs font-semibold text-slate-600 mb-1.5 gap-2">
+          <span>Dual-Engine Operating Architecture</span>
+          <span class="font-mono text-navy-900">Layer A absorbs fixed costs • Layer B locks in 5-yr captive demand</span>
+        </div>
+        <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden flex">
+          <div class="bg-navy-800 h-full transition-all duration-500" style="width: 65%;"></div>
+          <div class="bg-emerald-500 h-full transition-all duration-500" style="width: 35%;"></div>
+        </div>
+        <div class="flex justify-between text-[11px] font-medium text-slate-500 mt-1">
+          <span>Wholesale, Export &amp; Manufacturing Base (~10L pcs/mo)</span>
+          <span class="text-emerald-700 font-semibold">FOFO Retail &amp; Micro-Reseller Growth Layer</span>
+        </div>
+      </div>
+
+      <!-- Layer A Panel -->
+      <div id="panel-layer-a" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-navy-900/5 text-navy-900 text-xs font-mono font-semibold">
+            Core Pipe | ~10 Lakh Pieces / Month
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Layer A — Wholesale &amp; Manufacturing Engine</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Centered at Surat's textile hub, Layer A manufactures and distributes high-velocity ethnic wear directly to <strong>1,00,000+ retailers, traders, and wholesalers</strong> across India and <strong>30+ export countries</strong>. This volume covers factory fixed costs and powers factory-direct pricing for the retail network.
+          </p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Monthly Capacity</div>
+            <div class="text-2xl font-mono font-bold text-navy-900 mt-1">~10 L</div>
+            <div class="text-[11px] text-emerald-600 font-medium mt-0.5">Pieces / month</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">B2B Buyer Base</div>
+            <div class="text-2xl font-mono font-bold text-navy-900 mt-1">1,00,000+</div>
+            <div class="text-[11px] text-slate-500 font-medium mt-0.5">Retailers &amp; traders</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Global Footprint</div>
+            <div class="text-2xl font-mono font-bold text-navy-900 mt-1">30+</div>
+            <div class="text-[11px] text-emerald-600 font-medium mt-0.5">Export countries</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 col-span-2 sm:col-span-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-navy-800 mb-2">Full-Family SKU Portfolio Under One Roof</div>
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-700">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">Sarees</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">Bridal Lehengas</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">Salwar Suits</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">Kurtis</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">Menswear</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">Kids Wear (Little Wings)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer B Panel -->
+      <div id="panel-layer-b" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-mono font-semibold">
+            Growth Engine | Asset-Light FOFO Model
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Layer B — Branded Franchise &amp; Retail Engine</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Operates <strong>Ajmera Trends</strong> (family ethnic wear) and <strong>Little Wings</strong> (kids wear) on a <strong>Franchise-Owned, Franchise-Operated (FOFO)</strong> model—plus <strong>10,000+ home-based “she-economy” micro-resellers</strong>. Franchisees fund store leases, interiors, and staff while Ajmera captures upfront fees and recurring wholesale supply.
+          </p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">Store Terms</div>
+            <ul class="mt-2 space-y-1.5 text-xs font-medium text-slate-800">
+              <li>• <strong>5-year</strong> franchise pact</li>
+              <li>• <strong>45-day</strong> rapid launch</li>
+              <li>• ~₹3L fee (Model B)</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-800">Investment Models</div>
+            <ul class="mt-2 space-y-1.5 text-xs font-mono font-semibold text-slate-800">
+              <li>• Model A: ₹26L*</li>
+              <li>• Model B: ₹57L*</li>
+              <li>• Model C: ₹82L*</li>
+            </ul>
+            <div class="text-[10px] text-slate-500 mt-1">*Excl. GST</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-700">She-Economy</div>
+            <div class="text-2xl font-mono font-bold text-navy-900 mt-1">10,000+</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Home-based women micro-resellers</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION 02 — THE "AJAY AJMERA MEDIA LOOP" (INTERACTIVE SVG) -->
+    <section id="medialoop" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 02</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">The “Ajay Ajmera Media Loop” (Cash-Flow Engine)</h2>
+          <p class="text-sm text-slate-600 mt-1">Click any node to inspect how organic creator trust converts into zero-CAC B2B revenue and franchise float.</p>
+        </div>
+
+        <button id="toggle-flow-btn" onclick="toggleCashFlow()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2 self-start sm:self-auto shrink-0">
+          <span id="flow-dot" class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+          <span id="flow-label">Animate Flow: ON</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- SVG Node Diagram -->
+        <div id="flow-container" class="lg:col-span-8 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 overflow-x-auto flow-active">
+          <svg viewBox="0 0 760 440" class="w-full min-w-[620px] h-auto select-none">
+            <defs>
+              <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
+              </marker>
+              <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b" />
+              </marker>
+              <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+              </marker>
+            </defs>
+
+            <!-- Connectors (Static Base) -->
+            <path d="M 380 86 L 380 124" stroke="#cbd5e1" stroke-width="2.5" marker-end="url(#arrowSlate)" />
+            <path d="M 270 204 L 185 248" stroke="#cbd5e1" stroke-width="2.5" />
+            <path d="M 490 204 L 575 248" stroke="#cbd5e1" stroke-width="2.5" />
+            <path d="M 185 328 L 285 358" stroke="#cbd5e1" stroke-width="2.5" />
+            <path d="M 575 328 L 475 358" stroke="#cbd5e1" stroke-width="2.5" />
+            <!-- Loopback line -->
+            <path d="M 155 390 L 42 390 L 42 50 L 160 50" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4" />
+
+            <!-- Animated Cash-Flow Lines -->
+            <path class="flow-line" d="M 380 86 L 380 124" fill="none" stroke="#10b981" stroke-width="3.5" marker-end="url(#arrowEmerald)" />
+            <path class="flow-line" d="M 270 204 L 185 248" fill="none" stroke="#10b981" stroke-width="3.5" marker-end="url(#arrowEmerald)" />
+            <path class="flow-line" d="M 490 204 L 575 248" fill="none" stroke="#f59e0b" stroke-width="3.5" marker-end="url(#arrowAmber)" />
+            <path class="flow-line" d="M 185 328 L 285 358" fill="none" stroke="#10b981" stroke-width="3.5" marker-end="url(#arrowEmerald)" />
+            <path class="flow-line" d="M 575 328 L 475 358" fill="none" stroke="#f59e0b" stroke-width="3.5" marker-end="url(#arrowAmber)" />
+            <path class="flow-line" d="M 155 390 L 42 390 L 42 50 L 160 50" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowEmerald)" />
+
+            <!-- Node 1: YouTube & Social Media -->
+            <g class="org-node" onclick="selectNode('media')">
+              <rect x="165" y="16" width="430" height="70" rx="14" fill="#0b192c" stroke="#10b981" stroke-width="2" />
+              <text x="380" y="42" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">1. YouTube &amp; Social Media (Ajay Ajmera)</text>
+              <text x="380" y="61" text-anchor="middle" fill="#cbd5e1" font-size="11">“How to start a saree business” • Millions of organic views</text>
+              <text x="380" y="76" text-anchor="middle" fill="#6ee7b7" font-size="10" font-family="JetBrains Mono, monospace">NEAR-ZERO CUSTOMER ACQUISITION COST (CAC)</text>
+            </g>
+
+            <!-- Node 2: Inbound WhatsApp / Surat Showroom -->
+            <g class="org-node" onclick="selectNode('showroom')">
+              <rect x="180" y="126" width="400" height="78" rx="14" fill="#1e3a5f" />
+              <text x="380" y="153" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">2. Inbound WhatsApp / Surat Showroom</text>
+              <text x="380" y="172" text-anchor="middle" fill="#cbd5e1" font-size="11">High-intent buyers visit Surana 101, Surat or order online</text>
+              <text x="380" y="190" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="JetBrains Mono, monospace">CONVERSION HUB • TRUST ALREADY BUILT</text>
+            </g>
+
+            <!-- Flow Labels -->
+            <text x="155" y="226" fill="#047857" font-size="10" font-weight="700">Small Orders</text>
+            <text x="530" y="226" fill="#b45309" font-size="10" font-weight="700">Store Tokens</text>
+
+            <!-- Node 3: Micro-Resellers & Small Buyers -->
+            <g class="org-node" onclick="selectNode('resellers')">
+              <rect x="65" y="250" width="270" height="78" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+              <text x="200" y="276" text-anchor="middle" fill="#064e3b" font-size="13" font-weight="800">3. Micro-Resellers &amp; Small Buyers</text>
+              <text x="200" y="295" text-anchor="middle" fill="#065f46" font-size="11">10,000+ women / home-based resellers</text>
+              <text x="200" y="313" text-anchor="middle" fill="#047857" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">UPFRONT WHOLESALE LOTS</text>
+            </g>
+
+            <!-- Node 4: Franchise Investors -->
+            <g class="org-node" onclick="selectNode('franchise')">
+              <rect x="425" y="250" width="270" height="78" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <text x="560" y="276" text-anchor="middle" fill="#78350f" font-size="13" font-weight="800">4. Franchise Investors (550+ Tokens)</text>
+              <text x="560" y="295" text-anchor="middle" fill="#92400e" font-size="11">Upfront non-refundable fees &amp; advances</text>
+              <text x="560" y="313" text-anchor="middle" fill="#b45309" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">SELF-FUNDED EXPANSION FLOAT</text>
+            </g>
+
+            <!-- Node 5: Surat Manufacturing Hub -->
+            <g class="org-node" onclick="selectNode('hub')">
+              <rect x="155" y="358" width="450" height="68" rx="14" fill="#ffffff" stroke="#0b192c" stroke-width="2" />
+              <text x="380" y="384" text-anchor="middle" fill="#0b192c" font-size="14" font-weight="800">5. Surat Manufacturing Hub (~10L pcs/mo)</text>
+              <text x="380" y="403" text-anchor="middle" fill="#475569" font-size="11">Recurring 5-year wholesale restocking annuity to 220–250 live stores</text>
+              <text x="380" y="418" text-anchor="middle" fill="#059669" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">SCALE • FAST INVENTORY TURNS</text>
+            </g>
+
+            <!-- Loopback Label -->
+            <text x="54" y="220" fill="#059669" font-size="10" font-weight="700" transform="rotate(-90 54 220)" text-anchor="middle">Success Stories Fuel More Organic Content</text>
+          </svg>
+        </div>
+
+        <!-- Detail Drawer Card -->
+        <div class="lg:col-span-4 bg-navy-950 text-white rounded-2xl p-6 border border-slate-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <span id="node-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              CLICKED NODE
+            </span>
+            <span class="text-[11px] text-slate-400">Tap any node</span>
+          </div>
+          <h3 id="node-title" class="text-xl font-bold leading-snug">YouTube &amp; Social Media (Ajay Ajmera)</h3>
+          <p id="node-desc" class="text-sm text-slate-300 leading-relaxed">
+            Millions of organic views across YouTube, Instagram, and social channels teaching Tier-2/Tier-3 aspirants and housewives how to launch a saree or ethnic-wear business—driving a relentless inbound lead funnel at near-zero CAC.
+          </p>
+          <div id="node-meta" class="pt-4 border-t border-slate-800 grid grid-cols-1 gap-2.5 text-xs">
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Primary Advantage</span>
+              <span class="font-mono text-emerald-300 text-right">Zero-CAC Lead Gen</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Audience Focus</span>
+              <span class="text-slate-200 text-right">Tier-2/3 &amp; She-Economy</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Key Watchpoint</span>
+              <span class="text-amber-300 text-right">Founder Key-Man Risk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION 03 — MERCHANT BANKER'S "SALE POD" -->
+    <section id="salepod" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 03</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Merchant Banker’s “Sale Pod” — Investor Pitch Playbook</h2>
+        <p class="text-sm text-slate-600 mt-1">Six institutional positioning pillars to frame Ajmera Fashion beyond a standard Surat wholesale mill.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition space-y-2">
+          <div class="w-8 h-8 rounded-lg bg-navy-900 text-emerald-400 flex items-center justify-center font-mono font-bold text-xs">01</div>
+          <h3 class="text-base font-bold text-slate-900">Creator-Led B2B2C Retail Platform</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Most apparel peers burn ad budgets and dealer commissions to acquire partners. Ajay Ajmera’s media engine delivers an organic, <strong>zero-CAC inbound pipeline</strong> of 1,00,000+ buyers.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition space-y-2">
+          <div class="w-8 h-8 rounded-lg bg-navy-900 text-emerald-400 flex items-center justify-center font-mono font-bold text-xs">02</div>
+          <h3 class="text-base font-bold text-slate-900">Asset-Light FOFO &amp; Token Float</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Franchisees fund ₹26L–₹82L store capex, leases, and staff. Upfront fees and advances across <strong>550+ tokens</strong> self-fund expansion without straining debt.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition space-y-2">
+          <div class="w-8 h-8 rounded-lg bg-navy-900 text-emerald-400 flex items-center justify-center font-mono font-bold text-xs">03</div>
+          <h3 class="text-base font-bold text-slate-900">5-Year Captive Demand Flywheel</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Every live <em>Ajmera Trends</em> or <em>Little Wings</em> outlet locks in a <strong>recurring wholesale restocking annuity</strong> over 5 years—turning lumpy B2B trade into repeat B2B2C demand.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition space-y-2">
+          <div class="w-8 h-8 rounded-lg bg-navy-900 text-emerald-400 flex items-center justify-center font-mono font-bold text-xs">04</div>
+          <h3 class="text-base font-bold text-slate-900">Full-Family Share of Wallet</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Unlike kurti-only players, Ajmera spans <strong>bride, mother, kids, and men</strong> under one roof—capturing the entire Tier-2/3 wedding &amp; festive basket while smoothing seasonality.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition space-y-2">
+          <div class="w-8 h-8 rounded-lg bg-navy-900 text-emerald-400 flex items-center justify-center font-mono font-bold text-xs">05</div>
+          <h3 class="text-base font-bold text-slate-900">Multi-Channel Distribution Moat</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Diversified across domestic wholesale, <strong>30+ export markets</strong> (incl. Nepal <em>Little Wings</em> launch), 220–250 FOFO stores, and <strong>10,000+ micro-resellers</strong>.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 hover:border-emerald-400 transition space-y-2">
+          <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-xs">06</div>
+          <h3 class="text-base font-bold text-emerald-950">Profitable 30%+ Compounding</h3>
+          <p class="text-xs sm:text-sm text-emerald-900/90 leading-relaxed">
+            FY25→FY26 audited revenue grew <strong>+30.05%</strong> and PAT grew <strong>+30.14%</strong> with flat <strong>4.82%</strong> net margin and zero equity burn—finance cost even dipped as a % of sales.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 04 — INDUSTRY OVERVIEW & FUTURE MARKETS -->
+    <section id="industry" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 04</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Industry Overview &amp; Future Markets</h2>
+        <p class="text-sm text-slate-600 mt-1">Structural tailwinds driving organized ethnic-wear demand across Bharat and global diaspora markets.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-navy-900 text-white rounded-2xl p-5 border border-slate-800">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Indian Ethnic Wear Market</div>
+          <div class="text-2xl font-mono font-bold tabular-nums mt-1.5 text-emerald-400">₹1.5 Lakh+ Cr</div>
+          <div class="text-[11px] text-slate-300 mt-1">Resilient wedding &amp; festive core</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-500">Tier-2/3 Organized Growth</div>
+          <div class="text-2xl font-mono font-bold tabular-nums mt-1.5 text-navy-900">~8.1% CAGR</div>
+          <div class="text-[11px] text-emerald-700 font-semibold mt-1">Fastest retail penetration shift</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-500">Export &amp; Diaspora Reach</div>
+          <div class="text-2xl font-mono font-bold tabular-nums mt-1.5 text-navy-900">30+ Countries</div>
+          <div class="text-[11px] text-slate-600 mt-1">Incl. Little Wings Nepal launch</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+          <div class="text-[11px] uppercase tracking-wider text-emerald-800">She-Economy Network</div>
+          <div class="text-2xl font-mono font-bold tabular-nums mt-1.5 text-emerald-700">10,000+ Women</div>
+          <div class="text-[11px] text-emerald-800 font-semibold mt-1">Home-based WhatsApp resellers</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold text-navy-900 mb-1">1. Unorganized-to-Organized Shift</h3>
+          <p class="text-xs leading-relaxed">Small-town boutiques are moving away from unbranded middlemen toward structured “business-in-a-box” franchises like <em>Ajmera Trends</em>.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold text-navy-900 mb-1">2. “She-Economy” Tailwinds</h3>
+          <p class="text-xs leading-relaxed">Rise of asset-light, home-based women entrepreneurs sourcing directly from Surat factories via video calls and WhatsApp without paying store rent.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold text-navy-900 mb-1">3. Diaspora &amp; Export Expansion</h3>
+          <p class="text-xs leading-relaxed">Growing international appetite for Indian bridal, festive, and kids wear across 30+ countries, diversifying revenue outside domestic cycles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION 05 — AUDITED FINANCIALS (FY25 vs FY26) -->
+    <section id="financials" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 05</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Audited Financials: FY 2024–25 vs. FY 2025–26 (₹ Lakhs)</h2>
+        <p class="text-sm text-slate-600 mt-1">Full precision audited Profit &amp; Loss waterfall with Chart.js comparison and margin analysis.</p>
+      </div>
+
+      <!-- Analyst Note Callout -->
+      <div class="bg-emerald-50 border-l-4 border-emerald-500 rounded-xl p-4 text-sm text-emerald-950">
+        <strong>Analyst Margin Note:</strong> EBITDA margin dipped <strong>74 bps</strong> (from <strong>8.95%</strong> in FY25 to <strong>8.21%</strong> in FY26) as Employee Benefit / Op. Costs grew <strong>+35.99%</strong>—faster than revenue (+30.05%). However, a lower effective tax rate (<strong>26.28% → 21.65%</strong>) offset the dip and kept PAT margin rock-steady at <strong>4.82%</strong> in both years.
+      </div>
+
+      <!-- Chart.js Grouped Bar Chart -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+          <h3 class="text-sm font-bold text-slate-900">FY25 vs. FY26 Audited Profitability Waterfall (₹ Lakhs)</h3>
+          <span class="text-[11px] font-mono text-slate-500">Hover bars for exact audited figures</span>
+        </div>
+        <div class="relative w-full h-64 sm:h-72">
+          <canvas id="financialsChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Full Precision Tabular P&L Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm min-w-[680px] border-collapse">
+          <thead>
+            <tr class="border-b-2 border-navy-900 text-slate-600 bg-slate-50">
+              <th class="py-2.5 px-3 font-bold text-slate-900">Particulars (₹ in Lakhs)</th>
+              <th class="py-2.5 px-3 font-bold text-right">FY 2024–25</th>
+              <th class="py-2.5 px-3 font-bold text-right">% Rev</th>
+              <th class="py-2.5 px-3 font-bold text-right text-navy-900">FY 2025–26</th>
+              <th class="py-2.5 px-3 font-bold text-right">% Rev</th>
+              <th class="py-2.5 px-3 font-bold text-right">YoY Change</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 tabular-nums">
+            <tr class="bg-slate-50/70">
+              <td class="py-2 px-3 font-bold text-slate-900">Total Revenue</td>
+              <td class="py-2 px-3 text-right font-mono font-semibold">14,697.34</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">100.00%</td>
+              <td class="py-2 px-3 text-right font-mono font-bold text-navy-900">19,113.56</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">100.00%</td>
+              <td class="py-2 px-3 text-right font-mono font-bold text-emerald-700">+30.05%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 text-slate-700">Direct Expense / Misc.</td>
+              <td class="py-2 px-3 text-right font-mono">5.19</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">0.04%</td>
+              <td class="py-2 px-3 text-right font-mono">51.07</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">0.27%</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-600">+884.01%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-slate-900">Net Revenue from Operations</td>
+              <td class="py-2 px-3 text-right font-mono">14,692.15</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">99.96%</td>
+              <td class="py-2 px-3 text-right font-mono font-semibold">19,062.49</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">99.73%</td>
+              <td class="py-2 px-3 text-right font-mono text-emerald-700">+29.75%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 text-slate-700">Employee Benefit / Op. Cost</td>
+              <td class="py-2 px-3 text-right font-mono">1,230.59</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">8.37%</td>
+              <td class="py-2 px-3 text-right font-mono">1,673.53</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">8.76%</td>
+              <td class="py-2 px-3 text-right font-mono text-amber-700 font-semibold">+35.99%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 text-slate-700">Cost of Goods / Material</td>
+              <td class="py-2 px-3 text-right font-mono">12,146.73</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">82.65%</td>
+              <td class="py-2 px-3 text-right font-mono">15,820.63</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">82.77%</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-600">+30.25%</td>
+            </tr>
+            <tr class="bg-emerald-50/50">
+              <td class="py-2 px-3 font-bold text-emerald-950">EBITDA</td>
+              <td class="py-2 px-3 text-right font-mono font-semibold">1,314.83</td>
+              <td class="py-2 px-3 text-right font-mono font-semibold text-emerald-800">8.95%</td>
+              <td class="py-2 px-3 text-right font-mono font-bold text-emerald-700">1,568.33</td>
+              <td class="py-2 px-3 text-right font-mono font-bold text-emerald-700">8.21%</td>
+              <td class="py-2 px-3 text-right font-mono font-bold text-emerald-700">+19.28%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 text-slate-700">Depreciation &amp; Amortization</td>
+              <td class="py-2 px-3 text-right font-mono">208.22</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">1.42%</td>
+              <td class="py-2 px-3 text-right font-mono">213.91</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">1.12%</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-600">+2.73%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-slate-900">EBIT</td>
+              <td class="py-2 px-3 text-right font-mono">1,106.61</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">7.53%</td>
+              <td class="py-2 px-3 text-right font-mono font-semibold">1,354.42</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">7.09%</td>
+              <td class="py-2 px-3 text-right font-mono text-emerald-700">+22.39%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 text-slate-700">Finance Cost</td>
+              <td class="py-2 px-3 text-right font-mono">148.00</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">1.01%</td>
+              <td class="py-2 px-3 text-right font-mono">180.11</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">0.94%</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-600">+21.69%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 text-slate-700">Other Income</td>
+              <td class="py-2 px-3 text-right font-mono">1.55</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">0.01%</td>
+              <td class="py-2 px-3 text-right font-mono">1.44</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">0.01%</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-600">-7.10%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-slate-900">PBT</td>
+              <td class="py-2 px-3 text-right font-mono">960.16</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">6.53%</td>
+              <td class="py-2 px-3 text-right font-mono font-semibold">1,175.75</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">6.15%</td>
+              <td class="py-2 px-3 text-right font-mono text-emerald-700">+22.45%</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 text-slate-700">Tax Expense</td>
+              <td class="py-2 px-3 text-right font-mono">252.35</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">1.72%</td>
+              <td class="py-2 px-3 text-right font-mono">254.59</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-500">1.33%</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-600">+0.89%</td>
+            </tr>
+            <tr class="bg-navy-900/5">
+              <td class="py-2.5 px-3 font-bold text-navy-900">PAT</td>
+              <td class="py-2.5 px-3 text-right font-mono font-semibold">707.81</td>
+              <td class="py-2.5 px-3 text-right font-mono font-semibold text-slate-700">4.82%</td>
+              <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">921.18</td>
+              <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">4.82%</td>
+              <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">+30.14%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. SECTION 06 — PEER BENCHMARKS & LIVE FY27E MARGIN SANDBOX -->
+    <section id="peers" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 06</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Peer Business &amp; Margin Benchmarks + FY27E Sandbox</h2>
+        <p class="text-sm text-slate-600 mt-1">Business model, scale, and margin comparison across listed ethnic-wear &amp; textile peers (no valuation multiple shown for Ajmera).</p>
+      </div>
+
+      <!-- Two-Bucket Peer Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm min-w-[660px] border-collapse">
+          <thead>
+            <tr class="border-b-2 border-navy-900 text-slate-600 bg-slate-50">
+              <th class="py-2.5 px-3 font-bold text-slate-900">Company</th>
+              <th class="py-2.5 px-3 font-bold">Bucket / Exchange</th>
+              <th class="py-2.5 px-3 font-bold">Business Model &amp; Overlap</th>
+              <th class="py-2.5 px-3 font-bold text-right">Scale &amp; Margin Profile</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-slate-900">Kiaasa Retail Ltd.</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-mono">BSE SME 544711</span></td>
+              <td class="py-2.5 px-3 text-slate-600">Value women's ethnic wear; 124 small EBOs in Tier-2/3 cities</td>
+              <td class="py-2.5 px-3 text-right font-mono text-slate-800">~₹90 Cr mcap | ~16.1% ROCE | ~14.9% ROE</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-slate-900">Nandani Creation (Jaipur Kurti)</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-mono">NSE</span></td>
+              <td class="py-2.5 px-3 text-slate-600">18 EBOs + 80+ SIS counters &amp; digital ethnic sets</td>
+              <td class="py-2.5 px-3 text-right font-mono text-slate-800">ASP ~₹1,991</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-slate-900">Rajnandini Fashion India Ltd.</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-mono">BSE SME 544771</span></td>
+              <td class="py-2.5 px-3 text-slate-600">Women's ethnic combining online/offline B2C + B2B wholesale</td>
+              <td class="py-2.5 px-3 text-right font-mono text-slate-800">~₹31 Cr rev | ~16.5% PAT margin</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-slate-900">Shree Balaji (Mala) Textiles</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-mono">BSE SME</span></td>
+              <td class="py-2.5 px-3 text-slate-600">B2B cotton saree &amp; ethnic wholesaler (3,000+ retailers)</td>
+              <td class="py-2.5 px-3 text-right font-mono text-slate-800">~₹212 Cr rev | 2.8% PAT margin</td>
+            </tr>
+            <tr class="bg-emerald-50/40">
+              <td class="py-2.5 px-3 font-bold text-navy-900">Sai Silks (Kalamandir) Ltd.</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-mono">Mainboard</span></td>
+              <td class="py-2.5 px-3 text-slate-700">Pure-play saree &amp; wedding ethnic retailer (86 large stores)</td>
+              <td class="py-2.5 px-3 text-right font-mono font-semibold text-navy-900">~₹1,639 Cr TTM rev | ~8.4% net margin</td>
+            </tr>
+            <tr class="bg-emerald-50/40">
+              <td class="py-2.5 px-3 font-bold text-navy-900">Vedant Fashions (Manyavar)</td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-mono">Mainboard</span></td>
+              <td class="py-2.5 px-3 text-slate-700">Asset-light FOFO celebration &amp; wedding wear benchmark</td>
+              <td class="py-2.5 px-3 text-right font-mono font-semibold text-navy-900">~₹1,435 Cr rev | ~24.6% net margin</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Live FY27E Operating Leverage & Margin Sandbox -->
+      <div class="pt-6 border-t border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Live FY27E Operating Leverage &amp; Margin Sandbox</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Stress-test projected FY27E Revenue, EBITDA, and PAT from FY26 audited base (<strong>₹191.14 Cr</strong> revenue).</p>
+          </div>
+          <span id="sandbox-verdict" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 self-start sm:self-auto">
+            Strong Operating Leverage
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Sliders -->
+          <div class="lg:col-span-6 space-y-5 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+            <div>
+              <div class="flex justify-between text-sm font-semibold text-slate-800 mb-2">
+                <label for="slider-growth">FY27E Revenue Growth</label>
+                <span id="val-growth" class="font-mono text-navy-900 bg-white px-2.5 py-0.5 rounded border border-slate-200">30%</span>
+              </div>
+              <input id="slider-growth" type="range" min="15" max="50" step="1" value="30" class="w-full" oninput="updateSandbox()" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+                <span>15%</span><span>30% (Base)</span><span>50%</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-semibold text-slate-800 mb-2">
+                <label for="slider-margin">FY27E EBITDA Margin</label>
+                <span id="val-margin" class="font-mono text-navy-900 bg-white px-2.5 py-0.5 rounded border border-slate-200">9.5%</span>
+              </div>
+              <input id="slider-margin" type="range" min="7.5" max="13.0" step="0.1" value="9.5" class="w-full" oninput="updateSandbox()" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+                <span>7.5%</span><span>9.5% (Base)</span><span>13.0%</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-semibold text-slate-800 mb-2">
+                <label for="slider-tax">Effective Tax Rate</label>
+                <span id="val-tax" class="font-mono text-navy-900 bg-white px-2.5 py-0.5 rounded border border-slate-200">22%</span>
+              </div>
+              <input id="slider-tax" type="range" min="20" max="26" step="0.5" value="22" class="w-full" oninput="updateSandbox()" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+                <span>20%</span><span>22% (FY26 ~21.7%)</span><span>26%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Cards -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-navy-900 text-white">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400">FY27E Revenue</div>
+              <div id="out-rev" class="text-2xl font-mono font-bold tabular-nums mt-2">₹248.48 Cr</div>
+              <div class="text-[11px] text-emerald-400 mt-1 font-mono">From ₹191.14 Cr</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] uppercase tracking-wider text-slate-500">FY27E EBITDA</div>
+              <div id="out-ebitda" class="text-2xl font-mono font-bold tabular-nums text-navy-900 mt-2">₹23.61 Cr</div>
+              <div id="out-ebitda-sub" class="text-[11px] text-slate-500 mt-1 font-mono">9.5% margin</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[11px] uppercase tracking-wider text-emerald-800">FY27E Est. PAT</div>
+              <div id="out-pat" class="text-2xl font-mono font-bold tabular-nums text-emerald-700 mt-2">₹15.34 Cr</div>
+              <div id="out-pat-margin" class="text-[11px] text-emerald-800 mt-1 font-mono font-semibold">6.17% PAT margin</div>
+            </div>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3">
+          Model deducts FY26-level D&amp;A + Finance Cost (~₹3.94 Cr floor, anchored to ₹213.91 L D&amp;A + ₹180.11 L finance cost) prior to applying the selected effective tax rate.
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. SECTION 07 — KEY RISKS & INTERACTIVE PRE-IPO CHECKLIST -->
+    <section id="risks" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Risk Cards -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Section 07: Key Risks</h2>
+        </div>
+        <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+          <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100">
+            <strong class="text-rose-900 block">1. Ajay Ajmera Key-Man Risk</strong>
+            <span class="text-xs sm:text-sm">The biggest moat—his personal social media fame—is also a concentration risk. If founder reach slows, lead-gen CAC will rise.</span>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100">
+            <strong class="text-rose-900 block">2. Token-to-Store Conversion Gap</strong>
+            <span class="text-xs sm:text-sm">550+ franchise tokens issued vs. ~220–250 operational stores requires clarity on the remaining ~300 tokens (drop-offs, refunds, or active pipeline).</span>
+          </div>
+    <!-- 8. SECTION 07 — KEY RISKS (BEAR CASE) -->
+    <section id="risks" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-rose-600">Section 07</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1 flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            Key Risks (Bear Case)
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Primary risk watchpoints for institutional investors</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+        <div class="p-5 rounded-2xl bg-rose-50/60 border border-rose-100">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <strong class="text-rose-900 text-base">1. Ajay Ajmera Key-Man Risk</strong>
+            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-mono font-bold uppercase">High</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">The biggest moat—his personal social media fame—is also a concentration risk. If founder reach slows or he steps back, lead-gen CAC will rise meaningfully.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-rose-50/60 border border-rose-100">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <strong class="text-rose-900 text-base">2. Token-to-Store Conversion Gap</strong>
+            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-mono font-bold uppercase">High</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">550+ franchise tokens issued vs. ~220–250 operational stores requires clarity on the remaining ~300 tokens (drop-offs, refunds, or active pipeline).</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-100">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <strong class="text-amber-900 text-base">3. Thin Net Margins (~4.82%) &amp; 74 bps EBITDA Dip</strong>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-mono font-bold uppercase">Medium</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">FY26 EBITDA margin dipped 74 bps (8.95% → 8.21%) as Employee/Op. costs grew +35.99%. Scaling higher-margin <em>Ajmera Trends</em> retail mix is essential to sustain net margin expansion.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-100">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <strong class="text-amber-900 text-base">4. Working Capital &amp; SKU-Heavy Inventory</strong>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-mono font-bold uppercase">Medium</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">SKU-heavy wedding/festive ethnic wear creates seasonal inventory exposure across hundreds of designs. Debtor days and stock aging remain key execution watchpoints.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+      <span class="font-semibold text-slate-700">The IPO Analyst — Independent Equity Research &amp; Business Architecture</span>
+      <span>For institutional &amp; merchant banking discussion only. Not SEBI-registered investment advice.</span>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Two-Layer Business Model Switcher
+    function switchLayer(layer) {
+      const btnA = document.getElementById('btn-layer-a');
+      const btnB = document.getElementById('btn-layer-b');
+      const panelA = document.getElementById('panel-layer-a');
+      const panelB = document.getElementById('panel-layer-b');
+
+      if (layer === 'A') {
+        btnA.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm';
+        btnB.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+        panelA.classList.remove('hidden');
+        panelB.classList.add('hidden');
+      } else {
+        btnB.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm';
+        btnA.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+        panelB.classList.remove('hidden');
+        panelA.classList.add('hidden');
+      }
+    }
+
+    // 2. Animated Media Loop Cash-Flow Toggle
+    function toggleCashFlow() {
+      const container = document.getElementById('flow-container');
+      const label = document.getElementById('flow-label');
+      const dot = document.getElementById('flow-dot');
+      const btn = document.getElementById('toggle-flow-btn');
+
+      const active = container.classList.toggle('flow-active');
+      if (active) {
+        label.textContent = 'Animate Flow: ON';
+        dot.classList.add('animate-pulse');
+        btn.classList.replace('bg-slate-600', 'bg-emerald-600');
+        btn.classList.replace('hover:bg-slate-700', 'hover:bg-emerald-700');
+      } else {
+        label.textContent = 'Animate Flow: OFF';
+        dot.classList.remove('animate-pulse');
+        btn.classList.replace('bg-emerald-600', 'bg-slate-600');
+        btn.classList.replace('hover:bg-emerald-700', 'hover:bg-slate-700');
+      }
+    }
+
+    // 3. Clickable SVG Node Data
+    const NODE_DATA = {
+      media: {
+        badge: 'ZERO-CAC ENGINE',
+        title: 'YouTube & Social Media (Ajay Ajmera)',
+        desc: 'Millions of organic views across YouTube, Instagram, and social channels teaching Tier-2/Tier-3 aspirants and housewives how to launch a saree or ethnic-wear business—driving a relentless inbound lead funnel at near-zero CAC.',
+        stat1Label: 'Primary Advantage',
+        stat1Val: 'Zero-CAC Lead Gen',
+        stat2Label: 'Audience Focus',
+        stat2Val: 'Tier-2/3 & She-Economy',
+        stat3Label: 'Key Watchpoint',
+        stat3Val: 'Founder Key-Man Risk'
+      },
+      showroom: {
+        badge: 'CONVERSION HUB',
+        title: 'Inbound WhatsApp / Surat Showroom',
+        desc: 'High-intent buyers travel directly to Surana 101, Sahara Darwaja, Surat—or order via WhatsApp video calls—already pre-sold on Ajay Ajmera’s credibility and factory-direct pricing.',
+        stat1Label: 'Location',
+        stat1Val: 'Surana 101, Surat',
+        stat2Label: 'Channels',
+        stat2Val: 'Walk-in + WhatsApp Video',
+        stat3Label: 'Sales Velocity',
+        stat3Val: 'High-intent conversion'
+      },
+      resellers: {
+        badge: 'SHE-ECONOMY',
+        title: 'Micro-Resellers & Small Buyers',
+        desc: 'Over 10,000 home-based women and boutique micro-entrepreneurs purchasing upfront wholesale lots without paying physical store rent—acting as a hyper-local, unpaid salesforce.',
+        stat1Label: 'Network Size',
+        stat1Val: '10,000+ Women Resellers',
+        stat2Label: 'Order Structure',
+        stat2Val: 'Upfront Wholesale Lots',
+        stat3Label: 'Capital Burden',
+        stat3Val: 'Asset-Light / Zero Capex'
+      },
+      franchise: {
+        badge: 'TOKEN FLOAT',
+        title: 'Franchise Investors (550+ Tokens)',
+        desc: 'Investors sign 5-year FOFO agreements across Model A/B/C (₹26L / ₹57L / ₹82L excl. GST, ~₹3L non-refundable brand fee on Model B), paying upfront deposits that pre-fund store launches.',
+        stat1Label: 'Tokens Issued',
+        stat1Val: '550+ Franchise Tokens',
+        stat2Label: 'Launch Timeline',
+        stat2Val: '45 Days (FOFO)',
+        stat3Label: 'Key Watchpoint',
+        stat3Val: 'Token → Store Conversion'
+      },
+      hub: {
+        badge: 'CORE FACTORY',
+        title: 'Surat Manufacturing Hub (~10L pcs/mo)',
+        desc: 'Supplies full-family ethnic wear back to both the 1,00,000+ B2B network and the 220–250 live franchise stores, turning every store launch into a recurring 5-year wholesale restocking annuity.',
+        stat1Label: 'Capacity',
+        stat1Val: '~10 Lakh pcs / month',
+        stat2Label: 'Live Stores',
+        stat2Val: '~220–250 (400+ target)',
+        stat3Label: 'Export Reach',
+        stat3Val: '30+ Countries'
+      }
+    };
+
+    function selectNode(key) {
+      const d = NODE_DATA[key];
+      if (!d) return;
+      document.getElementById('node-badge').textContent = d.badge;
+      document.getElementById('node-title').textContent = d.title;
+      document.getElementById('node-desc').textContent = d.desc;
+      document.getElementById('node-meta').innerHTML = `
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">${d.stat1Label}</span>
+          <span class="font-mono text-emerald-300 text-right">${d.stat1Val}</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">${d.stat2Label}</span>
+          <span class="text-slate-200 text-right">${d.stat2Val}</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">${d.stat3Label}</span>
+          <span class="text-amber-300 text-right">${d.stat3Val}</span>
+        </div>
+      `;
+    }
+
+    // 4. Chart.js Audited Financials Grouped Bar Chart
+    function renderFinancialsChart() {
+      const canvas = document.getElementById('financialsChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Revenue', 'EBITDA', 'EBIT', 'PBT', 'PAT'],
+          datasets: [
+            {
+              label: 'FY 2024–25 (₹ Lakhs)',
+              data: [14697.34, 1314.83, 1106.61, 960.16, 707.81],
+              backgroundColor: '#0b192c',
+              borderRadius: 6,
+              maxBarThickness: 44
+            },
+            {
+              label: 'FY 2025–26 (₹ Lakhs)',
+              data: [19113.56, 1568.33, 1354.42, 1175.75, 921.18],
+              backgroundColor: '#10b981',
+              borderRadius: 6,
+              maxBarThickness: 44
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: {
+                boxWidth: 12,
+                font: { family: 'Inter, sans-serif', size: 11, weight: '600' },
+                color: '#334155'
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ₹${ctx.parsed.y.toLocaleString('en-IN')} L`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'Inter, sans-serif', size: 11, weight: '600' }, color: '#334155' }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#e2e8f0', borderDash: [4, 4] },
+              ticks: {
+                font: { family: 'JetBrains Mono, monospace', size: 10 },
+                color: '#64748b',
+                callback: (v) => '₹' + (v / 1000).toFixed(0) + 'k L'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // 5. Live FY27E Operating Leverage & Margin Sandbox
+    function updateSandbox() {
+      const growth = parseFloat(document.getElementById('slider-growth').value);
+      const margin = parseFloat(document.getElementById('slider-margin').value);
+      const taxRate = parseFloat(document.getElementById('slider-tax').value);
+
+      document.getElementById('val-growth').textContent = growth + '%';
+      document.getElementById('val-margin').textContent = margin.toFixed(1) + '%';
+      document.getElementById('val-tax').textContent = taxRate.toFixed(1).replace(/\.0$/, '') + '%';
+
+      const baseRevCr = 191.1356; // FY26 Audited Revenue in ₹ Cr
+      const fy27RevCr = baseRevCr * (1 + growth / 100);
+      const fy27EbitdaCr = fy27RevCr * (margin / 100);
+      const depAndFinCr = 3.9402; // Anchored to FY26 D&A (₹213.91 L) + Finance Cost (₹180.11 L)
+      const pbtCr = Math.max(0, fy27EbitdaCr - depAndFinCr);
+      const patCr = pbtCr * (1 - taxRate / 100);
+      const patMarginPct = (patCr / fy27RevCr) * 100;
+
+      document.getElementById('out-rev').textContent = '₹' + fy27RevCr.toFixed(2) + ' Cr';
+      document.getElementById('out-ebitda').textContent = '₹' + fy27EbitdaCr.toFixed(2) + ' Cr';
+      document.getElementById('out-ebitda-sub').textContent = margin.toFixed(1) + '% margin';
+      document.getElementById('out-pat').textContent = '₹' + patCr.toFixed(2) + ' Cr';
+      document.getElementById('out-pat-margin').textContent = patMarginPct.toFixed(2) + '% PAT margin';
+
+      const verdict = document.getElementById('sandbox-verdict');
+      if (patMarginPct >= 6.0) {
+        verdict.textContent = 'Strong Operating Leverage';
+        verdict.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 self-start sm:self-auto';
+      } else if (patMarginPct >= 4.8) {
+        verdict.textContent = 'Steady Margin Profile';
+        verdict.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-300 self-start sm:self-auto';
+      } else {
+        verdict.textContent = 'Sub-FY26 Margin — Watch Opex';
+        verdict.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 self-start sm:self-auto';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFinancialsChart();
+      updateSandbox();
+    });
+  </script>
+</body>
+</html>
