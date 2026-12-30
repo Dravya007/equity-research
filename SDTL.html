@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schnell Drone Technologies Ltd. — Interactive Equity Research &amp; Business Architecture Report (FY26 Audited)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js via CDN for Industry Overview visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono for tabular financial precision -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#07111f',
+              900: '#0b192c',
+              800: '#132742',
+              700: '#1e3a5f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f4f6f9;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Animated Cash-Flow SVG paths */
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -28;
+      }
+    }
+
+    .flow-line {
+      stroke-dasharray: 6 8;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .flow-active .flow-line {
+      opacity: 1;
+      animation: flowDash 1.1s linear infinite;
+    }
+
+    /* Node hover/active states */
+    .org-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .org-node:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Smooth range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0b192c;
+      border: 3px solid #10b981;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 25, 44, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Print optimization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-900">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur border-b border-slate-800 text-white no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center font-bold text-navy-950 text-[11px] tracking-tight shrink-0">
+          SDTL
+        </div>
+        <div class="truncate">
+          <span class="font-semibold text-sm tracking-tight">Schnell Drone Technologies Ltd.</span>
+          <span class="hidden sm:inline text-xs text-slate-400 ml-2 font-mono">CIN: U72200PN2010PLC135732</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300">
+        <a href="#thesis" class="hover:text-emerald-400 transition">Thesis</a>
+        <a href="#architecture" class="hover:text-emerald-400 transition">Business Model</a>
+        <a href="#structure" class="hover:text-emerald-400 transition">Vendor Loop</a>
+        <a href="#drone-tech" class="hover:text-emerald-400 transition">Fleet</a>
+        <a href="#industry" class="hover:text-emerald-400 transition">Industry</a>
+        <a href="#financials" class="hover:text-emerald-400 transition">Financials</a>
+        <a href="#sandbox" class="hover:text-emerald-400 transition">Sandbox</a>
+        <a href="#catalysts" class="hover:text-emerald-400 transition">Catalysts &amp; Risks</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+          FY26 AUDITED
+        </span>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-100 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- 1. HERO / EXECUTIVE DASHBOARD -->
+    <section id="thesis" class="bg-navy-900 text-white rounded-3xl shadow-xl overflow-hidden border border-slate-800">
+      <div class="p-6 sm:p-8 lg:p-10">
+        <!-- Top Badges -->
+        <div class="flex flex-wrap items-center gap-2 mb-5">
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-slate-800 text-slate-200 border border-slate-700">
+            Equity Research &amp; Business Architecture | Pune, Maharashtra
+          </span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            FY26 AUDITED UPDATE
+          </span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            FY24–25 DRHP RETURNED BY NSE
+          </span>
+        </div>
+
+        <!-- Title + Rating Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 space-y-4">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Schnell Drone Technologies Limited
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+              <strong class="text-white">Updated Audited Thesis (FY24–FY26):</strong> Despite the <span class="text-amber-300 font-semibold">FY24–25 DRHP being returned by NSE</span> (resulting in a ₹62.54 L write-off in FY25), SDTL successfully executed its transition into an asset-heavy <strong>Drone-as-a-Service (DaaS)</strong> operator. Net PPE surged from ₹17.22 L (FY24) to ₹597.75 L (FY25), driving FY26 revenue to <span class="font-mono text-emerald-400 font-semibold">₹1,501.23 L</span> (+14.2% YoY) with <span class="font-mono text-emerald-400 font-semibold">29.33% EBITDA margin</span>. Crucially, the <strong>₹600 L land advance was fully recovered in FY26</strong>, lifting operating cash flow to ₹580.38 L and cash &amp; bank deposits to ₹592.36 L. Key watchpoints remain governance (FY26 director remuneration exceeded Sec. 197 cap), promoter stake dilution, and vendor concentration.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 bg-gradient-to-br from-emerald-500/15 to-amber-500/15 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-widest text-emerald-300">Analyst Status</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-mono">UNLISTED</span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-3">
+              <span class="text-5xl font-black tracking-tight text-emerald-400">WATCH</span>
+              <span class="text-xs text-slate-300 font-medium">Auditor:<br /><strong class="text-white">Malani Somani Chandak</strong></span>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-700/70 grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <div class="text-slate-400">FY26 Net Worth</div>
+                <div class="font-mono font-semibold text-white">₹1,481.59 L</div>
+              </div>
+              <div>
+                <div class="text-slate-400">FY26 OCF</div>
+                <div class="font-mono font-semibold text-emerald-300">₹580.38 L</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mt-8 pt-6 border-t border-slate-800">
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">FY26 Revenue</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">₹1,501.23 <span class="text-sm font-normal text-slate-400">L</span></div>
+            <div class="mt-1 text-xs font-mono font-semibold text-emerald-400">+14.2% YoY</div>
+          </div>
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">FY26 EBITDA Margin</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">29.33%</div>
+            <div class="mt-1 text-xs font-mono font-semibold text-emerald-400">+694 bps YoY</div>
+          </div>
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">FY26 PAT</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">₹222.52 <span class="text-sm font-normal text-slate-400">L</span></div>
+            <div class="mt-1 text-xs font-mono font-semibold text-emerald-400">+86.9% YoY (14.82%)</div>
+          </div>
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">FY26 Basic/Dil. EPS</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">₹2.27</div>
+            <div class="mt-1 text-[11px] font-mono text-slate-300">FY25: ₹1.22 | FY24: ₹2.09</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-slate-800/60 border border-slate-700/70 rounded-xl p-4">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">FY26 Cash &amp; Bank</div>
+            <div class="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">₹592.36 <span class="text-sm font-normal text-slate-400">L</span></div>
+            <div class="mt-1 text-xs font-mono font-semibold text-sky-300">vs ₹26.10 L FY25 | D/E 0.14x</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TWO-LAYER BUSINESS MODEL SWITCHER -->
+    <section id="architecture" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 01</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Two-Layer Business Model: The Pivot in Audited Numbers</h2>
+          <p class="text-sm text-slate-600 mt-1">Toggle between SDTL's legacy reselling base and its scaled, higher-margin Drone-as-a-Service (DaaS) &amp; data engine.</p>
+        </div>
+
+        <!-- Layer Switcher Buttons -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 self-start md:self-auto">
+          <button id="btn-layer-a" onclick="switchLayer('A')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm">
+            Layer A: Legacy Reseller &amp; Support
+          </button>
+          <button id="btn-layer-b" onclick="switchLayer('B')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+            Layer B: High-Margin DaaS &amp; Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Cost-Mix Shift Visual Bar (Audited FY24 vs FY25 vs FY26) -->
+      <div class="mb-6 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+        <div class="flex flex-wrap justify-between items-center text-xs font-semibold text-slate-600 mb-3 gap-2">
+          <span>Audited Cost Structure Evolution (Stock-in-Trade Purchases vs. Operating Costs)</span>
+          <span class="font-mono text-navy-900">FY26 Net PPE: ₹573.28 L (+₹45.67 L Himalaya Drone IAUD)</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <div class="flex justify-between text-[11px] font-mono text-slate-500 mb-1">
+              <span>FY24 (COGS: ₹270.0L | Ops: ₹499.8L)</span>
+              <span>35% / 65%</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-slate-200 overflow-hidden flex">
+              <div class="bg-navy-800 h-full" style="width: 35%;"></div>
+              <div class="bg-emerald-500 h-full" style="width: 65%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] font-mono text-slate-500 mb-1">
+              <span>FY25 (COGS: ₹428.7L | Ops: ₹591.3L)</span>
+              <span>42% / 58%</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-slate-200 overflow-hidden flex">
+              <div class="bg-navy-800 h-full" style="width: 42%;"></div>
+              <div class="bg-emerald-500 h-full" style="width: 58%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] font-mono text-slate-500 mb-1">
+              <span>FY26 (COGS: ₹448.9L | Ops: ₹612.0L)</span>
+              <span>42% / 58%</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-slate-200 overflow-hidden flex">
+              <div class="bg-navy-800 h-full" style="width: 42%;"></div>
+              <div class="bg-emerald-500 h-full" style="width: 58%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer A Panel -->
+      <div id="panel-layer-a" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-navy-900/5 text-navy-900 text-xs font-mono font-semibold">
+            Legacy Core | Reselling &amp; Authorized Support
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Layer A — Legacy Reseller &amp; Support</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            SDTL originally operated as a distributor and reseller without manufacturing hardware. While this built relationships with government agencies and universities, reselling carries thinner margins and depends on annual vendor renewals.
+          </p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-navy-800">ideaForge Reseller</div>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+              Non-exclusive UAV reseller in India since <strong>2019</strong>. Sells drones to enterprise &amp; institutional buyers under a 5-year agreement.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-navy-800">Foreign GIS Software</div>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+              Resells mapping &amp; photogrammetry licenses from <strong>Blue Marble (USA)</strong>, <strong>Avenza (Canada)</strong>, and <strong>Agisoft (Russia)</strong> on 1-yr renewable terms.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-navy-800">ideaForge Service Arm</div>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+              Formal service provider since <strong>2023</strong> handling field repairs, demos, trials, and pilot training on ideaForge's behalf.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer B Panel -->
+      <div id="panel-layer-b" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-mono font-semibold">
+            Growth Engine | Asset-Heavy Recurring Services
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Layer B — High-Margin DaaS &amp; Data Processing</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Now backed by <strong>₹573.28 L in net PPE</strong> (vs ₹17.22 L in FY24) and <strong>₹45.67 L in Himalaya Drone intangible development</strong>, SDTL owns its fleet, supplies certified pilots, and bills clients for completed maps, surveillance hours, or sprayed acres.
+          </p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">Drone-as-a-Service (DaaS)</div>
+            <ul class="mt-2 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+              <li>• <strong>10-Year Maharashtra Fisheries Contract:</strong> 24×7 surveillance along 720 km coast (12 nautical miles offshore, 9 pilot teams).</li>
+              <li>• <strong>IFFCO Agri-Spraying Agreement:</strong> Spraying nano-fertilizers across <strong>1 lakh acres</strong> in MH, Telangana, Gujarat &amp; Karnataka.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-800">GIS &amp; Photogrammetry Data</div>
+            <ul class="mt-2 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+              <li>• Converts raw images into <strong>ORI, 3D point clouds, DEM &amp; DTM</strong> models.</li>
+              <li>• Executed: <strong>SVAMITVA Agra</strong> (54 sq. km), <strong>Latur Municipal Tax</strong> (95.57 sq. km), and <strong>Punjab Water Resources</strong> (150 sq. km).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE ECOSYSTEM & CASH-FLOW MAP -->
+    <section id="structure" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 02</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Corporate Structure &amp; Animated Supplier / Cash-Flow Loop</h2>
+          <p class="text-sm text-slate-600 mt-1">Click any entity to inspect its FY26 audited shareholding, contract terms, and watchpoints.</p>
+        </div>
+
+        <button id="toggle-flow-btn" onclick="toggleCashFlow()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2 self-start sm:self-auto shrink-0">
+          <span id="flow-dot" class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+          <span id="flow-label">Animate Cash Flow: ON</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- SVG Node Diagram -->
+        <div id="flow-container" class="lg:col-span-8 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 overflow-x-auto flow-active">
+          <svg viewBox="0 0 760 470" class="w-full min-w-[620px] h-auto select-none">
+            <defs>
+              <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+              </marker>
+              <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
+              </marker>
+              <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b" />
+              </marker>
+            </defs>
+
+            <!-- Structural Connectors -->
+            <path d="M 380 68 L 380 104" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowSlate)" />
+
+            <!-- Cash Flow IN: Clients -> SDTL -->
+            <path d="M 225 264 L 250 176" fill="none" stroke="#cbd5e1" stroke-width="2.5" />
+            <path class="flow-line" d="M 200 264 L 240 176" fill="none" stroke="#10b981" stroke-width="3.5" marker-end="url(#arrowEmerald)" />
+
+            <!-- Cash Flow OUT: SDTL -> Vendors Hub -->
+            <path d="M 520 176 L 560 222" fill="none" stroke="#cbd5e1" stroke-width="2.5" />
+            <path class="flow-line" d="M 520 176 L 560 222" fill="none" stroke="#f59e0b" stroke-width="3.5" marker-end="url(#arrowAmber)" />
+
+            <!-- Vendors Hub -> Bottom 4 Vendors -->
+            <path d="M 500 304 L 105 372" fill="none" stroke="#cbd5e1" stroke-width="2" />
+            <path class="flow-line" d="M 500 304 L 105 372" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+
+            <path d="M 530 304 L 287 372" fill="none" stroke="#cbd5e1" stroke-width="2" />
+            <path class="flow-line" d="M 530 304 L 287 372" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+
+            <path d="M 560 304 L 477 372" fill="none" stroke="#cbd5e1" stroke-width="2" />
+            <path class="flow-line" d="M 560 304 L 477 372" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+
+            <path d="M 600 304 L 661 372" fill="none" stroke="#cbd5e1" stroke-width="2" />
+            <path class="flow-line" d="M 600 304 L 661 372" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+
+            <!-- Top Row: Promoters & Key Holders (FY26 Updated) -->
+            <g class="org-node" onclick="selectNode('promoters')">
+              <rect x="115" y="14" width="530" height="54" rx="12" fill="#0f172a" />
+              <text x="380" y="36" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Promoters &amp; Key Shareholders (FY26 Audited)</text>
+              <text x="380" y="54" text-anchor="middle" fill="#94a3b8" font-size="10.2">B. Khomane 29.16% | S. Inamdar 22.65% | S. Jadhav 12.34% | Parag Rathi 7.26%</text>
+            </g>
+
+            <!-- Center Hub: SDTL -->
+            <g class="org-node" onclick="selectNode('sdtl')">
+              <rect x="155" y="106" width="450" height="68" rx="14" fill="#1e3a5f" stroke="#10b981" stroke-width="2" />
+              <text x="380" y="131" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">Schnell Drone Technologies Ltd. (SDTL)</text>
+              <text x="380" y="150" text-anchor="middle" fill="#cbd5e1" font-size="10.8" font-family="JetBrains Mono, monospace">FY26 Net Worth: ₹1,481.59 L | Cash: ₹592.36 L</text>
+              <text x="380" y="165" text-anchor="middle" fill="#6ee7b7" font-size="10.2" font-family="JetBrains Mono, monospace">Rev: ₹1,501.23 L | PAT: ₹222.52 L | OCF: ₹580.38 L</text>
+            </g>
+
+            <!-- Middle Left: Clients (Money IN) -->
+            <g class="org-node" onclick="selectNode('clients')">
+              <rect x="60" y="224" width="300" height="80" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+              <text x="210" y="250" text-anchor="middle" fill="#064e3b" font-size="13.5" font-weight="800">Govt / IFFCO Clients</text>
+              <text x="210" y="269" text-anchor="middle" fill="#065f46" font-size="11">MH Fisheries • IFFCO • ideaForge Service Fees</text>
+              <text x="210" y="288" text-anchor="middle" fill="#047857" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">MONEY IN • FY26: ₹1,501.23 L</text>
+            </g>
+
+            <!-- Middle Right: Hardware/Software Vendors (Money OUT) -->
+            <g class="org-node" onclick="selectNode('vendors')">
+              <rect x="410" y="224" width="300" height="80" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <text x="560" y="250" text-anchor="middle" fill="#78350f" font-size="13.5" font-weight="800">Hardware &amp; Software Vendors</text>
+              <text x="560" y="269" text-anchor="middle" fill="#92400e" font-size="11">ideaForge • Gadfin • Drogo • GIS Software</text>
+              <text x="560" y="288" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">MONEY OUT • FY26 Purch: ₹452.27 L</text>
+            </g>
+
+            <!-- Flow Badge Labels -->
+            <text x="148" y="210" fill="#047857" font-size="10" font-weight="700">MONEY IN</text>
+            <text x="556" y="205" fill="#b45309" font-size="10" font-weight="700">MONEY OUT</text>
+
+            <!-- Bottom Row (4 Clickable Vendor Nodes) -->
+            <g class="org-node" onclick="selectNode('ideaforge')">
+              <rect x="18" y="374" width="174" height="78" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+              <text x="105" y="397" text-anchor="middle" fill="#7f1d1d" font-size="11.5" font-weight="700">ideaForge (Non-Compete)</text>
+              <text x="105" y="414" text-anchor="middle" fill="#991b1b" font-size="10">5-yr reseller / 1-yr service</text>
+              <text x="105" y="433" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="700">6-mo post-term lock-out</text>
+            </g>
+
+            <g class="org-node" onclick="selectNode('software')">
+              <rect x="202" y="374" width="170" height="78" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+              <text x="287" y="397" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">GIS Software Vendors</text>
+              <text x="287" y="412" text-anchor="middle" fill="#0f172a" font-size="10.2">Blue Marble / Avenza / Agisoft</text>
+              <text x="287" y="433" text-anchor="middle" fill="#475569" font-size="9.5">1-yr renewable licenses</text>
+            </g>
+
+            <g class="org-node" onclick="selectNode('gadfin')">
+              <rect x="382" y="374" width="186" height="78" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+              <text x="475" y="397" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">Gadfin (Israel)</text>
+              <text x="475" y="414" text-anchor="middle" fill="#92400e" font-size="10">2 Spirit-One Hydrogen</text>
+              <text x="475" y="433" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="700">Long-range logistics UAV</text>
+            </g>
+
+            <g class="org-node" onclick="selectNode('drogo')">
+              <rect x="578" y="374" width="164" height="78" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5" />
+              <text x="660" y="397" text-anchor="middle" fill="#312e81" font-size="11.5" font-weight="700">Drogo Drones</text>
+              <text x="660" y="414" text-anchor="middle" fill="#3730a3" font-size="10">80 Krishi 3 Pro Agri</text>
+              <text x="660" y="433" text-anchor="middle" fill="#4338ca" font-size="9.5">IFFCO agri-spraying fleet</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Detail Drawer Card -->
+        <div class="lg:col-span-4 bg-navy-950 text-white rounded-2xl p-6 border border-slate-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <span id="node-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/30">
+              CLICKED ENTITY
+            </span>
+            <span class="text-[11px] text-slate-400">Tap any node</span>
+          </div>
+          <h3 id="node-title" class="text-xl font-bold leading-snug">ideaForge (Non-Compete Trap)</h3>
+          <p id="node-desc" class="text-sm text-slate-300 leading-relaxed">
+            SDTL's primary drone hardware supplier. SDTL distributes ideaForge UAVs on a non-exclusive basis and performs field repairs, demos, and pilot training across India.
+          </p>
+          <div id="node-meta" class="pt-4 border-t border-slate-800 grid grid-cols-1 gap-2.5 text-xs">
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Cash Flow Direction</span>
+              <span class="font-mono text-amber-300 text-right">SDTL → ideaForge (Capex/COGS)</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Contract Term</span>
+              <span class="text-slate-200 text-right">5-yr Reseller | 1-yr Service</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-400">Analyst Watchpoint</span>
+              <span class="text-rose-300 text-right">6-mo post-term non-compete clause</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DRONE FLEET & FUTURE MARKETS EXPLORER -->
+    <section id="drone-tech" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 03</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Drone Fleet &amp; Future Markets Explorer</h2>
+        <p class="text-sm text-slate-600 mt-1">Select any of SDTL's five strategic drone models below to inspect mission specs, suppliers, and target markets.</p>
+      </div>
+
+      <!-- Horizontal 6-Step Flow -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-8">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <div class="text-lg">🗺️</div>
+          <div class="text-xs font-bold text-slate-900 mt-1">1. Flight Plan</div>
+          <div class="text-[10px] text-slate-500">Waypoints &amp; Zone</div>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-center">
+          <div class="text-lg">🚁</div>
+          <div class="text-xs font-bold text-emerald-900 mt-1">2. Drone &amp; Sensor</div>
+          <div id="path-drone-label" class="text-[10px] font-mono text-emerald-700">Q6 Mapping</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <div class="text-lg">📸</div>
+          <div class="text-xs font-bold text-slate-900 mt-1">3. Capture / Spray</div>
+          <div class="text-[10px] text-slate-500">Data or Inputs</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <div class="text-lg">☁️</div>
+          <div class="text-xs font-bold text-slate-900 mt-1">4. Raw Upload</div>
+          <div class="text-[10px] text-slate-500">Imagery / Telemetry</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <div class="text-lg">💻</div>
+          <div class="text-xs font-bold text-slate-900 mt-1">5. Processing</div>
+          <div class="text-[10px] text-slate-500">GIS Workstations</div>
+        </div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-center">
+          <div class="text-lg">✅</div>
+          <div class="text-xs font-bold text-sky-900 mt-1">6. Client Outcome</div>
+          <div class="text-[10px] text-sky-700">Map, Alert or Farm</div>
+        </div>
+      </div>
+
+      <!-- Drone Selector Buttons -->
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button id="btn-drone-q6" onclick="selectDrone('q6')" class="drone-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-navy-900 text-white border border-navy-900 shadow-sm">
+          Q6 Mapping (ideaForge)
+        </button>
+        <button id="btn-drone-switch" onclick="selectDrone('switch')" class="drone-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">
+          M-IF11000 Switch Surveillance
+        </button>
+        <button id="btn-drone-q4i" onclick="selectDrone('q4i')" class="drone-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">
+          Q4i Multispectral (ideaForge)
+        </button>
+        <button id="btn-drone-spirit" onclick="selectDrone('spirit')" class="drone-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">
+          Spirit-One Hydrogen (Gadfin)
+        </button>
+        <button id="btn-drone-krishi" onclick="selectDrone('krishi')" class="drone-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">
+          Krishi 3 Pro Agri (Drogo)
+        </button>
+      </div>
+
+      <!-- Active Drone Spec Card -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="drone-supplier-badge" class="px-2.5 py-0.5 rounded-md bg-navy-900 text-white text-[11px] font-semibold">ideaForge Technology Ltd.</span>
+            <span id="drone-status-badge" class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-mono font-semibold">Core Mapping Fleet</span>
+          </div>
+          <h3 id="drone-name" class="text-xl sm:text-2xl font-bold text-slate-900">Model Q6 Mapping Drone</h3>
+          <p id="drone-use" class="text-sm text-slate-600 leading-relaxed">
+            Captures overlapping aerial photos stitched via photogrammetry (Agisoft Metashape + Global Mapper) into centimeter-accurate 3D maps, land records (SVAMITVA), municipal property tax surveys, and water-resource layouts.
+          </p>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Planned Units</div>
+            <div id="drone-units" class="text-2xl font-mono font-bold text-navy-900 mt-1">15 units</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">DRHP Capex Est.</div>
+            <div id="drone-cost" class="text-2xl font-mono font-bold text-emerald-600 mt-1">₹324.9L</div>
+          </div>
+          <div class="col-span-2 bg-white border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
+            <strong class="text-slate-900">Key Specs &amp; Market:</strong> <span id="drone-specs">High-precision GIS photogrammetry payload; supports ORI, 3D point clouds &amp; DEM/DTM processing. Note: FY26 also tracks ₹45.67 L in <strong>Himalaya Drone</strong> intangible assets under development.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INDUSTRY OVERVIEW & FUTURE MARKETS (DRHP REFERENCE) -->
+    <section id="industry" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 04</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Industry Overview &amp; Future Markets (DRHP Reference)</h2>
+          <p class="text-sm text-slate-600 mt-1">Key macro sizing and forecasts extracted from SDTL's Draft Prospectus (pp. 16, 101–109) — Civil Aviation Ministry, 1Lattice, and Statista.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start md:self-auto">
+          SOURCE: DRHP pp. 16, 101–109
+        </span>
+      </div>
+
+      <!-- Top 4 Macro KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-navy-900 text-white rounded-2xl p-5 border border-slate-800">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">India Drone Turnover (2026E)</div>
+          <div class="text-2xl font-mono font-bold tabular-nums mt-1.5 text-emerald-400">₹12,000–15,000 Cr</div>
+          <div class="text-[11px] text-slate-300 mt-1">INR 120–150 Bn (Civil Aviation Ministry)</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-500">Global Commercial Drones</div>
+          <div class="text-2xl font-mono font-bold tabular-nums mt-1.5 text-navy-900">$19.89 Bn</div>
+          <div class="text-[11px] text-emerald-700 font-semibold mt-1">13.9% CAGR (2023–2030E)</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-500">Global DaaS Market</div>
+          <div class="text-2xl font-mono font-bold tabular-nums mt-1.5 text-navy-900">$18.6B → $40.7B</div>
+          <div class="text-[11px] text-emerald-700 font-semibold mt-1">23.8% CAGR (2023–2026E)</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+          <div class="text-[11px] uppercase tracking-wider text-emerald-800">Global Agri-Drone (CY27E)</div>
+          <div class="text-2xl font-mono font-bold tabular-nums mt-1.5 text-emerald-700">$2.5 Bn</div>
+          <div class="text-[11px] text-emerald-800 font-semibold mt-1">32% CAGR — Leading End-Use</div>
+        </div>
+      </div>
+
+      <!-- Government as Market Maker Potential -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900">India Government Demand Potential ("Market Maker" Role — ₹98,000 Cr Total)</h3>
+          <span class="text-xs font-mono font-semibold text-navy-900">~60% of commercial potential from Govt sectors</span>
+        </div>
+        <div class="w-full h-4 rounded-full bg-slate-200 overflow-hidden flex">
+          <div class="bg-navy-900 h-full" style="width: 76.5%;" title="Commercial: ₹75,000 Cr"></div>
+          <div class="bg-emerald-500 h-full" style="width: 23.5%;" title="Homeland Security: ₹23,000 Cr"></div>
+        </div>
+        <div class="flex flex-wrap justify-between text-xs text-slate-600 gap-2">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-navy-900 inline-block"></span><strong>Commercial Sector:</strong> ~₹75,000 Cr (76.5%)</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span><strong>Homeland Security:</strong> ~₹23,000 Cr (23.5%)</span>
+        </div>
+      </div>
+
+      <!-- Interactive Chart.js Section + Market Share Forecast -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h3 id="industry-chart-title" class="text-sm font-bold text-slate-900">Global Segment Growth (2027 vs 2030, $Bn)</h3>
+            <div class="inline-flex p-1 rounded-xl bg-white border border-slate-200 self-start sm:self-auto">
+              <button id="btn-ind-seg" onclick="switchIndustryChart('segments')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-navy-900 text-white shadow-sm">
+                Segment Growth
+              </button>
+              <button id="btn-ind-geo" onclick="switchIndustryChart('geo')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">
+                By Geography
+              </button>
+            </div>
+          </div>
+          <div class="relative w-full h-64">
+            <canvas id="industryChart"></canvas>
+          </div>
+          <p id="industry-chart-caption" class="text-[11px] text-slate-500 mt-3">
+            Source: 1Lattice Drone Industry Report (2023) cited in SDTL DRHP. Enterprise ($20.8B→$28.0B), Defence ($17.1B→$23.0B, ~11% CAGR), Consumer ($5.5B→$6.6B, 9% CAGR 2023–30), Passenger ($0.2B→$0.7B).
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 bg-navy-950 text-white rounded-2xl p-5 border border-slate-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              1Lattice 2023
+            </span>
+            <span class="text-[11px] text-slate-400">Market Share %</span>
+          </div>
+          <h3 class="text-base font-bold">Global Drone Market Share Forecast</h3>
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-slate-300">Enterprise</span>
+                <span class="font-mono text-emerald-300">41% (2027) → 31% (2030)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex">
+                <div class="bg-emerald-500 h-full" style="width: 41%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-slate-300">Defence</span>
+                <span class="font-mono text-sky-300">33% (2027) → 25% (2030)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex">
+                <div class="bg-sky-400 h-full" style="width: 33%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-slate-300">Consumer</span>
+                <span class="font-mono text-amber-300">11% (2027) → 7% (2030)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex">
+                <div class="bg-amber-400 h-full" style="width: 11%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-slate-300">Passenger</span>
+                <span class="font-mono text-purple-300">0.1% (2027) → 1% (2030)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex">
+                <div class="bg-purple-400 h-full" style="width: 2%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+            <strong class="text-slate-200">Geography Note (Statista):</strong> Europe, Middle East, and Rest of the World continue to expand steadily alongside the US ($16B→$34B) and fastest-growing Asia-Pacific ($12B→$30B).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. AUDITED FINANCIALS (FY24–FY26 P&L, BALANCE SHEET, CASH FLOWS & RATIOS) -->
+    <section id="financials" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 05</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Audited Financials: FY24 – FY26 Statutory Audit Reports</h2>
+        <p class="text-sm text-slate-600 mt-1">Audited by <strong>Malani Somani Chandak &amp; Associates</strong>. All figures in <strong>₹ Lakhs</strong> (converted from ₹ '000).</p>
+      </div>
+
+      <!-- Inline Callout: Land Advance Recovery -->
+      <div class="bg-emerald-50 border-l-4 border-emerald-500 rounded-xl p-4 text-sm text-emerald-950">
+        <strong>Major Balance Sheet Resolution — ₹600.00 L Land Advance Fully Recovered in FY26:</strong> The ₹6 Cr advance sitting under Long-Term Loans &amp; Advances in FY24 and FY25 dropped to <strong>zero in FY26</strong>. That recovery fueled a surge in Operating Cash Flow to <strong>₹580.38 L</strong> and lifted Cash &amp; Bank Deposits to <strong>₹592.36 L</strong> (₹544.97 L in deposit accounts).
+      </div>
+
+      <!-- Inline SVG Chart: Revenue, EBITDA & PAT (FY24–FY26) -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+          <h3 class="text-sm font-bold text-slate-900">Revenue, EBITDA &amp; PAT Trajectory (₹ Lakhs)</h3>
+          <div class="flex items-center gap-4 text-[11px] font-medium text-slate-600">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-navy-900 inline-block"></span>Revenue</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span>EBITDA</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-sky-500 inline-block"></span>PAT</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 600 200" class="w-full h-auto max-h-56">
+          <!-- Baseline & Gridlines -->
+          <line x1="50" y1="165" x2="560" y2="165" stroke="#cbd5e1" stroke-width="1.5" />
+          <line x1="50" y1="120" x2="560" y2="120" stroke="#e2e8f0" stroke-dasharray="4 4" />
+          <line x1="50" y1="75" x2="560" y2="75" stroke="#e2e8f0" stroke-dasharray="4 4" />
+          <line x1="50" y1="30" x2="560" y2="30" stroke="#e2e8f0" stroke-dasharray="4 4" />
+          <text x="44" y="168" text-anchor="end" font-size="10" fill="#64748b" font-family="JetBrains Mono">0</text>
+          <text x="44" y="123" text-anchor="end" font-size="10" fill="#64748b" font-family="JetBrains Mono">500</text>
+          <text x="44" y="78" text-anchor="end" font-size="10" fill="#64748b" font-family="JetBrains Mono">1000</text>
+          <text x="44" y="33" text-anchor="end" font-size="10" fill="#64748b" font-family="JetBrains Mono">1500</text>
+
+          <!-- FY24 Group -->
+          <rect x="95" y="68.2" width="32" height="96.8" rx="4" fill="#0b192c" />
+          <text x="111" y="63" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b192c" font-family="JetBrains Mono">1,075</text>
+          <rect x="131" y="137.5" width="32" height="27.5" rx="4" fill="#10b981" />
+          <text x="147" y="133" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669" font-family="JetBrains Mono">305</text>
+          <rect x="167" y="146.7" width="32" height="18.3" rx="4" fill="#0ea5e9" />
+          <text x="183" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284c7" font-family="JetBrains Mono">204</text>
+          <text x="147" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">FY24 (Audited)</text>
+
+          <!-- FY25 Group -->
+          <rect x="265" y="46.7" width="32" height="118.3" rx="4" fill="#0b192c" />
+          <text x="281" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b192c" font-family="JetBrains Mono">1,314</text>
+          <rect x="301" y="138.5" width="32" height="26.5" rx="4" fill="#10b981" />
+          <text x="317" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669" font-family="JetBrains Mono">294</text>
+          <rect x="337" y="154.3" width="32" height="10.7" rx="4" fill="#0ea5e9" />
+          <text x="353" y="149" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284c7" font-family="JetBrains Mono">119</text>
+          <text x="317" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">FY25 (Audited)</text>
+
+          <!-- FY26 Group -->
+          <rect x="435" y="29.9" width="32" height="135.1" rx="4" fill="#0b192c" />
+          <text x="451" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b192c" font-family="JetBrains Mono">1,501</text>
+          <rect x="471" y="125.4" width="32" height="39.6" rx="4" fill="#10b981" />
+          <text x="487" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669" font-family="JetBrains Mono">440</text>
+          <rect x="507" y="145.0" width="32" height="20.0" rx="4" fill="#0ea5e9" />
+          <text x="523" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284c7" font-family="JetBrains Mono">223</text>
+          <text x="487" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">FY26 (Audited)</text>
+        </svg>
+      </div>
+
+      <!-- Audited Profit & Loss Table -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-3">A. Audited Profit &amp; Loss Statement (₹ Lakhs)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm min-w-[650px] border-collapse">
+            <thead>
+              <tr class="border-b-2 border-navy-900 text-slate-600 bg-slate-50">
+                <th class="py-2.5 px-3 font-bold text-slate-900">Particulars</th>
+                <th class="py-2.5 px-3 font-bold text-right">FY24</th>
+                <th class="py-2.5 px-3 font-bold text-right">FY25</th>
+                <th class="py-2.5 px-3 font-bold text-right text-navy-900">FY26</th>
+                <th class="py-2.5 px-3 font-bold pl-5">YoY / Analyst Note</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 tabular-nums">
+              <tr>
+                <td class="py-2 px-3 font-semibold text-slate-900">Revenue from Operations</td>
+                <td class="py-2 px-3 text-right font-mono">1,075.03</td>
+                <td class="py-2 px-3 text-right font-mono">1,314.20</td>
+                <td class="py-2 px-3 text-right font-mono font-bold text-navy-900">1,501.23</td>
+                <td class="py-2 px-3 pl-5 text-emerald-700 font-semibold">+14.2% YoY</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 text-slate-700">Other Income</td>
+                <td class="py-2 px-3 text-right font-mono">4.98</td>
+                <td class="py-2 px-3 text-right font-mono">7.75</td>
+                <td class="py-2 px-3 text-right font-mono">9.80</td>
+                <td class="py-2 px-3 pl-5 text-slate-500">Interest / misc. income</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="py-2 px-3 font-semibold text-slate-900">Total Income</td>
+                <td class="py-2 px-3 text-right font-mono font-semibold">1,080.01</td>
+                <td class="py-2 px-3 text-right font-mono font-semibold">1,321.95</td>
+                <td class="py-2 px-3 text-right font-mono font-bold text-navy-900">1,511.03</td>
+                <td class="py-2 px-3 pl-5 text-slate-600">+14.3% YoY</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 text-slate-700">Purchase of Stock-in-Trade</td>
+                <td class="py-2 px-3 text-right font-mono">332.96</td>
+                <td class="py-2 px-3 text-right font-mono">454.76</td>
+                <td class="py-2 px-3 text-right font-mono">452.27</td>
+                <td class="py-2 px-3 pl-5 text-slate-500">Flat YoY (-0.5%)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 text-slate-700">Changes in Inventories</td>
+                <td class="py-2 px-3 text-right font-mono">(62.95)</td>
+                <td class="py-2 px-3 text-right font-mono">(26.09)</td>
+                <td class="py-2 px-3 text-right font-mono">(3.36)</td>
+                <td class="py-2 px-3 pl-5 text-slate-500">Inventory buildup normalized</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 text-slate-700">Employee Benefit Expenses</td>
+                <td class="py-2 px-3 text-right font-mono">249.02</td>
+                <td class="py-2 px-3 text-right font-mono">331.25</td>
+                <td class="py-2 px-3 text-right font-mono">310.32</td>
+                <td class="py-2 px-3 pl-5 text-slate-500">-6.3% YoY in FY26</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 text-slate-700">Other Expenses</td>
+                <td class="py-2 px-3 text-right font-mono">250.73</td>
+                <td class="py-2 px-3 text-right font-mono">260.00</td>
+                <td class="py-2 px-3 text-right font-mono">301.72</td>
+                <td class="py-2 px-3 pl-5 text-slate-500">Field ops &amp; admin scaling</td>
+              </tr>
+              <tr class="bg-emerald-50/50">
+                <td class="py-2 px-3 font-bold text-emerald-950">EBITDA (excl. Other Income)</td>
+                <td class="py-2 px-3 text-right font-mono font-semibold">305.26 <span class="text-[10px] text-slate-500">(28.40%)</span></td>
+                <td class="py-2 px-3 text-right font-mono font-semibold">294.29 <span class="text-[10px] text-slate-500">(22.39%)</span></td>
+                <td class="py-2 px-3 text-right font-mono font-bold text-emerald-700">440.28 <span class="text-[10px] text-emerald-700">(29.33%)</span></td>
+                <td class="py-2 px-3 pl-5 text-emerald-700 font-semibold">+49.6% YoY (+694 bps)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 text-slate-700">Depreciation &amp; Amortization</td>
+                <td class="py-2 px-3 text-right font-mono">12.14</td>
+                <td class="py-2 px-3 text-right font-mono">50.89</td>
+                <td class="py-2 px-3 text-right font-mono font-semibold text-amber-700">127.74</td>
+                <td class="py-2 px-3 pl-5 text-amber-700 font-semibold">+151.0% YoY (10x FY24)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 text-slate-700">Finance Cost</td>
+                <td class="py-2 px-3 text-right font-mono">17.83</td>
+                <td class="py-2 px-3 text-right font-mono">9.98</td>
+                <td class="py-2 px-3 text-right font-mono">20.58</td>
+                <td class="py-2 px-3 pl-5 text-slate-500">New ₹1 Cr ICICI loan @ 14.5%</td>
+              </tr>
+              <tr class="bg-amber-50/60">
+                <td class="py-2 px-3 font-medium text-amber-900">Exceptional Items (IPO Expenses)</td>
+                <td class="py-2 px-3 text-right font-mono">—</td>
+                <td class="py-2 px-3 text-right font-mono font-semibold text-rose-700">(62.54)</td>
+                <td class="py-2 px-3 text-right font-mono">—</td>
+                <td class="py-2 px-3 pl-5 text-amber-900">FY24–25 DRHP returned by NSE</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold text-slate-900">Profit Before Tax (PBT)</td>
+                <td class="py-2 px-3 text-right font-mono">280.27</td>
+                <td class="py-2 px-3 text-right font-mono">178.63</td>
+                <td class="py-2 px-3 text-right font-mono font-bold text-navy-900">301.76</td>
+                <td class="py-2 px-3 pl-5 text-emerald-700 font-semibold">+68.9% YoY</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 text-slate-700">Net Tax Expense</td>
+                <td class="py-2 px-3 text-right font-mono">(76.52)</td>
+                <td class="py-2 px-3 text-right font-mono">(59.59)</td>
+                <td class="py-2 px-3 text-right font-mono">(79.24)</td>
+                <td class="py-2 px-3 pl-5 text-slate-500">Current + deferred tax</td>
+              </tr>
+              <tr class="bg-navy-900/5">
+                <td class="py-2.5 px-3 font-bold text-navy-900">Profit After Tax (PAT)</td>
+                <td class="py-2.5 px-3 text-right font-mono font-semibold">203.75 <span class="text-[10px] text-slate-500">(18.95%)</span></td>
+                <td class="py-2.5 px-3 text-right font-mono font-semibold">119.04 <span class="text-[10px] text-slate-500">(9.06%)</span></td>
+                <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">222.52 <span class="text-[10px] text-emerald-700">(14.82%)</span></td>
+                <td class="py-2.5 px-3 pl-5 text-emerald-700 font-semibold">+86.9% YoY</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold text-slate-900">Basic &amp; Diluted EPS (₹)</td>
+                <td class="py-2 px-3 text-right font-mono">₹2.09</td>
+                <td class="py-2 px-3 text-right font-mono">₹1.22</td>
+                <td class="py-2 px-3 text-right font-mono font-bold text-navy-900">₹2.27</td>
+                <td class="py-2 px-3 pl-5 text-slate-500">On 97,82,196 shares</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Audited Balance Sheet & Cash Flow + Analytical Ratios Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7">
+          <h3 class="text-base font-bold text-slate-900 mb-3">B. Balance Sheet &amp; Cash Flow Highlights (₹ Lakhs)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs min-w-[460px] border-collapse">
+              <thead>
+                <tr class="border-b-2 border-slate-300 text-slate-600 bg-slate-50">
+                  <th class="py-2 px-3 font-bold text-slate-900">Line Item</th>
+                  <th class="py-2 px-3 font-bold text-right">FY24</th>
+                  <th class="py-2 px-3 font-bold text-right">FY25</th>
+                  <th class="py-2 px-3 font-bold text-right text-navy-900">FY26</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 tabular-nums">
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Shareholders' Funds (Net Worth)</td>
+                  <td class="py-2 px-3 text-right font-mono">1,140.03</td>
+                  <td class="py-2 px-3 text-right font-mono">1,259.07</td>
+                  <td class="py-2 px-3 text-right font-mono font-bold text-navy-900">1,481.59</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3 pl-6 text-slate-500">Share Capital / Reserves &amp; Surplus</td>
+                  <td class="py-1.5 px-3 text-right font-mono text-slate-500">978.22 / 161.82</td>
+                  <td class="py-1.5 px-3 text-right font-mono text-slate-500">978.22 / 280.85</td>
+                  <td class="py-1.5 px-3 text-right font-mono text-slate-500">978.22 / 503.37</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 text-slate-800">Total Borrowings (LT: ₹85.35L | ST: ₹129.03L)</td>
+                  <td class="py-2 px-3 text-right font-mono">(13.24)</td>
+                  <td class="py-2 px-3 text-right font-mono">117.42</td>
+                  <td class="py-2 px-3 text-right font-mono font-semibold">214.38</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 text-slate-800">Property, Plant &amp; Equipment (Net Block)</td>
+                  <td class="py-2 px-3 text-right font-mono">17.22</td>
+                  <td class="py-2 px-3 text-right font-mono font-semibold text-navy-900">597.75</td>
+                  <td class="py-2 px-3 text-right font-mono font-semibold text-navy-900">573.28</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 text-slate-800">Intangibles Under Dev. (Himalaya Drone)</td>
+                  <td class="py-2 px-3 text-right font-mono">—</td>
+                  <td class="py-2 px-3 text-right font-mono">—</td>
+                  <td class="py-2 px-3 text-right font-mono font-semibold">45.67</td>
+                </tr>
+                <tr class="bg-emerald-50/60">
+                  <td class="py-2 px-3 font-semibold text-emerald-950">Long-Term Loans &amp; Adv. (Land Advance)</td>
+                  <td class="py-2 px-3 text-right font-mono text-rose-700">600.00</td>
+                  <td class="py-2 px-3 text-right font-mono text-rose-700">600.00</td>
+                  <td class="py-2 px-3 text-right font-mono font-bold text-emerald-700">— (RECOVERED)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 text-slate-800">Trade Receivables</td>
+                  <td class="py-2 px-3 text-right font-mono">83.06</td>
+                  <td class="py-2 px-3 text-right font-mono">418.89</td>
+                  <td class="py-2 px-3 text-right font-mono">374.87</td>
+                </tr>
+                <tr class="bg-sky-50/50">
+                  <td class="py-2 px-3 font-semibold text-slate-900">Cash &amp; Cash Equivalents (Deposits: ₹544.97L)</td>
+                  <td class="py-2 px-3 text-right font-mono">281.09</td>
+                  <td class="py-2 px-3 text-right font-mono">26.10</td>
+                  <td class="py-2 px-3 text-right font-mono font-bold text-sky-700">592.36</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Total Assets / Liabilities</td>
+                  <td class="py-2 px-3 text-right font-mono font-semibold">1,275.51</td>
+                  <td class="py-2 px-3 text-right font-mono font-semibold">1,974.17</td>
+                  <td class="py-2 px-3 text-right font-mono font-bold text-navy-900">1,858.68</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-emerald-900">Operating Cash Flow (OCF)</td>
+                  <td class="py-2 px-3 text-right font-mono">168.26</td>
+                  <td class="py-2 px-3 text-right font-mono">248.85</td>
+                  <td class="py-2 px-3 text-right font-mono font-bold text-emerald-700">580.38</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 text-slate-800">Capex (Property, Plant &amp; Equipment)</td>
+                  <td class="py-2 px-3 text-right font-mono">(611.91)</td>
+                  <td class="py-2 px-3 text-right font-mono">(631.75)</td>
+                  <td class="py-2 px-3 text-right font-mono">(148.73)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <h3 class="text-base font-bold text-slate-900 mb-3">C. Analytical Ratios (Note 30/31)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b-2 border-slate-300 text-slate-600 bg-slate-50">
+                  <th class="py-2 px-3 font-bold text-slate-900">Ratio</th>
+                  <th class="py-2 px-3 font-bold text-right">FY24</th>
+                  <th class="py-2 px-3 font-bold text-right">FY25</th>
+                  <th class="py-2 px-3 font-bold text-right text-navy-900">FY26</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 tabular-nums">
+                <tr>
+                  <td class="py-2.5 px-3 font-medium text-slate-800">Current Ratio</td>
+                  <td class="py-2.5 px-3 text-right font-mono">4.38x</td>
+                  <td class="py-2.5 px-3 text-right font-mono text-amber-700">0.91x</td>
+                  <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">4.42x</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-medium text-slate-800">Debt-to-Equity</td>
+                  <td class="py-2.5 px-3 text-right font-mono">(0.01)x</td>
+                  <td class="py-2.5 px-3 text-right font-mono">0.09x</td>
+                  <td class="py-2.5 px-3 text-right font-mono font-semibold">0.14x</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-medium text-slate-800">DSCR</td>
+                  <td class="py-2.5 px-3 text-right font-mono">(17.65)x</td>
+                  <td class="py-2.5 px-3 text-right font-mono">1.53x</td>
+                  <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">2.19x</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-medium text-slate-800">Return on Equity (RoE)</td>
+                  <td class="py-2.5 px-3 text-right font-mono">32%</td>
+                  <td class="py-2.5 px-3 text-right font-mono">10%</td>
+                  <td class="py-2.5 px-3 text-right font-mono font-bold text-navy-900">16%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-medium text-slate-800">Return on Capital Employed (RoCE)</td>
+                  <td class="py-2.5 px-3 text-right font-mono">26%</td>
+                  <td class="py-2.5 px-3 text-right font-mono">15%</td>
+                  <td class="py-2.5 px-3 text-right font-mono font-bold text-navy-900">20%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-medium text-slate-800">Trade Receivables Turnover</td>
+                  <td class="py-2.5 px-3 text-right font-mono">13.49x</td>
+                  <td class="py-2.5 px-3 text-right font-mono">5.24x</td>
+                  <td class="py-2.5 px-3 text-right font-mono text-amber-700 font-semibold">3.78x</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-medium text-slate-800">Net Profit Ratio</td>
+                  <td class="py-2.5 px-3 text-right font-mono">19%</td>
+                  <td class="py-2.5 px-3 text-right font-mono">9%</td>
+                  <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">15%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE MARGIN & REVENUE MIX SANDBOX -->
+    <section id="sandbox" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-navy-700">Section 06</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Interactive Margin &amp; Revenue Mix Sandbox</h2>
+          <p class="text-sm text-slate-600 mt-1">Defaults to <strong>FY26 audited revenue (₹1,501.23 L)</strong> and <strong>29.33% EBITDA margin</strong>. Stress-test FY29E outcomes below.</p>
+        </div>
+        <span id="sandbox-verdict" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 self-start md:self-auto">
+          Margin Holds — Strong Case
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Sliders -->
+        <div class="lg:col-span-6 space-y-6 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <div>
+            <div class="flex justify-between text-sm font-semibold text-slate-800 mb-2">
+              <label for="slider-growth">Revenue Growth Rate (FY27–FY29E CAGR)</label>
+              <span id="val-growth" class="font-mono text-navy-900 bg-white px-2.5 py-0.5 rounded border border-slate-200">20%</span>
+            </div>
+            <input id="slider-growth" type="range" min="5" max="50" step="1" value="20" class="w-full" oninput="updateSandbox()" />
+            <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+              <span>5% (Slow)</span>
+              <span>20% (Base)</span>
+              <span>50% (Hyper)</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm font-semibold text-slate-800 mb-2">
+              <label for="slider-margin">Operating (EBITDA) Margin Assumption</label>
+              <span id="val-margin" class="font-mono text-navy-900 bg-white px-2.5 py-0.5 rounded border border-slate-200">29.3%</span>
+            </div>
+            <input id="slider-margin" type="range" min="10" max="40" step="0.1" value="29.3" class="w-full" oninput="updateSandbox()" />
+            <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+              <span>10% (Trading)</span>
+              <span>29.3% (FY26 Audited)</span>
+              <span>40% (Scale DaaS)</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Base year = <strong>FY26 Audited Revenue (₹1,501.23 L)</strong>. Deducts estimated FY26-level D&amp;A + finance cost (~₹148 L floor scaling slightly with revenue) and ~25% effective tax rate.
+          </p>
+        </div>
+
+        <!-- Output Cards -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-navy-900 text-white">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">FY29E Revenue</div>
+            <div id="out-rev" class="text-2xl font-mono font-bold tabular-nums mt-2">₹2,594 L</div>
+            <div class="text-[11px] text-emerald-400 mt-1 font-mono">From ₹1,501L FY26</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">FY29E EBITDA</div>
+            <div id="out-ebitda" class="text-2xl font-mono font-bold tabular-nums text-navy-900 mt-2">₹760 L</div>
+            <div id="out-ebitda-sub" class="text-[11px] text-slate-500 mt-1 font-mono">At 29.3% margin</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[11px] uppercase tracking-wider text-emerald-800">Est. FY29E PAT</div>
+            <div id="out-pat" class="text-2xl font-mono font-bold tabular-nums text-emerald-700 mt-2">₹459 L</div>
+            <div class="text-[11px] text-emerald-700 mt-1 font-mono">~25% eff. tax</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CATALYSTS, GOVERNANCE WATCHPOINTS & KEY RISKS MATRIX -->
+    <section id="catalysts" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Catalysts & Positives -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Section 07: Growth Catalysts &amp; Audited Positives</h2>
+        </div>
+        <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+          <li class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
+            <strong class="text-emerald-900 block">₹600 L Land Advance Fully Recovered (FY26)</strong>
+            Eliminated the biggest historical balance sheet red flag, lifting OCF to <strong>₹580.38 L</strong> and cash/bank deposits to <strong>₹592.36 L</strong> (₹544.97 L in deposits).
+          </li>
+          <li class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
+            <strong class="text-emerald-900 block">DaaS Fleet Deployed &amp; Operating Leverage</strong>
+            Net PPE jumped from ₹17.22 L (FY24) to ₹597.75 L (FY25) and ₹573.28 L (FY26), plus <strong>₹45.67 L</strong> in Himalaya Drone intangible development. EBITDA margin held at <strong>29.33%</strong>.
+          </li>
+          <li class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
+            <strong class="text-emerald-900 block">10-Year Fisheries Contract &amp; IFFCO Tie-Up</strong>
+            Multi-year coastal surveillance visibility (720 km Maharashtra coast) and 1-lakh-acre agri spraying agreement across 4 states.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Governance Watchpoints & Key Risks -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Governance Watchpoints &amp; Key Risks</h2>
+        </div>
+        <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+          <li class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-100">
+            <strong class="text-rose-900 block">FY24–25 DRHP Returned by NSE</strong>
+            ₹62.54 L in IPO expenses (₹12.98 L ROC/depository + ₹49.56 L professional fees) charged as an Exceptional Item in FY25.
+          </li>
+          <li class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-100">
+            <strong class="text-rose-900 block">Director Remuneration Limit Breach (FY26)</strong>
+            Whole-Time Directors' remuneration totaled <strong>₹55.00 L</strong> (Note 26 shows ₹53.37 L), exceeding Section 197 / Schedule V (10% of net profits) cap; requires recovery or shareholder special resolution.
+          </li>
+          <li class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-100">
+            <strong class="text-amber-900 block">Promoter Stake Changes (FY26) &amp; New Debt</strong>
+            Bhushan Khomane <strong>33.20% → 29.16%</strong>, Satyawan Jadhav <strong>14.14% → 12.34%</strong>, Sharmin Inamdar 22.59% → 22.65%, while Parag Rathi rose <strong>4.60% → 7.26%</strong>. New <strong>₹1 Cr unsecured ICICI loan @ 14.50% p.a.</strong> (48-month EMI).
+          </li>
+          <li class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-100">
+            <strong class="text-amber-900 block">Depreciation Drag &amp; Receivables</strong>
+            Depreciation surged <strong>10×</strong> (₹12.14 L FY24 → ₹127.74 L FY26), compressing PAT margin to 14.82%. Receivables turnover slowed from 13.49× (FY24) to <strong>3.78× (FY26)</strong>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+      <span class="font-semibold text-slate-700">Schnell Drone Technologies Ltd. — Interactive Equity Research &amp; Business Architecture Report</span>
+      <span>Source: Audited Statutory Reports (FY24–FY26, Malani Somani Chandak &amp; Associates) &amp; DRHP. Not SEBI-registered advice.</span>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Two-Layer Business Model Switcher
+    function switchLayer(layer) {
+      const btnA = document.getElementById('btn-layer-a');
+      const btnB = document.getElementById('btn-layer-b');
+      const panelA = document.getElementById('panel-layer-a');
+      const panelB = document.getElementById('panel-layer-b');
+
+      if (layer === 'A') {
+        btnA.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm';
+        btnB.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+        panelA.classList.remove('hidden');
+        panelB.classList.add('hidden');
+      } else {
+        btnB.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm';
+        btnA.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+        panelB.classList.remove('hidden');
+        panelA.classList.add('hidden');
+      }
+    }
+
+    // 2. Ecosystem Cash-Flow Toggle
+    function toggleCashFlow() {
+      const container = document.getElementById('flow-container');
+      const label = document.getElementById('flow-label');
+      const dot = document.getElementById('flow-dot');
+      const btn = document.getElementById('toggle-flow-btn');
+
+      const active = container.classList.toggle('flow-active');
+      if (active) {
+        label.textContent = 'Animate Cash Flow: ON';
+        dot.classList.add('animate-pulse');
+        btn.classList.replace('bg-slate-600', 'bg-emerald-600');
+        btn.classList.replace('hover:bg-slate-700', 'hover:bg-emerald-700');
+      } else {
+        label.textContent = 'Animate Cash Flow: OFF';
+        dot.classList.remove('animate-pulse');
+        btn.classList.replace('bg-emerald-600', 'bg-slate-600');
+        btn.classList.replace('hover:bg-emerald-700', 'hover:bg-slate-700');
+      }
+    }
+
+    // 3. Interactive Ecosystem Node Drawer Data (Updated FY26)
+    const NODE_DATA = {
+      promoters: {
+        badge: 'FY26 OWNERSHIP',
+        title: 'Promoters & Key Shareholders',
+        desc: 'FY26 audited changes: Bhushan Khomane reduced from 33.20% to 29.16%, Satyawan Jadhav from 14.14% to 12.34%, and Sharmin Inamdar edged up from 22.59% to 22.65%. Parag Rathi increased from 4.60% to 7.26%.',
+        flow: 'Equity Base: ₹978.22 L (97.82L sh)',
+        term: 'DRHP returned by NSE in FY24–25',
+        watch: 'Director rem. breached Sec. 197 cap'
+      },
+      sdtl: {
+        badge: 'CORE HUB',
+        title: 'Schnell Drone Technologies Ltd. (SDTL)',
+        desc: 'Pune-based drone ecosystem operator now running a ₹573.28 L net PPE fleet (vs ₹17.22 L in FY24). FY26 recovered ₹600 L land advance, boosting cash & deposits to ₹592.36 L.',
+        flow: 'OCF: ₹580.38 L | Capex: ₹148.73 L',
+        term: 'Net Worth: ₹1,481.59 L | D/E: 0.14x',
+        watch: '₹1 Cr unsecured ICICI loan @ 14.5%'
+      },
+      clients: {
+        badge: 'MONEY IN',
+        title: 'Govt / IFFCO & Enterprise Clients',
+        desc: 'Revenue comes from long-term tenders (Maharashtra Dept. of Fisheries), co-op tie-ups (IFFCO 1-lakh-acre agri spraying), GIS mapping projects, and ideaForge service fees.',
+        flow: 'Clients → SDTL (FY26: ₹1,501.23 L)',
+        term: 'Trade Receivables: ₹374.87 L',
+        watch: 'Receivables turnover slowed to 3.78x'
+      },
+      vendors: {
+        badge: 'MONEY OUT',
+        title: 'Hardware & Software Vendors',
+        desc: 'SDTL relies on external OEMs (ideaForge, Gadfin, Drogo) and global GIS software vendors. FY26 purchases of stock-in-trade totaled ₹452.27 L.',
+        flow: 'SDTL → Vendors (₹452.27 L FY26)',
+        term: 'Non-exclusive / annual renewals',
+        watch: 'High vendor dependency risk'
+      },
+      ideaforge: {
+        badge: 'VENDOR TRAP',
+        title: 'ideaForge (Non-Compete Trap)',
+        desc: 'SDTL’s primary hardware partner. SDTL acts as a non-exclusive reseller and handles field repairs, demos, and pilot training across India.',
+        flow: 'SDTL → ideaForge',
+        term: '5-yr Reseller | 1-yr Service',
+        watch: '6-month post-term non-compete clause'
+      },
+      software: {
+        badge: 'SOFTWARE',
+        title: 'Blue Marble / Avenza / Agisoft',
+        desc: 'Global GIS and photogrammetry software vendors (USA, Canada, Russia) used both for reselling licenses and for SDTL’s internal mapping data processing.',
+        flow: 'SDTL → Software Vendors',
+        term: '1-year renewable licenses',
+        watch: 'Renewal terms controlled by vendors'
+      },
+      gadfin: {
+        badge: 'LOGISTICS UAV',
+        title: 'Gadfin (Israel)',
+        desc: 'Supplier of 2 Spirit-One HD Hydrogen fuel-cell logistics drones (9 kg payload, 250 km range) intended for urgent organ transport and border medical supplies.',
+        flow: 'SDTL → Gadfin (DRHP est. ₹730.3L)',
+        term: 'Import quotation',
+        watch: 'Needs confirmed commercial orders'
+      },
+      drogo: {
+        badge: 'AGRI FLEET',
+        title: 'Drogo Drones Pvt. Ltd.',
+        desc: 'Domestic supplier of 80 Krishi 3 Pro agricultural spraying drones (plus batteries & carrying boxes) dedicated to fulfilling the IFFCO 1-lakh-acre agreement.',
+        flow: 'SDTL → Drogo (DRHP est. ₹560.0L)',
+        term: 'Procurement / fleet ops',
+        watch: 'Monsoon caps flying to 9–10 mo/yr'
+      }
+    };
+
+    function selectNode(key) {
+      const data = NODE_DATA[key];
+      if (!data) return;
+      document.getElementById('node-badge').textContent = data.badge;
+      document.getElementById('node-title').textContent = data.title;
+      document.getElementById('node-desc').textContent = data.desc;
+      document.getElementById('node-meta').innerHTML = `
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Cash Flow / Base</span>
+          <span class="font-mono text-amber-300 text-right">${data.flow}</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Contract / Balance</span>
+          <span class="text-slate-200 text-right">${data.term}</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Analyst Watchpoint</span>
+          <span class="text-rose-300 text-right">${data.watch}</span>
+        </div>
+      `;
+    }
+
+    // 4. Interactive Drone Fleet Explorer
+    const DRONE_DATA = {
+      q6: {
+        label: 'Q6 Mapping',
+        supplier: 'ideaForge Technology Ltd.',
+        status: 'Core Mapping Fleet',
+        statusClass: 'bg-emerald-100 text-emerald-800',
+        name: 'Model Q6 Mapping Drone',
+        units: '15 units',
+        cost: '₹324.9L',
+        use: 'Captures overlapping aerial photos stitched via photogrammetry (Agisoft Metashape + Global Mapper) into centimeter-accurate 3D maps, land records (SVAMITVA), municipal property tax surveys, and water-resource layouts.',
+        specs: 'High-precision GIS photogrammetry payload; supports ORI, 3D point clouds & DEM/DTM processing. FY26 also tracks ₹45.67 L in Himalaya Drone intangible assets under development.'
+      },
+      switch: {
+        label: 'M-IF11000 Switch',
+        supplier: 'ideaForge Technology Ltd.',
+        status: '10-Yr Contract Asset',
+        statusClass: 'bg-sky-100 text-sky-800',
+        name: 'M-IF11000 Switch Surveillance UAV',
+        units: '7 units',
+        cost: '₹739.9L',
+        use: 'Dedicated to SDTL’s 10-year Maharashtra Department of Fisheries contract for 24×7 deep-sea coastal surveillance of fishing trawlers up to 12 nautical miles offshore.',
+        specs: 'Autonomous VTOL, 90-min flight time, 15 km live video link, withstands up to 40 km/h in-flight sea winds.'
+      },
+      q4i: {
+        label: 'Q4i Multispectral',
+        supplier: 'ideaForge Technology Ltd.',
+        status: 'Precision Agri Data',
+        statusClass: 'bg-indigo-100 text-indigo-800',
+        name: 'Model Q4i Multispectral Drone',
+        units: '15 units',
+        cost: '₹327.1L',
+        use: 'Surveys farms using infrared/multispectral bands invisible to the human eye to spot early-stage crop diseases, plant stress, and estimate yields across large acreage.',
+        specs: '4-band multispectral photogrammetry payload; pairs with Krishi 3 Pro spraying drones for end-to-end precision farming.'
+      },
+      spirit: {
+        label: 'Spirit-One Hydrogen',
+        supplier: 'Gadfin (Israel)',
+        status: 'Speculative Logistics',
+        statusClass: 'bg-amber-100 text-amber-800',
+        name: 'Spirit-One HD Hydrogen Drone',
+        units: '2 units',
+        cost: '₹730.3L',
+        use: 'Long-range urgent logistics drone designed for time-critical transport of human organs, emergency medical supplies, and defense supplies to forward border posts.',
+        specs: 'Hydrogen fuel-cell powered, 9 kg payload capacity, 250 km flight range at 110 km/h cruise speed (~₹3.65 Cr landed cost per unit).'
+      },
+      krishi: {
+        label: 'Krishi 3 Pro Agri',
+        supplier: 'Drogo Drones Pvt. Ltd.',
+        status: 'IFFCO 1-Lakh-Acre Fleet',
+        statusClass: 'bg-emerald-100 text-emerald-800',
+        name: 'Krishi 3 Pro Agri Drone',
+        units: '80 units',
+        cost: '₹560.0L',
+        use: 'Uniform, low-altitude spraying of IFFCO liquid nano-fertilizers, biopesticides, and agro-chemicals across 1 lakh acres in Maharashtra, Telangana, Gujarat, and Karnataka.',
+        specs: 'Reduces manual labor, water usage, and chemical exposure; includes 320 battery sets & 80 carrying boxes.'
+      }
+    };
+
+    function selectDrone(key) {
+      const d = DRONE_DATA[key];
+      if (!d) return;
+
+      document.querySelectorAll('.drone-btn').forEach(btn => {
+        btn.className = 'drone-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200';
+      });
+      const activeBtn = document.getElementById('btn-drone-' + key);
+      if (activeBtn) {
+        activeBtn.className = 'drone-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-navy-900 text-white border border-navy-900 shadow-sm';
+      }
+
+      document.getElementById('path-drone-label').textContent = d.label;
+      document.getElementById('drone-supplier-badge').textContent = d.supplier;
+      const statusEl = document.getElementById('drone-status-badge');
+      statusEl.textContent = d.status;
+      statusEl.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold ' + d.statusClass;
+      document.getElementById('drone-name').textContent = d.name;
+      document.getElementById('drone-units').textContent = d.units;
+      document.getElementById('drone-cost').textContent = d.cost;
+      document.getElementById('drone-use').textContent = d.use;
+      document.getElementById('drone-specs').textContent = d.specs;
+    }
+
+    // 5. Interactive Margin & Revenue Mix Sandbox (FY26 Audited Defaults)
+    function updateSandbox() {
+      const growth = parseFloat(document.getElementById('slider-growth').value);
+      const margin = parseFloat(document.getElementById('slider-margin').value);
+
+      document.getElementById('val-growth').textContent = growth + '%';
+      document.getElementById('val-margin').textContent = margin.toFixed(1) + '%';
+
+      const baseRev = 1501.23; // FY26 Audited Revenue (₹ Lakhs)
+      const fy29Rev = baseRev * Math.pow(1 + growth / 100, 3);
+      const fy29Ebitda = fy29Rev * (margin / 100);
+      const depAndInt = Math.max(148.32, fy29Ebitda * 0.22); // Anchored to FY26 D&A (127.74) + Fin (20.58)
+      const pbt = Math.max(0, fy29Ebitda - depAndInt);
+      const pat = pbt * 0.75; // ~25% effective tax rate
+
+      document.getElementById('out-rev').textContent = '₹' + Math.round(fy29Rev).toLocaleString('en-IN') + ' L';
+      document.getElementById('out-ebitda').textContent = '₹' + Math.round(fy29Ebitda).toLocaleString('en-IN') + ' L';
+      document.getElementById('out-ebitda-sub').textContent = 'At ' + margin.toFixed(1) + '% margin';
+      document.getElementById('out-pat').textContent = '₹' + Math.round(pat).toLocaleString('en-IN') + ' L';
+
+      const verdict = document.getElementById('sandbox-verdict');
+      if (margin >= 25) {
+        verdict.textContent = 'Margin Holds — Strong Case';
+        verdict.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 self-start md:self-auto';
+      } else if (margin >= 18) {
+        verdict.textContent = 'Moderate Margin — Monitor D&A';
+        verdict.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-300 self-start md:self-auto';
+      } else {
+        verdict.textContent = 'Margin Compression — Watch Valuation';
+        verdict.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 self-start md:self-auto';
+      }
+    }
+
+    // 6. Interactive Industry Overview Chart.js (DRHP Reference)
+    let industryChartInstance = null;
+
+    const INDUSTRY_DATASETS = {
+      segments: {
+        title: 'Global Segment Growth (2027 vs 2030, $Bn)',
+        caption: 'Source: 1Lattice Drone Industry Report (2023) cited in SDTL DRHP. Enterprise ($20.8B→$28.0B), Defence ($17.1B→$23.0B, ~11% CAGR), Consumer ($5.5B→$6.6B, 9% CAGR 2023–30), Passenger ($0.2B→$0.7B).',
+        labels: ['Enterprise', 'Defence', 'Consumer', 'Passenger'],
+        labelA: '2027E ($Bn)',
+        dataA: [20.8, 17.1, 5.5, 0.2],
+        labelB: '2030E ($Bn)',
+        dataB: [28.0, 23.0, 6.6, 0.7]
+      },
+      geo: {
+        title: 'Global Drone Market by Geography (2025 vs 2030, $Bn)',
+        caption: 'Source: Statista (2020–2030) cited in SDTL DRHP. Asia-Pacific ($12B→$30B) is the fastest-growing major region; Europe, Middle East, and Rest of the World show steady expansion.',
+        labels: ['United States', 'Asia-Pacific', 'Europe / Middle East / RoW*'],
+        labelA: '2025E ($Bn)',
+        dataA: [16.0, 12.0, 13.0],
+        labelB: '2030E ($Bn)',
+        dataB: [34.0, 30.0, 26.0]
+      }
+    };
+
+    function renderIndustryChart(mode) {
+      const canvas = document.getElementById('industryChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const cfg = INDUSTRY_DATASETS[mode];
+
+      document.getElementById('industry-chart-title').textContent = cfg.title;
+      document.getElementById('industry-chart-caption').textContent = cfg.caption;
+
+      if (industryChartInstance) {
+        industryChartInstance.destroy();
+      }
+
+      industryChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: cfg.labels,
+          datasets: [
+            {
+              label: cfg.labelA,
+              data: cfg.dataA,
+              backgroundColor: '#0b192c',
+              borderRadius: 6,
+              maxBarThickness: 42
+            },
+            {
+              label: cfg.labelB,
+              data: cfg.dataB,
+              backgroundColor: '#10b981',
+              borderRadius: 6,
+              maxBarThickness: 42
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: {
+                boxWidth: 12,
+                font: { family: 'Inter, sans-serif', size: 11, weight: '600' },
+                color: '#334155'
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: $${ctx.parsed.y} Bn`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'Inter, sans-serif', size: 11, weight: '600' }, color: '#334155' }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#e2e8f0', borderDash: [4, 4] },
+              ticks: {
+                font: { family: 'JetBrains Mono, monospace', size: 10 },
+                color: '#64748b',
+                callback: (v) => '$' + v + 'B'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function switchIndustryChart(mode) {
+      const btnSeg = document.getElementById('btn-ind-seg');
+      const btnGeo = document.getElementById('btn-ind-geo');
+
+      if (mode === 'segments') {
+        btnSeg.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-navy-900 text-white shadow-sm';
+        btnGeo.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+      } else {
+        btnGeo.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-navy-900 text-white shadow-sm';
+        btnSeg.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+      }
+      renderIndustryChart(mode);
+    }
+
+    // Initialize Sandbox & Industry Chart on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSandbox();
+      renderIndustryChart('segments');
+    });
+  </script>
+</body>
+</html>
