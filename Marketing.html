@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Outreach SOP & CRM Dashboard</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS for Excel (.xlsx / .csv) Import & Export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-fade-in { animation: fadeIn 0.15s ease-out; }
+    .animate-slide-up { animation: slideUp 0.2s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold text-slate-900 leading-tight">Outreach SOP & CRM</h1>
+            <p class="text-xs text-slate-500">B2B Company Tracker &bull; <span id="todayLabel"></span></p>
+          </div>
+        </div>
+
+        <!-- View Tabs -->
+        <nav class="flex flex-wrap items-center bg-slate-100 p-1 rounded-xl self-start md:self-auto gap-0.5" role="tablist">
+          <button
+            id="tabManager"
+            onclick="switchView('manager')"
+            class="px-3 py-1.5 text-sm font-semibold rounded-lg transition-all bg-white text-indigo-700 shadow-sm flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            Manager View
+            <span id="badgeDueToday" class="ml-0.5 inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-800">0</span>
+          </button>
+          <button
+            id="tabCompanies"
+            onclick="switchView('companies')"
+            class="px-3 py-1.5 text-sm font-medium rounded-lg transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />
+            </svg>
+            All Companies
+            <span id="badgeTotal" class="ml-0.5 inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-slate-200 text-slate-700">0</span>
+          </button>
+          <button
+            id="tabSop"
+            onclick="switchView('sop')"
+            class="px-3 py-1.5 text-sm font-medium rounded-lg transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            SOP Reference
+          </button>
+        </nav>
+
+        <!-- Primary Action Button -->
+        <div class="flex items-center gap-2">
+          <button
+            onclick="openEntryModal()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            + Add Company
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Excel Sync Banner -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold text-slate-900">Excel (.xlsx / .csv) Sync & Auto-Save</h2>
+            <p class="text-xs text-slate-500 mt-0.5 max-w-2xl">
+              Use <strong>Import</strong> and <strong>Export</strong> to stay synced with your master Excel sheet. All changes auto-save in your browser storage in between.
+              <span id="lastSavedText" class="text-emerald-600 font-medium ml-1"></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <input
+            type="file"
+            id="excelFileInput"
+            accept=".xlsx,.xls,.csv"
+            class="hidden"
+            onchange="handleFileImport(event)"
+          />
+          <button
+            onclick="document.getElementById('excelFileInput').click()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors"
+          >
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Import Excel / CSV
+          </button>
+          <button
+            onclick="exportToExcel()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Export to Excel (.xlsx)
+          </button>
+          <button
+            onclick="downloadTemplate()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-lg transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Sample Template
+          </button>
+          <button
+            onclick="confirmClearData()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-rose-600 bg-white border border-rose-200 hover:bg-rose-50 rounded-lg transition-colors"
+            title="Clear all records"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            Clear
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: MANAGER VIEW (TODAY'S TASKS) -->
+    <div id="viewManager" class="space-y-6">
+
+      <!-- KPI Summary Cards -->
+      <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Companies</p>
+          <p id="kpiTotal" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+          <p class="text-xs text-slate-400 mt-1">In master log</p>
+        </div>
+        <div class="bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm">
+          <p class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Active (ON)</p>
+          <p id="kpiOn" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+          <p class="text-xs text-emerald-600/80 mt-1">Open outreach</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <p class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Inactive (OFF)</p>
+          <p id="kpiOff" class="text-2xl font-bold text-slate-600 mt-1">0</p>
+          <p class="text-xs text-slate-400 mt-1">Paused / closed</p>
+        </div>
+        <div class="bg-white border border-amber-200 rounded-2xl p-4 shadow-sm ring-1 ring-amber-50">
+          <p class="text-xs font-semibold text-amber-700 uppercase tracking-wider">Due Today</p>
+          <p id="kpiToday" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+          <p class="text-xs text-amber-600/80 mt-1">Action needed today</p>
+        </div>
+        <div class="bg-white border border-rose-200 rounded-2xl p-4 shadow-sm ring-1 ring-rose-50 col-span-2 sm:col-span-1">
+          <p class="text-xs font-semibold text-rose-700 uppercase tracking-wider">Overdue</p>
+          <p id="kpiOverdue" class="text-2xl font-bold text-rose-600 mt-1">0</p>
+          <p class="text-xs text-rose-600/80 mt-1">Past follow-up date</p>
+        </div>
+      </section>
+
+      <!-- Today's Follow-Up Tasks -->
+      <section class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              Today's Follow-Up Tasks
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Active (ON) companies scheduled for follow-up today. Mark done or reschedule in one click.</p>
+          </div>
+          <button
+            onclick="copyDailySummary()"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-xl transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            Copy Today's Summary
+          </button>
+        </div>
+        <div id="todayTasksGrid" class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-2 gap-4 bg-slate-50/40"></div>
+      </section>
+
+      <!-- Overdue Follow-Ups -->
+      <section class="bg-white border border-rose-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-rose-50/60 border-b border-rose-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-rose-900 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              Overdue Follow-Ups
+            </h2>
+            <p class="text-xs text-rose-700/80 mt-0.5">Active (ON) companies past their follow-up date.</p>
+          </div>
+          <span id="overdueCountPill" class="px-2.5 py-1 text-xs font-bold rounded-full bg-rose-100 text-rose-700">0 overdue</span>
+        </div>
+        <div id="overdueTasksGrid" class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-2 gap-4 bg-rose-50/20"></div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: ALL COMPANIES / OUTREACH LOG -->
+    <div id="viewCompanies" class="hidden space-y-4">
+      <!-- Filters Bar -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Search</label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                type="text"
+                id="searchInput"
+                oninput="renderAll()"
+                placeholder="Company, industry, contact, referral..."
+                class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
+              />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Status</label>
+            <select
+              id="filterStatus"
+              onchange="renderAll()"
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+            >
+              <option value="">All Statuses</option>
+              <option value="On">On</option>
+              <option value="Off">Off</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Channel</label>
+            <select
+              id="filterChannel"
+              onchange="renderAll()"
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+            >
+              <option value="">All Channels</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="In person">In person</option>
+              <option value="Referral">Referral</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Master Companies Table -->
+      <section class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+          <p class="text-sm font-semibold text-slate-800">
+            Showing <span id="filteredCount" class="text-indigo-600 font-bold">0</span> companies
+          </p>
+          <button
+            onclick="resetFilters()"
+            class="text-xs font-medium text-slate-500 hover:text-indigo-600 transition-colors"
+          >
+            Reset Filters
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Company Name</th>
+                <th class="py-3 px-4">Industry & Revenue</th>
+                <th class="py-3 px-4">Contact Person</th>
+                <th class="py-3 px-4">Channel & Referred By</th>
+                <th class="py-3 px-4">Discussion & Response</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Next Follow-Up</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="allCompaniesBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 3: SOP REFERENCE TAB -->
+    <div id="viewSop" class="hidden space-y-5">
+      <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h2 class="text-lg font-bold text-slate-900">Marketing Outreach SOP — Quick Reference</h2>
+          <p class="text-sm text-slate-500 mt-1">Consistent workflow for logging company outreach, tracking referrals, and managing daily follow-ups.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">1</span>
+              Daily Workflow
+            </h3>
+            <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
+              <li><strong>Morning Check (10 min):</strong> Open <em>Manager View</em>, clear all <strong>Overdue</strong> and <strong>Due Today</strong> cards first.</li>
+              <li><strong>Log Immediately:</strong> Add the <strong>Company Name</strong>, <strong>Industry</strong>, and estimated <strong>Revenue</strong> along with the contact person.</li>
+              <li><strong>Record Channel Accurately:</strong> Pick <em>LinkedIn</em>, <em>In person</em>, or <em>Referral</em>. If Referral, always enter who referred them.</li>
+              <li><strong>Set Next Action & Date:</strong> Every <strong>On</strong> company must have a Next Follow-Up Date.</li>
+              <li><strong>End of Day:</strong> Click <em>Export to Excel (.xlsx)</em> to save a backup and <em>Copy Today's Summary</em> to update the manager.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center">2</span>
+              Status & Channel Rules
+            </h3>
+            <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
+              <p><span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mr-1">On</span> Active company in the outreach pipeline. Appears in Manager View when due.</p>
+              <p><span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-300 mr-1">Off</span> Paused, not interested, or closed. Hidden from Today's Tasks & Overdue alerts.</p>
+              <p class="pt-1 border-t border-slate-200"><strong>Channels:</strong> Only <em>LinkedIn</em>, <em>In person</em>, and <em>Referral</em> are used. When Channel is <strong>Referral</strong>, the <em>Referred By</em> field appears and is required; otherwise it automatically saves as <code>NA</code>.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 md:col-span-2">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 text-xs font-bold flex items-center justify-center">3</span>
+              Follow-Up Cadence
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+              <div class="bg-white border border-slate-200 rounded-lg p-3">
+                <p class="font-bold text-slate-800">No Response (1st)</p>
+                <p class="text-slate-500 mt-1">Follow up in <strong>2–3 business days</strong>.</p>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-lg p-3">
+                <p class="font-bold text-slate-800">No Response (2nd)</p>
+                <p class="text-slate-500 mt-1">Follow up in <strong>5–7 days</strong> with a brief value note.</p>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-lg p-3">
+                <p class="font-bold text-slate-800">Sent Info / Deck</p>
+                <p class="text-slate-500 mt-1">Check back in <strong>3–4 days</strong> to confirm review.</p>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-lg p-3">
+                <p class="font-bold text-slate-800">"Call Next Quarter"</p>
+                <p class="text-slate-500 mt-1">Keep status <strong>On</strong> and set exact future date.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Add / Edit Company Modal -->
+  <div id="entryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px] animate-fade-in">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col animate-slide-up">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div>
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Add New Company</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Highlight the company, industry, revenue, and next follow-up action.</p>
+        </div>
+        <button onclick="closeEntryModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Form Body -->
+      <form id="entryForm" onsubmit="saveEntry(event)" class="p-6 overflow-y-auto space-y-4">
+        <input type="hidden" id="entryId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Company Name <span class="text-rose-500">*</span></label>
+            <input type="text" id="fieldCompany" required placeholder="e.g., A M C Chemicals Pvt Ltd"
+              class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Industry</label>
+            <input type="text" id="fieldIndustry" placeholder="e.g., Chemicals, Engineering, IT"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Revenue</label>
+            <input type="text" id="fieldRevenue" placeholder="e.g., ₹25–50 Cr or ₹120 Cr"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Person</label>
+            <input type="text" id="fieldContactPerson" placeholder="e.g., Rahul Mehta"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Details (Phone / Email)</label>
+            <input type="text" id="fieldDetails" placeholder="+91 98XXX XXXXX | email@domain.com"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Channel</label>
+            <select id="fieldChannel" onchange="toggleReferredByField()"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="In person">In person</option>
+              <option value="Referral">Referral</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+            <select id="fieldStatus"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+              <option value="On">On</option>
+              <option value="Off">Off</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date Added</label>
+            <input type="date" id="fieldDateAdded"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Conditional Referred By Field (Only shown when Channel === 'Referral') -->
+        <div id="referredByContainer" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-xl p-3">
+          <label class="block text-xs font-semibold text-indigo-800 mb-1">Referred By <span class="text-rose-500">*</span></label>
+          <input type="text" id="fieldReferredBy" placeholder="Enter name of the person who referred this company"
+            class="w-full px-3 py-2 text-sm bg-white border border-indigo-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <p class="text-[11px] text-indigo-600/80 mt-1">Only required for Referral channel. For LinkedIn/In person, it auto-saves as NA.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">What We Talked About</label>
+          <textarea id="fieldTalkedAbout" rows="2" placeholder="Summary of call, text, or email..."
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">What They Said</label>
+          <textarea id="fieldTheySaid" rows="2" placeholder="Their exact response, objections, or feedback..."
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Next Follow-Up Date</label>
+            <input type="date" id="fieldFollowUpDate"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Next Action</label>
+            <input type="text" id="fieldNextAction" placeholder="e.g., Send deck & confirm 15-min call"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="pt-4 border-t border-slate-200 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeEntryModal()"
+            class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition-colors">
+            Save Company
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg transition-all">
+    <span id="toastIcon">✓</span>
+    <span id="toastMessage">Saved</span>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-6 animate-slide-up">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mt-2">Are you sure?</p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-3.5 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl">Cancel</button>
+        <button id="confirmYesBtn" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl">Yes, Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===========================
+    // STATE & DATE HELPERS
+    // ===========================
+    const STORAGE_KEY = 'marketing_outreach_sop_crm_v2';
+
+    function getTodayISO() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function addDaysISO(days) {
+      const dt = new Date();
+      dt.setDate(dt.getDate() + days);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDisplayDate(iso) {
+      if (!iso) return '—';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function generateId() {
+      return 'co_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function getSampleData() {
+      const today = getTodayISO();
+      return [
+        {
+          id: generateId(),
+          dateAdded: '2026-12-26',
+          company: 'A M C Chemicals Pvt Ltd',
+          industry: 'Chemicals',
+          revenue: '₹25–50 Cr',
+          contactPerson: 'Rahul Mehta',
+          details: '+91 98250 11234 | rahul@amcchem.in',
+          channel: 'Referral',
+          referredBy: 'Ankitbhai Shah',
+          status: 'On',
+          talkedAbout: 'Discussed B2B marketing & export buyer outreach strategy for specialty chemicals.',
+          theySaid: 'Interested, asked to share a short deck and call back today after 4 PM.',
+          nextFollowUpDate: today,
+          nextAction: 'Send case study PDF & confirm 15-min review call'
+        },
+        {
+          id: generateId(),
+          dateAdded: '2026-12-27',
+          company: 'ABC Engineering Works',
+          industry: 'Engineering',
+          revenue: '₹80 Cr',
+          contactPerson: 'Priya Desai',
+          details: '+91 98980 44512 | priya@abceng.com',
+          channel: 'LinkedIn',
+          referredBy: 'NA',
+          status: 'On',
+          talkedAbout: 'Connected on LinkedIn regarding digital catalog & lead-gen advisory.',
+          theySaid: 'Reviewing Q1 budget this week. Asked for pricing tiers today.',
+          nextFollowUpDate: today,
+          nextAction: 'Share pricing sheet & schedule discovery meeting'
+        },
+        {
+          id: generateId(),
+          dateAdded: '2026-12-22',
+          company: 'Apex Polymers India',
+          industry: 'Manufacturing',
+          revenue: '₹120 Cr',
+          contactPerson: 'Vikram Patel',
+          details: '+91 99099 77821',
+          channel: 'In person',
+          referredBy: 'NA',
+          status: 'On',
+          talkedAbout: 'Met at Industrial Expo; pitched distributor outreach campaign.',
+          theySaid: 'Was traveling last week, requested a follow-up call.',
+          nextFollowUpDate: addDaysISO(-2),
+          nextAction: 'Call back to confirm interest and next meeting slot'
+        },
+        {
+          id: generateId(),
+          dateAdded: '2026-12-24',
+          company: 'Crest Automation Pvt Ltd',
+          industry: 'IT / Automation',
+          revenue: '₹40 Cr',
+          contactPerson: 'Neha Joshi',
+          details: 'neha@crestautomation.io',
+          channel: 'Referral',
+          referredBy: 'Kiran Parikh',
+          status: 'On',
+          talkedAbout: 'Warm intro for enterprise outreach campaign.',
+          theySaid: 'Agreed to meet next week to review retainer scope.',
+          nextFollowUpDate: addDaysISO(4),
+          nextAction: 'Prepare tailored audit deck before the meeting'
+        },
+        {
+          id: generateId(),
+          dateAdded: '2026-12-18',
+          company: 'Zenith Textiles Ltd',
+          industry: 'Textiles',
+          revenue: '₹15–25 Cr',
+          contactPerson: 'Suresh Nair',
+          details: '+91 97250 33900',
+          channel: 'LinkedIn',
+          referredBy: 'NA',
+          status: 'Off',
+          talkedAbout: 'Reached out regarding export lead generation.',
+          theySaid: 'Not looking for external marketing support right now.',
+          nextFollowUpDate: '',
+          nextAction: 'No active follow-up'
+        }
+      ];
+    }
+
+    let records = [];
+    let confirmCallback = null;
+
+    // ===========================
+    // PERSISTENCE
+    // ===========================
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            records = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load localStorage:', e);
+      }
+      records = getSampleData();
+      saveData(false);
+    }
+
+    function saveData(showStatus = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        if (showStatus) {
+          const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+          document.getElementById('lastSavedText').textContent = `• Auto-saved at ${nowTime}`;
+        }
+      } catch (e) {
+        showToast('Could not save locally', '⚠️');
+      }
+    }
+
+    // ===========================
+    // UI HELPERS
+    // ===========================
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getStatusBadgeClass(status) {
+      return status === 'On'
+        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+        : 'bg-slate-100 text-slate-600 border-slate-300';
+    }
+
+    function getChannelBadgeClass(channel) {
+      if (channel === 'Referral') return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+      if (channel === 'LinkedIn') return 'bg-sky-50 text-sky-700 border-sky-200';
+      return 'bg-amber-50 text-amber-700 border-amber-200';
+    }
+
+    function showToast(msg, icon = '✓') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function openConfirmModal(title, message, onYes) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onYes;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirmYesBtn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+      closeConfirmModal();
+    });
+
+    function switchView(view) {
+      const views = {
+        manager: document.getElementById('viewManager'),
+        companies: document.getElementById('viewCompanies'),
+        sop: document.getElementById('viewSop')
+      };
+      const tabs = {
+        manager: document.getElementById('tabManager'),
+        companies: document.getElementById('tabCompanies'),
+        sop: document.getElementById('tabSop')
+      };
+      Object.keys(views).forEach(k => {
+        if (k === view) {
+          views[k].classList.remove('hidden');
+          tabs[k].className = 'px-3 py-1.5 text-sm font-semibold rounded-lg transition-all bg-white text-indigo-700 shadow-sm flex items-center gap-1.5';
+        } else {
+          views[k].classList.add('hidden');
+          tabs[k].className = 'px-3 py-1.5 text-sm font-medium rounded-lg transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
+        }
+      });
+    }
+
+    // ===========================
+    // CONDITIONAL REFERRED BY
+    // ===========================
+    function toggleReferredByField() {
+      const ch = document.getElementById('fieldChannel').value;
+      const container = document.getElementById('referredByContainer');
+      const input = document.getElementById('fieldReferredBy');
+      if (ch === 'Referral') {
+        container.classList.remove('hidden');
+        input.required = true;
+      } else {
+        container.classList.add('hidden');
+        input.required = false;
+        input.value = '';
+      }
+    }
+
+    // ===========================
+    // RENDERING
+    // ===========================
+    function renderTaskCard(r, isOverdue = false) {
+      const borderClass = isOverdue ? 'border-rose-200' : 'border-slate-200';
+      const refBadge = r.channel === 'Referral' && r.referredBy && r.referredBy !== 'NA'
+        ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">Ref: ${escapeHTML(r.referredBy)}</span>`
+        : '';
+
+      return `
+        <article class="bg-white border ${borderClass} rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <!-- Top Row: Highlighted Company Name + Status -->
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHTML(r.company)}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  ${escapeHTML(r.contactPerson || 'No contact person')}
+                  ${r.details ? ` &bull; <span class="text-slate-400">${escapeHTML(r.details)}</span>` : ''}
+                </p>
+              </div>
+              <span class="inline-flex shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getStatusBadgeClass(r.status)}">
+                ${escapeHTML(r.status)}
+              </span>
+            </div>
+
+            <!-- Badges: Industry, Revenue, Channel, Referral -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${r.industry ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${escapeHTML(r.industry)}</span>` : ''}
+              ${r.revenue ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHTML(r.revenue)}</span>` : ''}
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium border ${getChannelBadgeClass(r.channel)}">${escapeHTML(r.channel)}</span>
+              ${refBadge}
+              ${isOverdue ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-100 text-rose-700">Due: ${formatDisplayDate(r.nextFollowUpDate)}</span>` : ''}
+            </div>
+
+            <!-- Discussion Notes -->
+            <div class="bg-slate-50 border border-slate-100 rounded-xl p-2.5 space-y-1 text-xs">
+              <p class="text-slate-600 line-clamp-2"><strong class="text-slate-800">Talked:</strong> ${escapeHTML(r.talkedAbout || '—')}</p>
+              <p class="text-slate-600 line-clamp-2"><strong class="text-slate-800">Said:</strong> ${escapeHTML(r.theySaid || '—')}</p>
+            </div>
+
+            <!-- Next Action -->
+            <p class="text-xs font-medium text-indigo-700">
+              <span class="text-slate-500 font-semibold">Next Action:</span> ${escapeHTML(r.nextAction || '—')}
+            </p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-end gap-2">
+            ${isOverdue
+              ? `<button onclick="moveToToday('${r.id}')" class="px-3 py-1.5 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors">Move to Today</button>`
+              : `<button onclick="rescheduleNext('${r.id}')" class="px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors">Mark Done / +3d</button>`
+            }
+            <button onclick="openEntryModal('${r.id}')" class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg transition-colors">Edit</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      const today = getTodayISO();
+      const onList = records.filter(r => r.status === 'On');
+      const offList = records.filter(r => r.status === 'Off');
+      const dueToday = onList.filter(r => r.nextFollowUpDate === today);
+      const overdue = onList.filter(r => r.nextFollowUpDate && r.nextFollowUpDate < today);
+
+      // KPIs & Badges
+      document.getElementById('kpiTotal').textContent = records.length;
+      document.getElementById('kpiOn').textContent = onList.length;
+      document.getElementById('kpiOff').textContent = offList.length;
+      document.getElementById('kpiToday').textContent = dueToday.length;
+      document.getElementById('kpiOverdue').textContent = overdue.length;
+
+      document.getElementById('badgeDueToday').textContent = dueToday.length;
+      document.getElementById('badgeTotal').textContent = records.length;
+      document.getElementById('overdueCountPill').textContent = `${overdue.length} overdue`;
+
+      // Today's Tasks Grid
+      const todayGrid = document.getElementById('todayTasksGrid');
+      if (dueToday.length === 0) {
+        todayGrid.innerHTML = `
+          <div class="col-span-full py-10 text-center text-slate-500">
+            <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 mb-2">✓</div>
+            <p class="font-medium text-slate-700">No follow-ups due today!</p>
+            <p class="text-xs text-slate-400 mt-0.5">Add a company or check the All Companies tab.</p>
+          </div>`;
+      } else {
+        todayGrid.innerHTML = dueToday.map(r => renderTaskCard(r, false)).join('');
+      }
+
+      // Overdue Grid
+      const overdueGrid = document.getElementById('overdueTasksGrid');
+      if (overdue.length === 0) {
+        overdueGrid.innerHTML = `
+          <div class="col-span-full py-8 text-center text-slate-500 text-sm">
+            You're all caught up! Zero overdue follow-ups.
+          </div>`;
+      } else {
+        overdue.sort((a, b) => a.nextFollowUpDate.localeCompare(b.nextFollowUpDate));
+        overdueGrid.innerHTML = overdue.map(r => renderTaskCard(r, true)).join('');
+      }
+
+      // All Companies Table (Filtered)
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const fStatus = document.getElementById('filterStatus').value;
+      const fChannel = document.getElementById('filterChannel').value;
+
+      const filtered = records.filter(r => {
+        if (fStatus && r.status !== fStatus) return false;
+        if (fChannel && r.channel !== fChannel) return false;
+        if (q) {
+          const hay = [r.company, r.industry, r.revenue, r.contactPerson, r.details, r.channel, r.referredBy, r.talkedAbout, r.theySaid, r.nextAction]
+            .join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('filteredCount').textContent = filtered.length;
+      const allBody = document.getElementById('allCompaniesBody');
+
+      if (filtered.length === 0) {
+        allBody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-12 px-4 text-center text-slate-500">
+              No matching companies found. Try clearing your filters or adding a new company.
+            </td>
+          </tr>`;
+      } else {
+        allBody.innerHTML = filtered.map(r => {
+          const isOverdue = r.status === 'On' && r.nextFollowUpDate && r.nextFollowUpDate < today;
+          const isToday = r.status === 'On' && r.nextFollowUpDate === today;
+          const dateColor = isOverdue ? 'text-rose-600 font-semibold' : isToday ? 'text-amber-600 font-semibold' : 'text-slate-700';
+          const referredDisplay = r.channel === 'Referral'
+            ? (r.referredBy || 'NA')
+            : 'NA';
+
+          return `
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-3.5 px-4 align-top">
+                <div class="font-bold text-slate-900">${escapeHTML(r.company)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Added ${formatDisplayDate(r.dateAdded)}</div>
+              </td>
+              <td class="py-3.5 px-4 align-top">
+                <div class="flex flex-col items-start gap-1">
+                  ${r.industry ? `<span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${escapeHTML(r.industry)}</span>` : '<span class="text-xs text-slate-400">—</span>'}
+                  ${r.revenue ? `<span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHTML(r.revenue)}</span>` : ''}
+                </div>
+              </td>
+              <td class="py-3.5 px-4 align-top">
+                <div class="text-xs font-medium text-slate-800">${escapeHTML(r.contactPerson || '—')}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5 max-w-[160px] break-words">${escapeHTML(r.details || '')}</div>
+              </td>
+              <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                <span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-medium border ${getChannelBadgeClass(r.channel)}">${escapeHTML(r.channel)}</span>
+                <div class="text-[11px] text-slate-500 mt-1">
+                  Ref: <span class="${referredDisplay !== 'NA' ? 'font-semibold text-indigo-700' : 'text-slate-400'}">${escapeHTML(referredDisplay)}</span>
+                </div>
+              </td>
+              <td class="py-3.5 px-4 align-top max-w-[240px]">
+                <p class="text-xs text-slate-600 line-clamp-2" title="${escapeHTML(r.talkedAbout)}"><strong class="text-slate-700">Talked:</strong> ${escapeHTML(r.talkedAbout || '—')}</p>
+                <p class="text-xs text-slate-600 line-clamp-2 mt-1" title="${escapeHTML(r.theySaid)}"><strong class="text-slate-700">Said:</strong> ${escapeHTML(r.theySaid || '—')}</p>
+              </td>
+              <td class="py-3.5 px-4 align-top">
+                <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${getStatusBadgeClass(r.status)}">
+                  ${escapeHTML(r.status)}
+                </span>
+              </td>
+              <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                <div class="text-xs ${dateColor}">${formatDisplayDate(r.nextFollowUpDate)}</div>
+                <div class="text-[11px] text-slate-500 max-w-[150px] truncate mt-0.5" title="${escapeHTML(r.nextAction)}">${escapeHTML(r.nextAction || '')}</div>
+              </td>
+              <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  <button onclick="openEntryModal('${r.id}')" class="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors" title="Edit">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                  </button>
+                  <button onclick="deleteRecord('${r.id}')" class="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors" title="Delete">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('filterStatus').value = '';
+      document.getElementById('filterChannel').value = '';
+      renderAll();
+    }
+
+    // ===========================
+    // CRUD & QUICK ACTIONS
+    // ===========================
+    function openEntryModal(id = null) {
+      const modal = document.getElementById('entryModal');
+      document.getElementById('entryForm').reset();
+
+      if (id) {
+        const rec = records.find(r => r.id === id);
+        if (!rec) return;
+        document.getElementById('modalTitle').textContent = 'Edit Company Entry';
+        document.getElementById('entryId').value = rec.id;
+        document.getElementById('fieldCompany').value = rec.company || '';
+        document.getElementById('fieldIndustry').value = rec.industry || '';
+        document.getElementById('fieldRevenue').value = rec.revenue || '';
+        document.getElementById('fieldContactPerson').value = rec.contactPerson || '';
+        document.getElementById('fieldDetails').value = rec.details || '';
+        document.getElementById('fieldChannel').value = rec.channel || 'LinkedIn';
+        document.getElementById('fieldReferredBy').value = (rec.channel === 'Referral' && rec.referredBy !== 'NA') ? rec.referredBy : '';
+        document.getElementById('fieldStatus').value = rec.status === 'Off' ? 'Off' : 'On';
+        document.getElementById('fieldDateAdded').value = rec.dateAdded || getTodayISO();
+        document.getElementById('fieldTalkedAbout').value = rec.talkedAbout || '';
+        document.getElementById('fieldTheySaid').value = rec.theySaid || '';
+        document.getElementById('fieldFollowUpDate').value = rec.nextFollowUpDate || '';
+        document.getElementById('fieldNextAction').value = rec.nextAction || '';
+      } else {
+        document.getElementById('modalTitle').textContent = 'Add New Company';
+        document.getElementById('entryId').value = '';
+        document.getElementById('fieldChannel').value = 'LinkedIn';
+        document.getElementById('fieldStatus').value = 'On';
+        document.getElementById('fieldDateAdded').value = getTodayISO();
+        document.getElementById('fieldFollowUpDate').value = getTodayISO();
+      }
+
+      toggleReferredByField();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEntryModal() {
+      const modal = document.getElementById('entryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveEntry(e) {
+      e.preventDefault();
+      const id = document.getElementById('entryId').value;
+      const channel = document.getElementById('fieldChannel').value;
+      const referredByRaw = document.getElementById('fieldReferredBy').value.trim();
+
+      const entry = {
+        id: id || generateId(),
+        dateAdded: document.getElementById('fieldDateAdded').value || getTodayISO(),
+        company: document.getElementById('fieldCompany').value.trim(),
+        industry: document.getElementById('fieldIndustry').value.trim(),
+        revenue: document.getElementById('fieldRevenue').value.trim(),
+        contactPerson: document.getElementById('fieldContactPerson').value.trim(),
+        details: document.getElementById('fieldDetails').value.trim(),
+        channel,
+        referredBy: channel === 'Referral' ? (referredByRaw || 'NA') : 'NA',
+        status: document.getElementById('fieldStatus').value,
+        talkedAbout: document.getElementById('fieldTalkedAbout').value.trim(),
+        theySaid: document.getElementById('fieldTheySaid').value.trim(),
+        nextFollowUpDate: document.getElementById('fieldFollowUpDate').value,
+        nextAction: document.getElementById('fieldNextAction').value.trim()
+      };
+
+      if (!entry.company) {
+        showToast('Company Name is required', '⚠️');
+        return;
+      }
+
+      if (id) {
+        const idx = records.findIndex(r => r.id === id);
+        if (idx !== -1) records[idx] = entry;
+        showToast('Company updated');
+      } else {
+        records.unshift(entry);
+        showToast('New company added');
+      }
+
+      saveData();
+      renderAll();
+      closeEntryModal();
+    }
+
+    function deleteRecord(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      openConfirmModal(
+        'Delete Company',
+        `Are you sure you want to delete "${rec.company}"?`,
+        () => {
+          records = records.filter(r => r.id !== id);
+          saveData();
+          renderAll();
+          showToast('Company deleted');
+        }
+      );
+    }
+
+    function rescheduleNext(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      rec.nextFollowUpDate = addDaysISO(3);
+      saveData();
+      renderAll();
+      showToast(`${rec.company} moved to ${formatDisplayDate(rec.nextFollowUpDate)}`);
+    }
+
+    function moveToToday(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      rec.nextFollowUpDate = getTodayISO();
+      saveData();
+      renderAll();
+      showToast(`${rec.company} moved to Today's Tasks`);
+    }
+
+    function confirmClearData() {
+      openConfirmModal(
+        'Clear All Companies',
+        'This will remove all records from your dashboard. Export to Excel first if you want a backup.',
+        () => {
+          records = [];
+          saveData();
+          renderAll();
+          showToast('All records cleared');
+        }
+      );
+    }
+
+    // ===========================
+    // COPY MANAGER SUMMARY
+    // ===========================
+    function copyDailySummary() {
+      const today = getTodayISO();
+      const onList = records.filter(r => r.status === 'On');
+      const dueToday = onList.filter(r => r.nextFollowUpDate === today);
+      const overdue = onList.filter(r => r.nextFollowUpDate && r.nextFollowUpDate < today);
+
+      let lines = [
+        `*Daily Outreach Summary — ${formatDisplayDate(today)}*`,
+        `Total Companies: ${records.length} | Active (ON): ${onList.length} | Due Today: ${dueToday.length} | Overdue: ${overdue.length}`,
+        ''
+      ];
+
+      if (dueToday.length > 0) {
+        lines.push(`*TODAY'S FOLLOW-UPS (${dueToday.length}):*`);
+        dueToday.forEach((r, i) => {
+          const meta = [r.industry, r.revenue].filter(Boolean).join(' • ');
+          lines.push(`${i + 1}. *${r.company}*${meta ? ` (${meta})` : ''} — [${r.channel}${r.channel === 'Referral' ? ` by ${r.referredBy}` : ''}]`);
+          if (r.contactPerson) lines.push(`   Contact: ${r.contactPerson}`);
+          if (r.nextAction) lines.push(`   Next: ${r.nextAction}`);
+        });
+        lines.push('');
+      } else {
+        lines.push(`*TODAY'S FOLLOW-UPS:* None scheduled.`);
+        lines.push('');
+      }
+
+      if (overdue.length > 0) {
+        lines.push(`*OVERDUE (${overdue.length}):*`);
+        overdue.forEach((r, i) => {
+          lines.push(`${i + 1}. *${r.company}* (Due: ${formatDisplayDate(r.nextFollowUpDate)}) — ${r.nextAction || 'Follow up'}`);
+        });
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast("Today's summary copied for Manager!");
+      } catch (e) {
+        showToast('Failed to copy summary', '⚠️');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ===========================
+    // EXCEL (.xlsx / .csv) SYNC
+    // ===========================
+    function formatRowForExcel(r) {
+      return {
+        'Date Added': r.dateAdded || '',
+        'Company Name': r.company || '',
+        'Industry': r.industry || '',
+        'Revenue': r.revenue || '',
+        'Contact Person': r.contactPerson || '',
+        'Contact Details': r.details || '',
+        'Channel': r.channel || '',
+        'Referred By': r.channel === 'Referral' ? (r.referredBy || 'NA') : 'NA',
+        'Status': r.status || 'On',
+        'What We Talked About': r.talkedAbout || '',
+        'What They Said': r.theySaid || '',
+        'Next Follow-Up Date': r.nextFollowUpDate || '',
+        'Next Action': r.nextAction || ''
+      };
+    }
+
+    function exportToExcel() {
+      if (typeof XLSX === 'undefined') {
+        showToast('Excel library not loaded.', '⚠️');
+        return;
+      }
+      const rows = records.map(formatRowForExcel);
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws['!cols'] = [
+        { wch: 13 }, { wch: 26 }, { wch: 16 }, { wch: 14 },
+        { wch: 18 }, { wch: 26 }, { wch: 12 }, { wch: 18 },
+        { wch: 10 }, { wch: 36 }, { wch: 36 }, { wch: 16 }, { wch: 30 }
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Outreach Log');
+      XLSX.writeFile(wb, `Outreach_SOP_Tracker_${getTodayISO()}.xlsx`);
+      showToast('Exported to Excel (.xlsx)');
+    }
+
+    function downloadTemplate() {
+      if (typeof XLSX === 'undefined') {
+        showToast('Excel library not loaded.', '⚠️');
+        return;
+      }
+      const sampleRow = [{
+        'Date Added': getTodayISO(),
+        'Company Name': 'A M C Chemicals Pvt Ltd',
+        'Industry': 'Chemicals',
+        'Revenue': '₹25–50 Cr',
+        'Contact Person': 'Rahul Mehta',
+        'Contact Details': '+91 98XXX XXXXX | rahul@amcchem.in',
+        'Channel': 'Referral',
+        'Referred By': 'Ankitbhai Shah',
+        'Status': 'On',
+        'What We Talked About': 'Introduced marketing advisory services',
+        'What They Said': 'Interested, asked for WhatsApp deck',
+        'Next Follow-Up Date': addDaysISO(3),
+        'Next Action': 'Follow up to book 15-min call'
+      }];
+      const ws = XLSX.utils.json_to_sheet(sampleRow);
+      ws['!cols'] = [
+        { wch: 13 }, { wch: 26 }, { wch: 16 }, { wch: 14 },
+        { wch: 18 }, { wch: 26 }, { wch: 12 }, { wch: 18 },
+        { wch: 10 }, { wch: 36 }, { wch: 36 }, { wch: 16 }, { wch: 30 }
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Outreach Template');
+      XLSX.writeFile(wb, 'Outreach_SOP_Template.xlsx');
+      showToast('Sample template downloaded');
+    }
+
+    function normalizeDateValue(val) {
+      if (!val) return '';
+      if (typeof val === 'number' && typeof XLSX !== 'undefined') {
+        const parsed = XLSX.SSF.parse_date_code(val);
+        if (parsed) {
+          return `${parsed.y}-${String(parsed.m).padStart(2, '0')}-${String(parsed.d).padStart(2, '0')}`;
+        }
+      }
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const dt = new Date(s);
+      if (!isNaN(dt.getTime())) {
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      }
+      return '';
+    }
+
+    function pickField(row, keys) {
+      for (const key of Object.keys(row)) {
+        const norm = key.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (keys.includes(norm)) return row[key];
+      }
+      return '';
+    }
+
+    function handleFileImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (typeof XLSX === 'undefined') {
+        showToast('Excel library not loaded.', '⚠️');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const jsonRows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+          if (!jsonRows || jsonRows.length === 0) {
+            showToast('No rows found in file', '⚠️');
+            return;
+          }
+
+          const imported = jsonRows.map(row => {
+            const rawCh = String(pickField(row, ['channel', 'medium']) || 'LinkedIn').trim().toLowerCase();
+            const channel = rawCh.includes('ref') ? 'Referral' : rawCh.includes('person') ? 'In person' : 'LinkedIn';
+            const rawRef = String(pickField(row, ['referredby', 'referral', 'referrer']) || '').trim();
+            const rawSt = String(pickField(row, ['status', 'stage']) || 'On').trim().toLowerCase();
+            const status = rawSt === 'off' ? 'Off' : 'On';
+
+            return {
+              id: generateId(),
+              dateAdded: normalizeDateValue(pickField(row, ['dateadded', 'date'])) || getTodayISO(),
+              company: String(pickField(row, ['companyname', 'company', 'organization', 'firm']) || '').trim(),
+              industry: String(pickField(row, ['industry', 'sector']) || '').trim(),
+              revenue: String(pickField(row, ['revenue', 'turnover', 'size']) || '').trim(),
+              contactPerson: String(pickField(row, ['contactperson', 'person', 'name', 'contactname']) || '').trim(),
+              details: String(pickField(row, ['contactdetails', 'details', 'phone', 'email', 'mobile']) || '').trim(),
+              channel,
+              referredBy: channel === 'Referral' ? (rawRef || 'NA') : 'NA',
+              status,
+              talkedAbout: String(pickField(row, ['whatwetalkedabout', 'talkedabout', 'discussion', 'notes']) || '').trim(),
+              theySaid: String(pickField(row, ['whattheysaid', 'theysaid', 'response', 'feedback']) || '').trim(),
+              nextFollowUpDate: normalizeDateValue(pickField(row, ['nextfollowupdate', 'followupdate', 'duedate'])),
+              nextAction: String(pickField(row, ['nextaction', 'action', 'task', 'nextstep']) || '').trim()
+            };
+          }).filter(r => r.company);
+
+          if (imported.length === 0) {
+            showToast('No valid Company Name rows found', '⚠️');
+            return;
+          }
+
+          records = [...imported, ...records];
+          saveData();
+          renderAll();
+          showToast(`Imported ${imported.length} companies from Excel!`);
+        } catch (err) {
+          console.error(err);
+          showToast('Error reading Excel/CSV file', '⚠️');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // ===========================
+    // INIT
+    // ===========================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('en-IN', {
+        weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+      });
+      loadData();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
