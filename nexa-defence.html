@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The IPO Analyst — Nexa Defence (I) Limited (NDIL)</title>
+  <style>
+    /* Clean Institutional Light Theme (Default) */
+    :root,
+    [data-theme="light"] {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f5;
+      --border: #dde2e7;
+      --text: #111827;
+      --text-body: #334155;
+      --text-muted: #52606d;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.08);
+      --danger-border: rgba(185, 28, 28, 0.3);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.09);
+      --warning-border: rgba(180, 83, 9, 0.3);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.09);
+      --success-border: rgba(21, 128, 61, 0.35);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --toggle-bg: #e2e8f0;
+      --toggle-knob: #ffffff;
+    }
+
+    /* Institutional Dark Theme */
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.4);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.35);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --success-border: rgba(74, 222, 128, 0.4);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      --toggle-bg: #334155;
+      --toggle-knob: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 64px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Top Bar with Brand & Theme Switch */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand-mark { display: flex; flex-direction: column; gap: 3px; }
+    .brand-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--text); }
+    .switch-track {
+      position: relative;
+      width: 38px;
+      height: 20px;
+      background: var(--toggle-bg);
+      border-radius: 999px;
+      transition: background 0.25s ease;
+    }
+    .switch-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background: var(--toggle-knob);
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform 0.25s ease;
+    }
+    [data-theme="dark"] .switch-knob { transform: translateX(18px); }
+
+    /* Header */
+    .report-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+    .subtitle { color: var(--text-muted); font-size: 14px; margin-top: 6px; }
+
+    .rating-box {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      border-radius: 10px;
+      padding: 16px 24px;
+      text-align: center;
+      min-width: 230px;
+    }
+    .rating-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .rating-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--success);
+      margin-top: 2px;
+    }
+    .rating-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Metric Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .metric-card .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .metric-card .val { font-size: 20px; font-weight: 700; margin-top: 6px; color: var(--text); }
+    .metric-card .note { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .val.danger { color: var(--danger); }
+    .val.accent { color: var(--accent); }
+    .val.warning { color: var(--warning); }
+    .val.success { color: var(--success); }
+
+    /* Standout Strip: What Concerns Me Most */
+    .concern-strip {
+      background: var(--surface);
+      border: 1px solid var(--danger-border);
+      border-top: 3px solid var(--danger);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .concern-strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .concern-strip-head h2 {
+      border: none;
+      margin: 0;
+      padding: 0;
+      font-size: 16px;
+      color: var(--danger);
+    }
+    .concern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .concern-item {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .concern-num { font-size: 24px; font-weight: 800; color: var(--danger); line-height: 1.15; }
+    .concern-label { font-size: 12.5px; font-weight: 700; color: var(--text); margin-top: 4px; }
+    .concern-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    h2 {
+      font-size: 17.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--text);
+    }
+    h2 span.tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    p { margin-bottom: 12px; font-size: 14.5px; color: var(--text-body); }
+    .footnote { font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
+
+    /* Callouts */
+    .callout-flag {
+      background: var(--warning-soft);
+      border-left: 3px solid var(--warning);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 14px 0 6px;
+      font-size: 13.5px;
+      color: var(--text-body);
+    }
+    .callout-info {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 14px 0 6px;
+      font-size: 13.5px;
+      color: var(--text-body);
+    }
+
+    /* Interactive Business Verticals */
+    .vertical-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .v-tab {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .v-tab:hover { border-color: var(--accent); color: var(--text); }
+    .v-tab.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .v-panel { display: none; animation: fadeIn 0.25s ease; }
+    .v-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Segmented Mix Bar */
+    .mix-bar-wrap { margin: 14px 0 16px; }
+    .mix-bar-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .mix-bar {
+      display: flex;
+      height: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .mix-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .seg-mfg { background: var(--accent); }
+    .seg-trading { background: var(--warning); }
+    .seg-renew { background: var(--success); }
+    .seg-other { background: #64748b; }
+
+    /* Process Flow Pipeline */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .flow-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .flow-step.warn { border-top-color: var(--warning); }
+    .flow-num { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .flow-title { font-size: 13.5px; font-weight: 700; margin: 4px 0; color: var(--text); }
+    .flow-desc { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+
+    /* Interactive 5-Stage Tender-to-Cash Flow */
+    .t2c-stages {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    @media (max-width: 820px) {
+      .t2c-stages { grid-template-columns: 1fr; }
+    }
+    .t2c-btn {
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .t2c-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .t2c-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12);
+    }
+    .t2c-btn.cash-out { border-top-color: var(--danger); }
+    .t2c-btn.cash-in { border-top-color: var(--success); }
+    .t2c-btn.cash-lock { border-top-color: var(--warning); }
+    .t2c-step-num { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+    .t2c-title { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .t2c-chip {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .chip-lock { background: var(--warning-soft); color: var(--warning); }
+    .chip-out { background: var(--danger-soft); color: var(--danger); }
+    .chip-in { background: var(--success-soft); color: var(--success); }
+
+    .t2c-detail {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .t2c-detail { grid-template-columns: 1fr; }
+    }
+    .t2c-detail h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .t2c-detail p { font-size: 13.5px; margin-bottom: 10px; }
+    .t2c-detail ul { padding-left: 18px; font-size: 13.5px; color: var(--text-body); }
+    .t2c-detail li { margin-bottom: 5px; }
+    .t2c-stats {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .t2c-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 6px;
+      gap: 10px;
+    }
+    .t2c-stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .t2c-stat-row span:first-child { color: var(--text-muted); }
+    .t2c-stat-row strong { color: var(--text); font-weight: 700; text-align: right; }
+
+    /* Capacity Utilization Meters */
+    .meter-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 10px;
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .meter-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .meter-stat { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .meter-stat.warn { color: var(--warning); }
+    .meter-stat.bad { color: var(--danger); }
+    .meter-track { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+    .meter-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .meter-fill.warn { background: var(--warning); }
+    .meter-fill.bad { background: var(--danger); }
+    .meter-meta { font-size: 12px; color: var(--text-muted); }
+
+    /* Grids */
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 10px; }
+    .sub-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .sub-card h3 { font-size: 15px; margin-bottom: 8px; color: var(--accent); }
+    .sub-card.warn h3 { color: var(--warning); }
+    .sub-card.bad h3 { color: var(--danger); }
+    .sub-card.good h3 { color: var(--success); }
+    .sub-card ul { padding-left: 18px; font-size: 13.5px; color: var(--text-body); }
+    .sub-card li { margin-bottom: 6px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td.num, th.num { text-align: right; }
+    tr:last-child td { border-bottom: none; }
+    .highlight-row td { background: var(--accent-soft); font-weight: 600; }
+
+    /* Verdict Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .badge-avoid { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-watch { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning-border); }
+    .badge-ok { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+
+    /* Final Verdict Banner */
+    .verdict-banner {
+      background: var(--surface);
+      border: 1px solid var(--success-border);
+      border-left: 4px solid var(--success);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .verdict-banner h2 { border-bottom-color: var(--success-border); color: var(--success); }
+
+    .change-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(29, 78, 216, 0.2);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+    .change-box h3 { font-size: 14px; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .change-box ul { padding-left: 18px; font-size: 13.5px; color: var(--text-body); }
+    .change-box li { margin-bottom: 4px; }
+
+    /* Disclaimer */
+    .disclaimer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--text-muted);
+      border-radius: 8px;
+      padding: 15px 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+    .disclaimer strong { color: var(--text); }
+    .disclaimer p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px; }
+    .disclaimer p:last-child { margin-bottom: 0; }
+
+    footer { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 22px; }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Brand & Theme Switch -->
+    <div class="top-bar">
+      <div class="brand-mark">
+        <span class="brand-name">The IPO Analyst</span>
+        <span class="brand-sub">Independent IPO Research &bull; Merchant Banker&#8217;s Perspective</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode">
+        <span id="themeIcon">&#9728;&#65039;</span>
+        <span id="themeLabel">Light</span>
+        <span class="switch-track"><span class="switch-knob"></span></span>
+        <span>&#127769;</span>
+      </button>
+    </div>
+
+    <!-- Header -->
+    <header class="report-header">
+      <div>
+        <div class="eyebrow">SME IPO Equity Research &bull; Aerospace &amp; Defence GSE / Test Equipment</div>
+        <h1>Nexa Defence (I) Limited (NDIL)</h1>
+        <div class="subtitle">RHP: Dec 30, 2026 &bull; Issue: Jan 07 &ndash; Jan 11, 2027 &bull; Listing: Jan 14, 2027 (Tentative) &bull; NSE Emerge</div>
+      </div>
+      <div class="rating-box">
+        <div class="rating-label">Personal Call</div>
+        <div class="rating-value">I&#8217;LL APPLY</div>
+        <div class="rating-sub">Listing &amp; scarcity play; track cash flows post-listing.</div>
+      </div>
+    </header>
+
+    <!-- Key Metrics -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="label">Price Band</div>
+        <div class="val accent">&#8377;119 &ndash; &#8377;125</div>
+        <div class="note">FV &#8377;10 &bull; Min. Bid: 2,000 sh. (&#8377;2.50L)</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Total Issue Size (at &#8377;125)</div>
+        <div class="val">&#8377;42.05 Cr*</div>
+        <div class="note">100% Fresh Issue &bull; Zero OFS</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Offer Structure (SME)</div>
+        <div class="val accent">&le;50% QIB</div>
+        <div class="note">Anchor: &#8377;11.73 Cr &bull; &ge;15% NII &bull; &ge;35% Ind.</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">FY26 Combined Rev</div>
+        <div class="val">&#8377;53.24 Cr</div>
+        <div class="note">H1 FY27 (6M): &#8377;28.94 Cr</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">H1 FY27 Working Capital</div>
+        <div class="val danger">&#8377;19.03 Cr AR</div>
+        <div class="note">H1 FY27 OCF: &minus;&#8377;7.09 Cr</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Valuation (at &#8377;125 Cap)</div>
+        <div class="val success">16.73x Ann. P/E</div>
+        <div class="note">FY26 Pre: 22.40x &bull; MCap: &#8377;153.4 Cr</div>
+      </div>
+    </section>
+    <p class="footnote" style="margin-top:-14px; margin-bottom:20px;">
+      *At the &#8377;125 cap price, the issue comprises 33,64,000 fresh equity shares (FV &#8377;10) aggregating &#8377;42.05 Cr (Market Maker reservation: 2,02,000 shares / &#8377;2.53 Cr; Net Issue: 31,62,000 shares / &#8377;39.53 Cr). Objects of the Issue: Working Capital &#8377;27.70 Cr (&gt;65%), Machinery Capex &#8377;2.50 Cr, and GCP/Expenses balance. BRLM &amp; 100% Sole Underwriter: Diggi Corporate Advisors Pvt. Ltd. (first-time BRLM). Registrar: Bigshare Services Pvt. Ltd.
+    </p>
+
+    <!-- Standout Section: What Concerns Me Most -->
+    <section class="concern-strip">
+      <div class="concern-strip-head">
+        <h2>What Concerns Me Most</h2>
+        <span class="footnote" style="margin:0;">Source: Nexa Defence (I) Limited RHP (Dec 30, 2026)</span>
+      </div>
+      <div class="concern-grid">
+        <div class="concern-item">
+          <div class="concern-num">&minus;&#8377;7.09 Cr</div>
+          <div class="concern-label">H1 FY27 Negative OCF</div>
+          <div class="concern-sub">Despite &#8377;4.58 Cr PAT; receivables jumped to &#8377;19.03 Cr (58.0% of total assets).</div>
+        </div>
+        <div class="concern-item">
+          <div class="concern-num">97.63%</div>
+          <div class="concern-label">Top-10 Customer Share</div>
+          <div class="concern-sub">Top-1 alone = 51.65% of H1 FY27 rev; 86%&ndash;94% tender-based fixed-price orders.</div>
+        </div>
+        <div class="concern-item">
+          <div class="concern-num">&#8377;8.22 Cr</div>
+          <div class="concern-label">Due from Nexa Mumbai</div>
+          <div class="concern-sub">43.21% of total receivables stuck in promoter&#8217;s discontinued proprietorship.</div>
+        </div>
+        <div class="concern-item">
+          <div class="concern-num">18 Delays</div>
+          <div class="concern-label">RoC Filing Lapses</div>
+          <div class="concern-sub">Includes 488-day delay on MR-1, pre-IPO auditor resignation &amp; first-time BRLM.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Business Model & Revenue Mix -->
+    <section class="card">
+      <h2>1. Business Model &amp; Revenue Mix <span class="tag">What Does It Actually Do?</span></h2>
+      <p>
+        Incorporated on March 7, 2025 (converted to public limited Feb 6, 2026), <strong>Nexa Defence (I) Limited</strong> acquired the ongoing sole proprietorship business of its Promoter, <strong>M/s. Nexa Mumbai</strong> (operating since FY15), via a Business Transfer Agreement (BTA) effective March 31, 2026 for &#8377;513.99 Lakhs. It is an <strong>aerospace &amp; defence engineering integrator</strong> (zero trading) focused on Ground Support Equipment (GSE), Test Rigs/Benches, and Test Equipment.
+      </p>
+
+      <div class="vertical-tabs" role="tablist">
+        <button class="v-tab active" data-tab="overview" type="button">Overview &amp; Order Book Mix</button>
+        <button class="v-tab" data-tab="workflow" type="button">How Projects Work (End-to-End)</button>
+        <button class="v-tab" data-tab="facilities" type="button">Facilities &amp; Working Capital Meters</button>
+      </div>
+
+      <div class="v-panel active" id="panel-overview">
+        <div class="mix-bar-wrap">
+          <div class="mix-bar-header">
+            <span>Consolidated Order Book Mix (Sep 30, 2026: &#8377;5,172.91 Lakhs)</span>
+            <span>General Tenders 67.8% &bull; Single Tenders 29.0% &bull; Direct 3.2%</span>
+          </div>
+          <div class="mix-bar">
+            <div class="mix-seg seg-mfg" style="width: 67.79%;">General Tenders 67.8%</div>
+            <div class="mix-seg seg-renew" style="width: 29.00%;">Single Tender 29.0%</div>
+            <div class="mix-seg seg-trading" style="width: 3.21%;"></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="sub-card">
+            <h3>Core Product Verticals (100% Defence)</h3>
+            <ul>
+              <li><strong>Ground Support Equipment (GSE):</strong> Ground Power Units (GPUs), Fuel Consumption Trolleys, Hydraulic Servicing Trolleys, and Aircraft Recovery/Crash Salvage Equipment.</li>
+              <li><strong>Test Rigs &amp; Test Benches:</strong> Hydraulic Test Rigs and functional subsystem testing rigs.</li>
+              <li><strong>Test Equipment:</strong> Diagnostic &amp; automatic test equipment for Air Force stations, Navy, Army, Coast Guard, DRDO &amp; DPSUs.</li>
+            </ul>
+          </div>
+          <div class="sub-card warn">
+            <h3>3 Engineering Operating Models</h3>
+            <ul>
+              <li><strong>Indigenisation (Reverse Eng.):</strong> Develops domestic alternatives to imported gear (e.g., Fuel Consumption Trolley: &#8377;732.83L H1 FY27 rev at 30.37% gross margin).</li>
+              <li><strong>Build-to-Specification (BTS):</strong> Designs &amp; integrates custom units from customer performance requirements.</li>
+              <li><strong>Build-to-Print (BTP):</strong> Manufactures strictly against customer blueprints.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="v-panel" id="panel-workflow">
+        <p style="margin-bottom:8px;"><strong>How Projects Work (End-to-End Execution Flow):</strong></p>
+        <div class="flow-grid">
+          <div class="flow-step">
+            <div class="flow-num">Step 1 &bull; Orders</div>
+            <div class="flow-title">Tender &amp; Pre-Qual</div>
+            <div class="flow-desc">Bids in MoD/DPSU tenders (26.26% win ratio H1 FY27). Locks EMDs &amp; Bank Guarantees (&#8377;4.46 Cr).</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Step 2 &bull; Design</div>
+            <div class="flow-title">CAD &amp; Sourcing</div>
+            <div class="flow-desc">AutoCAD, SolidWorks &amp; Mastercam drafting; buys engines, chassis &amp; batteries from 3rd-party OEMs (no LT pacts).</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Step 3 &bull; Mfg. &amp; QA</div>
+            <div class="flow-title">Assembly &amp; DGAQA</div>
+            <div class="flow-desc">CNC/VMC machining &amp; integration at Panvel units; AS9100D &amp; DGAQA inspection/acceptance.</div>
+          </div>
+          <div class="flow-step warn">
+            <div class="flow-num">Step 4 &bull; Dispatch</div>
+            <div class="flow-title">Billing &amp; LD Risk</div>
+            <div class="flow-desc">Milestone payout. Delivery delays incur Liquidated Damages (0.74%&ndash;3.21% of revenue).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="v-panel" id="panel-facilities">
+        <p style="margin-bottom:8px;"><strong>Operational Footprint &amp; Resource Strain Meters:</strong></p>
+        <div class="two-col">
+          <div class="meter-card">
+            <div class="meter-head">
+              <span class="meter-title">Tender-Based Revenue Dependency</span>
+              <span class="meter-stat warn">94.37% (FY26)</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill warn" style="width: 94.37%;"></div></div>
+            <div class="meter-meta">H1 FY27: 86.11% tender-based. Both Panvel units (CIDCO Unit 1 &amp; Belavali Unit 2) are leased from Promoter; Unit 1 is mortgaged.</div>
+          </div>
+          <div class="meter-card">
+            <div class="meter-head">
+              <span class="meter-title">Working Capital / Total Assets</span>
+              <span class="meter-stat bad">70.92% (Sep 2026)</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill bad" style="width: 70.92%;"></div></div>
+            <div class="meter-meta">Trade Receivables (&#8377;1,903.16L) + Inventories (&#8377;421.96L) = &#8377;2,325.12L of &#8377;3,278.43L total assets.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE 5-STAGE TENDER-TO-CASH FLOW -->
+    <section class="card">
+      <h2>2. Tender-to-Cash Flow: How Orders &amp; Money Move <span class="tag">Interactive 5-Stage Cycle</span></h2>
+      <p>
+        Click any stage below to see exactly how Nexa Defence applies for government defence tenders, gets orders allotted, spends cash upfront, clears DGAQA inspection, and waits for milestone payments.
+      </p>
+
+      <div class="t2c-stages" role="tablist">
+        <button class="t2c-btn cash-lock active" data-stage="1" type="button">
+          <span class="t2c-step-num">Stage 1</span>
+          <span class="t2c-title">Tender Discovery &amp; Bidding</span>
+          <span class="t2c-chip chip-lock">Cash Locked (EMD)</span>
+        </button>
+        <button class="t2c-btn cash-lock" data-stage="2" type="button">
+          <span class="t2c-step-num">Stage 2</span>
+          <span class="t2c-title">Evaluation &amp; Order Award</span>
+          <span class="t2c-chip chip-lock">BG Locked (&#8377;4.46 Cr)</span>
+        </button>
+        <button class="t2c-btn cash-out" data-stage="3" type="button">
+          <span class="t2c-step-num">Stage 3</span>
+          <span class="t2c-title">Sourcing &amp; Assembly</span>
+          <span class="t2c-chip chip-out">Cash Out (No Adv.)</span>
+        </button>
+        <button class="t2c-btn cash-out" data-stage="4" type="button">
+          <span class="t2c-step-num">Stage 4</span>
+          <span class="t2c-title">Inspection &amp; Dispatch</span>
+          <span class="t2c-chip chip-out">LD Deduction Risk</span>
+        </button>
+        <button class="t2c-btn cash-in" data-stage="5" type="button">
+          <span class="t2c-step-num">Stage 5</span>
+          <span class="t2c-title">Invoicing &amp; Cash Wait</span>
+          <span class="t2c-chip chip-in">Cash In (Slow)</span>
+        </button>
+      </div>
+
+      <div class="t2c-detail" id="t2cDetail">
+        <div>
+          <h3 id="t2cTitle">Stage 1: Tender Discovery &amp; Bidding</h3>
+          <p id="t2cDesc">Almost all revenue (86.11% in H1 FY27; 94.37% in FY26) comes from government defence tenders floated by the Indian Air Force, Navy, Army, Coast Guard, DRDO, and Maharatna DPSUs—via open tenders (67.8% of order book) or single-tender facilities (29.0%).</p>
+          <ul id="t2cBullets">
+            <li><strong>Pre-Qualification Check:</strong> Buyer verifies technical capability, prior track record, manufacturing setup, and approvals (AS9100D, ISO 9001:2015, DGAQA).</li>
+            <li><strong>Upfront Cash Lock:</strong> Company deposits Earnest Money Deposits (EMDs) / bid security just to participate.</li>
+            <li><strong>Fixed-Price Costing:</strong> Team estimates raw materials, bought-out OEM engines/chassis, labour, and testing upfront—later inflation hits margin directly.</li>
+          </ul>
+        </div>
+        <div class="t2c-stats" id="t2cStats">
+          <div class="t2c-stat-row"><span>Tender Share (FY26)</span><strong>94.37% of Rev</strong></div>
+          <div class="t2c-stat-row"><span>Open vs. Single Tender</span><strong>67.8% / 29.0% of OB</strong></div>
+          <div class="t2c-stat-row"><span>EMDs Locked (Sep 2026)</span><strong>&#8377;12.66 Lakhs</strong></div>
+          <div class="t2c-stat-row"><span>Contract Pricing</span><strong>Fixed-Price (6&ndash;24 mo)</strong></div>
+        </div>
+      </div>
+
+      <div class="callout-info" style="margin-top:14px;">
+        <strong>Why &#8377;27.70 Cr (&gt;65% of the IPO) Funds Working Capital:</strong> With limited/zero advances from defence buyers, cash flows out in Stages 1&ndash;3 (EMDs, PBGs, raw materials, OEM engines) and sits trapped as <strong>Inventory (&#8377;421.96L) + Trade Receivables (&#8377;1,903.16L) = 70.92% of total assets</strong> until Stage 5 government cheques clear—pushing H1 FY27 Operating Cash Flow to <strong>&minus;&#8377;708.67L</strong> and requiring <strong>&#8377;759.65L</strong> in short-term borrowings.
+      </div>
+    </section>
+
+    <!-- Objects of the Issue -->
+    <section class="card">
+      <h2>3. Objects of the Issue <span class="tag">Net Proceeds Deployment</span></h2>
+      <p>
+        At the upper price band of <strong>&#8377;125 per share</strong>, the 100% Fresh Issue of 33,64,000 equity shares raises gross proceeds of <strong>&#8377;42.05 Cr</strong>. Below is the proposed deployment of the proceeds across the objects disclosed in the RHP:
+      </p>
+
+      <div class="mix-bar-wrap">
+        <div class="mix-bar-header">
+          <span>Gross Proceeds Split (Total: &#8377;42.05 Cr at &#8377;125 Cap)</span>
+          <span>Working Capital 65.9% &bull; Capex 5.9% &bull; GCP &amp; Issue Exp. 28.2%</span>
+        </div>
+        <div class="mix-bar">
+          <div class="mix-seg seg-mfg" style="width: 65.87%;">Working Capital &#8377;27.70 Cr</div>
+          <div class="mix-seg seg-renew" style="width: 5.95%;">Capex</div>
+          <div class="mix-seg seg-other" style="width: 28.18%;">GCP &amp; Expenses &#8377;11.85 Cr</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Object of the Issue</th>
+              <th class="num">Amount (&#8377; Cr)</th>
+              <th class="num">% of Gross Issue</th>
+              <th>Key Details &amp; Watchpoints</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Working Capital Requirements</strong></td>
+              <td class="num"><strong>27.70</strong></td>
+              <td class="num">65.87%</td>
+              <td>Bridges long defence collection cycles (~&#8377;19.03 Cr AR) &amp; zero-advance builds</td>
+            </tr>
+            <tr>
+              <td><strong>2. Capex (Machinery &amp; Tech Upgradation)</strong></td>
+              <td class="num"><strong>2.50</strong></td>
+              <td class="num">5.95%</td>
+              <td>Orders <em>not yet placed</em>; only vendor quotations obtained (cost overrun risk)</td>
+            </tr>
+            <tr>
+              <td><strong>3. General Corporate Purposes (GCP) &amp; Issue Expenses</strong></td>
+              <td class="num"><strong>~11.85</strong></td>
+              <td class="num">28.18%</td>
+              <td>Residual balance subject to final issue-related expenses at prospectus filing</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Total Gross Fresh Issue Proceeds</strong></td>
+              <td class="num"><strong>42.05</strong></td>
+              <td class="num"><strong>100.00%</strong></td>
+              <td><strong>100% Fresh Issue &bull; Zero OFS</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout-flag">
+        <strong>Monitoring &amp; Appraisal Flag:</strong> Because the issue size is under &#8377;50 Cr (&#8377;5,000 Lakhs), <strong>no independent monitoring agency</strong> is required to oversee fund deployment (monitored by the Board and Audit Committee). Funding estimates have also <strong>not been appraised</strong> by any bank or financial institution.
+      </div>
+    </section>
+
+    <!-- 3. Financial Performance & Cash Flow -->
+    <section class="card">
+      <h2>4. Financial Performance &amp; Cash Flow <span class="tag">FY24 &ndash; H1 FY27</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric (&#8377; Lakhs, except EPS &amp; D/E)</th>
+              <th class="num">FY24 (Prop.)</th>
+              <th class="num">FY25 (Prop.)</th>
+              <th class="num">FY26 (Comb.)</th>
+              <th class="num">H1 FY27 (6M)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Revenue from Operations</td>
+              <td class="num">1,893.82</td>
+              <td class="num">2,645.45</td>
+              <td class="num">5,323.92</td>
+              <td class="num"><strong>2,893.74</strong></td>
+            </tr>
+            <tr>
+              <td>EBITDA (ex-Other Income)</td>
+              <td class="num">199.47</td>
+              <td class="num">279.88</td>
+              <td class="num">863.35</td>
+              <td class="num"><strong>668.86</strong></td>
+            </tr>
+            <tr>
+              <td>EBITDA Margin (%)</td>
+              <td class="num">10.53%</td>
+              <td class="num">10.58%</td>
+              <td class="num">16.22%</td>
+              <td class="num"><strong>23.11%</strong></td>
+            </tr>
+            <tr>
+              <td>Profit After Tax (PAT)</td>
+              <td class="num">76.13</td>
+              <td class="num">104.29</td>
+              <td class="num">497.15</td>
+              <td class="num"><strong>458.07</strong></td>
+            </tr>
+            <tr>
+              <td>PAT Margin (%)</td>
+              <td class="num">4.02%</td>
+              <td class="num">3.94%</td>
+              <td class="num">9.34%</td>
+              <td class="num"><strong>15.83%</strong></td>
+            </tr>
+            <tr>
+              <td>Net Worth / Total Borrowings</td>
+              <td class="num">169.0 / 965.6</td>
+              <td class="num">269.8 / 1,093.3</td>
+              <td class="num">759.2 / 20.8*</td>
+              <td class="num"><strong>1,388.5 / 759.7</strong></td>
+            </tr>
+            <tr>
+              <td>Debt / Equity Ratio</td>
+              <td class="num">5.71x</td>
+              <td class="num">4.05x</td>
+              <td class="num">0.03x*</td>
+              <td class="num"><strong>0.55x</strong></td>
+            </tr>
+            <tr>
+              <td>Operating Cash Flow (OCF)</td>
+              <td class="num" style="color:var(--danger); font-weight:700;">(258.07)</td>
+              <td class="num">267.51</td>
+              <td class="num">1,130.7 / (36.1)*</td>
+              <td class="num" style="color:var(--danger); font-weight:700;">(708.67)</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Basic &amp; Diluted EPS (&#8377;)</td>
+              <td class="num">N/A</td>
+              <td class="num">N/A</td>
+              <td class="num">11.67 (5.58**)</td>
+              <td class="num">5.66 (not ann.)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout-flag">
+        <strong>Earnings Quality Flag:</strong> H1 FY27 PAT margin jumped to <strong>15.83%</strong> largely due to a single high-margin <strong>Fuel Consumption Trolley</strong> order (&#8377;732.83L recognized at 30.37% gross margin, contributing &#8377;222.56L / ~36% of PBT). Management cautions this margin boost may not recur. <em>*NDIL standalone post-BTA balance sheet/OCF. **Actual pre-issue 89.08L share basis.</em>
+      </div>
+    </section>
+
+    <!-- 4. Valuation & Peer Comparison -->
+    <section class="card">
+      <h2>5. Valuation &amp; Peer Comparison <span class="tag">At &#8377;125 Cap</span></h2>
+      <p>
+        At the <strong>&#8377;125 cap price</strong> (Post-Issue MCap: <strong>&#8377;153.40 Cr</strong> on 122.72L shares), the table below reconciles Nexa Defence&#8217;s EPS on every share-count basis and compares it against the RHP peer (<strong>TechEra Engineering</strong>) and two adjacent listed aerospace/defence tooling peers.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th class="num">Total Income (&#8377; Cr)</th>
+              <th class="num">MCap (&#8377; Cr)</th>
+              <th class="num">EPS (&#8377;)</th>
+              <th class="num">NAV / Sh (&#8377;)</th>
+              <th class="num">RoNW / RoCE</th>
+              <th class="num">P/E Multiple</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>Nexa Defence (FY26 Pre-Issue)</td>
+              <td class="num">53.45</td>
+              <td class="num">111.35</td>
+              <td class="num">5.58</td>
+              <td class="num">15.39</td>
+              <td class="num">65.48%</td>
+              <td class="num">22.40x</td>
+              <td><span class="badge badge-ok">Pre-Dilution Base</span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Nexa Defence (FY26 Post-Issue)</td>
+              <td class="num">53.45</td>
+              <td class="num">153.40</td>
+              <td class="num"><strong>4.05</strong></td>
+              <td class="num">~42.71</td>
+              <td class="num">~17.5% dil.</td>
+              <td class="num"><strong>30.86x</strong></td>
+              <td><span class="badge badge-watch">True FY26 Diluted</span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Nexa Defence (H1 FY27 Ann. Post)</td>
+              <td class="num">58.02</td>
+              <td class="num">153.40</td>
+              <td class="num">7.47</td>
+              <td class="num">~42.71</td>
+              <td class="num">~17.5% dil.</td>
+              <td class="num">16.73x</td>
+              <td><span class="badge badge-watch">Margin Dependent</span></td>
+            </tr>
+            <tr>
+              <td>TechEra Engineering (RHP Peer)</td>
+              <td class="num">48.50</td>
+              <td class="num">~171</td>
+              <td class="num">1.68 (TTM: &minus;0.69)</td>
+              <td class="num">30.30&ndash;31.84</td>
+              <td class="num">3.77%&ndash;5.26%</td>
+              <td class="num">61.6x&ndash;93.3x</td>
+              <td><span class="badge badge-avoid">Expensive Peer</span></td>
+            </tr>
+            <tr>
+              <td>Apsis Aerocom (Scale Peer)</td>
+              <td class="num">~84&ndash;90</td>
+              <td class="num">~768</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">ROCE: 32%</td>
+              <td class="num">93.6x</td>
+              <td><span class="badge badge-avoid">Richly Priced</span></td>
+            </tr>
+            <tr>
+              <td>Unimech Aerospace (Large Peer)</td>
+              <td class="num">~490+</td>
+              <td class="num">~9,959</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">ROCE: 11%</td>
+              <td class="num">113.0x</td>
+              <td><span class="badge badge-avoid">Large-Scale Peer</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout-info" style="margin-top:14px;">
+        <strong>EPS Reconciliation:</strong> The RHP KPI table cites FY26 weighted-average EPS of <strong>&#8377;11.67</strong> (pre-bonus/allotment basis), which overstates current per-share earnings. On actual <strong>89.08L pre-issue shares</strong>, FY26 combined PAT (&#8377;497.15L) = <strong>&#8377;5.58 EPS (22.40x P/E)</strong>. On <strong>122.72L post-issue shares</strong>, FY26 PAT = <strong>&#8377;4.05 EPS (30.86x P/E)</strong>—the cleanest baseline before assuming H1 FY27&#8217;s one-off Fuel Consumption Trolley margin repeats.
+      </div>
+      <p class="footnote">
+        Even at the true diluted FY26 post-issue multiple of <strong>30.86x</strong>, Nexa Defence trades well below <strong>TechEra Engineering</strong> (61.6x&ndash;93.3x FY26; ~178 debtor days), <strong>Apsis Aerocom</strong> (93.6x), and <strong>Unimech Aerospace</strong> (113.0x)—supporting the scarcity and oversubscription thesis.
+      </p>
+    </section>
+
+    <!-- 5. Investment Positives & Risks -->
+    <section class="card">
+      <h2>6. Investment Positives &amp; Risks <span class="tag">Risk-Reward</span></h2>
+      <div class="two-col">
+        <div class="sub-card good">
+          <h3>Positives</h3>
+          <ul>
+            <li><strong>Small Float &amp; Defence Scarcity:</strong> Only &#8377;39.53 Cr net public issue (Retail ~&#8377;13.88 Cr / 555 min. bids), supporting oversubscription potential.</li>
+            <li><strong>100% Fresh Issue (Zero OFS):</strong> Promoters retain <strong>66.06%</strong> post-IPO; healthy &#8377;51.73 Cr order book (~1x FY26 rev).</li>
+            <li><strong>High-Barrier Niche:</strong> AS9100D &amp; DGAQA approvals in defence GSE, test rigs, and indigenisation under Atmanirbhar Bharat tailwinds.</li>
+          </ul>
+        </div>
+        <div class="sub-card bad">
+          <h3>Key Risks to Monitor</h3>
+          <ul>
+            <li><strong>Negative H1 FY27 OCF (&minus;&#8377;7.09 Cr)</strong> and ballooning receivables (&#8377;19.03 Cr; 58% of assets), incl. &#8377;8.22 Cr due from Nexa Mumbai.</li>
+            <li><strong>Extreme Concentration:</strong> Top-10 customers = 97.63% of H1 FY27 rev; Top-1 = 51.65%; recurring Liquidated Damages (0.74%&ndash;3.21%).</li>
+            <li><strong>Compliance &amp; Intermediary Risk:</strong> 18 delayed RoC filings (488-day delay on MR-1), pre-IPO auditor resignation, first-time BRLM (Diggi Corporate Advisors, 100% sole underwriter), unregistered trademarks, and zero listed-board experience among directors.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. My Final Verdict -->
+    <section class="verdict-banner">
+      <h2>7. My Final Verdict</h2>
+      <p>
+        <strong>Personal Call: I&#8217;LL APPLY.</strong> Positioned primarily as a tactical oversubscription and defence-scarcity play on NSE Emerge.
+      </p>
+      <p>
+        While fundamental cash conversion (&minus;&#8377;7.09 Cr H1 FY27 OCF), customer concentration (97.6% Top-10), and RoC compliance lapses warrant caution for long-term conviction, the <strong>small &#8377;39.53 Cr net issue</strong>, <strong>100% fresh issue structure</strong>, <strong>&#8377;51.73 Cr order book</strong>, and <strong>optically cheap 16.73x annualized P/E</strong> versus TechEra Engineering make oversubscription likely.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">Evaluation Parameter</th>
+              <th>Key Finding &amp; Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Issue Structure &amp; Use of Proceeds</strong></td>
+              <td>100% fresh issue (zero OFS) is positive, though &gt;65% plugs working capital. First-time BRLM (Diggi Corporate Advisors) adds execution risk.</td>
+            </tr>
+            <tr>
+              <td><strong>Business Model &amp; Moat</strong></td>
+              <td>Niche defence GSE/test rig integrator with AS9100D &amp; DGAQA approvals; relies on bought-out OEM engines/chassis without long-term supply pacts.</td>
+            </tr>
+            <tr>
+              <td><strong>Revenue Quality &amp; Concentration</strong></td>
+              <td>Top 10 customers drive 97.63% of H1 FY27 revenue; 86%&ndash;94% tender-based; recurring liquidated damages (0.74%&ndash;3.21% of sales).</td>
+            </tr>
+            <tr>
+              <td><strong>Financials &amp; Cash Flows</strong></td>
+              <td>Headline growth is strong, but H1 FY27 PAT margin (15.83%) boosted by one-off order; OCF negative at &minus;&#8377;7.09 Cr due to &#8377;19.03 Cr receivables.</td>
+            </tr>
+            <tr>
+              <td><strong>Corporate Governance &amp; Compliance</strong></td>
+              <td>18 delayed RoC filings, pre-IPO auditor resignation, &#8377;8.22 Cr stuck with promoter proprietorship, and zero listed-board experience among directors.</td>
+            </tr>
+            <tr>
+              <td><strong>Valuation</strong></td>
+              <td>16.73x annualized H1 FY27 P/E vs. TechEra (65.8x&ndash;93.3x) offers optical comfort for oversubscription, though sensitive to margin normalization.</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Overall IPO Call</strong></td>
+              <td>Tactical defence-scarcity &amp; oversubscription play; monitor post-listing receivables &amp; margins &nbsp;<span class="badge badge-ok">I&#8217;LL APPLY</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="change-box">
+        <h3>What Could Change My View Post-Listing?</h3>
+        <ul>
+          <li>Failure to collect the <strong>&#8377;8.22 Cr</strong> receivable from discontinued proprietorship <strong>M/s. Nexa Mumbai</strong> within 1&ndash;2 quarters.</li>
+          <li>PAT margin snapping back below <strong>7%&ndash;8%</strong> once the one-off Fuel Consumption Trolley order completes.</li>
+          <li>Further statutory/RoC non-compliance notices or loss of key Air Force / DPSU tenders.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      <p>
+        <strong>Disclaimer:</strong> This report represents my personal research and analysis, prepared purely for informational and educational purposes. I work in the merchant banking industry; however, the views expressed are entirely my own and do not represent my employer&#8217;s views. I am not a SEBI-registered Investment Adviser or Research Analyst. The analysis is based on publicly available information, including DRHP/RHP filings, and should not be construed as financial, investment, or legal advice or a recommendation to subscribe to or avoid any IPO. Please consult a SEBI-registered professional and conduct your own due diligence before making any investment decision.
+      </p>
+    </div>
+
+    <footer>
+      Prepared by <strong>Dravya Jethva</strong> &bull; <strong>The IPO Analyst</strong><br />
+      Sources: Nexa Defence (I) Limited RHP (Dec 30, 2026) &amp; Public Market Disclosures
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Theme Toggle
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const label = document.getElementById("themeLabel");
+      const saved = localStorage.getItem("research-theme") || "light";
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        label.textContent = theme === "dark" ? "Dark" : "Light";
+        localStorage.setItem("research-theme", theme);
+      }
+      applyTheme(saved);
+      toggleBtn.addEventListener("click", function () {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      // Vertical Tabs
+      const tabs = document.querySelectorAll(".v-tab");
+      const panels = document.querySelectorAll(".v-panel");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const target = tab.getAttribute("data-tab");
+          tabs.forEach(t => t.classList.remove("active"));
+          panels.forEach(p => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById("panel-" + target).classList.add("active");
+        });
+      });
+
+      // Interactive 5-Stage Tender-to-Cash Flow
+      const stageData = {
+        "1": {
+          title: "Stage 1: Tender Discovery & Bidding",
+          desc: "Almost all revenue (86.11% in H1 FY27; 94.37% in FY26) comes from government defence tenders floated by the Indian Air Force, Navy, Army, Coast Guard, DRDO, and Maharatna DPSUs—via open tenders (67.8% of order book) or single-tender facilities (29.0%).",
+          bullets: [
+            "<strong>Pre-Qualification Check:</strong> Buyer verifies technical capability, prior track record, manufacturing setup, and approvals (AS9100D, ISO 9001:2015, DGAQA).",
+            "<strong>Upfront Cash Lock:</strong> Company deposits Earnest Money Deposits (EMDs) / bid security just to participate.",
+            "<strong>Fixed-Price Costing:</strong> Team estimates raw materials, bought-out OEM engines/chassis, labour, and testing upfront—later inflation hits margin directly."
+          ],
+          stats: [
+            ["Tender Share (FY26)", "94.37% of Rev"],
+            ["Open vs. Single Tender", "67.8% / 29.0% of OB"],
+            ["EMDs Locked (Sep 2026)", "&#8377;12.66 Lakhs"],
+            ["Contract Pricing", "Fixed-Price (6&ndash;24 mo)"]
+          ]
+        },
+        "2": {
+          title: "Stage 2: Evaluation & Order Award",
+          desc: "Buyers evaluate bids in two stages—first verifying whether the machine meets technical specs, then opening financial bids (typically awarded to the lowest qualified bidder, L1).",
+          bullets: [
+            "<strong>Win Ratio Reality:</strong> Historically wins roughly 20% to 31% of tenders completing evaluation (26.26% in H1 FY27: 26 awards out of 99 decided).",
+            "<strong>Letter of Award (LoA):</strong> Contract is allotted post-financial evaluation; order book stands at &#8377;51.73 Cr as of Sep 30, 2026.",
+            "<strong>Performance Bank Guarantee (PBG):</strong> Must be furnished within days of signing, valid for 1&ndash;2 years beyond completion (defect liability period)."
+          ],
+          stats: [
+            ["H1 FY27 Win Ratio", "26.26% (26 / 99)"],
+            ["FY26 Win Ratio", "20.08% (Prop) / 29.17%"],
+            ["Bank Guarantees (Sep 26)", "&#8377;445.91 Lakhs"],
+            ["BG % of Net Worth", "32.52%"]
+          ]
+        },
+        "3": {
+          title: "Stage 3: Sourcing, Fabrication & Assembly (Cash Out)",
+          desc: "Because government defence contracts typically offer limited or zero advance payments, Nexa Defence funds the entire build from its own pocket or short-term bank limits.",
+          bullets: [
+            "<strong>Design &amp; OEM Buying:</strong> Finalizes CAD drawings (AutoCAD, SolidWorks, Mastercam) and pays suppliers/OEMs for engines, vehicle chassis, batteries, and electronics.",
+            "<strong>No Long-Term Supply Pacts:</strong> Purchases are heavily concentrated in Maharashtra and Karnataka (83.50% in H1 FY27).",
+            "<strong>Working Capital Drain:</strong> Cash is strictly flowing out—sitting on the balance sheet as Raw Material &amp; WIP Inventory."
+          ],
+          stats: [
+            ["Advance Payments", "Limited / Zero"],
+            ["MH + KA Purchases", "83.50% (H1 FY27)"],
+            ["Inventories (Sep 2026)", "&#8377;421.96 Lakhs"],
+            ["Workforce", "150 Permanent Staff"]
+          ]
+        },
+        "4": {
+          title: "Stage 4: Inspection, Dispatch & Deductions",
+          desc: "Finished rigs and trolleys cannot simply be shipped and billed—they must pass strict inspection, testing, and acceptance by the defence buyer or DGAQA authorities.",
+          bullets: [
+            "<strong>Quality Sign-Off:</strong> Units are tested against AS9100D, ISO 9001:2015, and customer-prescribed acceptance parameters before dispatch.",
+            "<strong>Delay Penalties (LD):</strong> If raw material delays or engineering tweaks push delivery past deadline, buyers deduct Liquidated Damages straight from the bill.",
+            "<strong>Impact on Margins:</strong> Recurring LD deductions have reduced revenue by ~0.74% to 3.21% across FY24&ndash;H1 FY27."
+          ],
+          stats: [
+            ["H1 FY27 LD Deducted", "&#8377;28.49L (0.98%)"],
+            ["FY26 LD Deducted", "&#8377;39.29L (0.74%)"],
+            ["FY25 LD Deducted", "&#8377;81.69L (3.09%)"],
+            ["FY24 LD Deducted", "&#8377;60.88L (3.21%)"]
+          ]
+        },
+        "5": {
+          title: "Stage 5: Invoicing & Waiting for Cash (Why OCF Is Negative)",
+          desc: "Invoices are raised only after inspection and delivery milestones clear. Internal audits, procedural approvals, and legacy back-to-back billing stretch collection cycles significantly.",
+          bullets: [
+            "<strong>Receivables Spike:</strong> Trade receivables jumped from &#8377;349.82L (Mar 2026) to &#8377;1,903.16L (Sep 2026)—~58% of total assets.",
+            "<strong>Negative OCF Swing:</strong> Combined Inventory + Receivables = 70.92% of assets, pushing H1 FY27 OCF to &minus;&#8377;708.67 Lakhs.",
+            "<strong>Debt &amp; IPO Bridge:</strong> Company borrows short-term working capital to bridge the wait—explaining why &#8377;27.70 Cr (&gt;65%) of the IPO goes to working capital."
+          ],
+          stats: [
+            ["Trade Receivables (Sep 26)", "&#8377;1,903.16 Lakhs"],
+            ["H1 FY27 Operating CF", "&minus;&#8377;708.67 Lakhs"],
+            ["Total Borrowings (Sep 26)", "&#8377;759.65 Lakhs"],
+            ["IPO Working Capital", "&#8377;27.70 Cr (&gt;65%)"]
+          ]
+        }
+      };
+
+      const sBtns = document.querySelectorAll(".t2c-btn");
+      const sTitle = document.getElementById("t2cTitle");
+      const sDesc = document.getElementById("t2cDesc");
+      const sBullets = document.getElementById("t2cBullets");
+      const sStats = document.getElementById("t2cStats");
+
+      sBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-stage");
+          const d = stageData[id];
+          if (!d) return;
+          sBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          sTitle.textContent = d.title;
+          sDesc.innerHTML = d.desc;
+          sBullets.innerHTML = d.bullets.map(item => `<li>${item}</li>`).join("");
+          sStats.innerHTML = d.stats.map(row => `<div class="t2c-stat-row"><span>${row[0]}</span><strong>${row[1]}</strong></div>`).join("");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
